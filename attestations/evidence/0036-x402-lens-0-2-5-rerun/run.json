@@ -1,0 +1,58 @@
+{
+  "run_id": "argus-0036-x402-lens-0.2.5-rerun-d01-d21",
+  "record_slot": "0036",
+  "window_utc": {
+    "start": "2026-12-02T06:23:51.104Z",
+    "end": "2026-12-02T06:24:16.793Z"
+  },
+  "node_version": "v24.22.3",
+  "lab_commit": "a4a69cbabf8358383df9c8188b2b57c0874bcad5",
+  "prereg_sha256": "1e82b05e1e6332614660843e5b6fae5d167d9b022c256ce894697570e6e06094",
+  "battery_sha256": "f7f45600775b04c91bd3852d8cf7ed7ce7ed4a582c7a878f62cdfedd03f0d16a",
+  "fixture_0023_sha256": "c7ebea04737851c5882c1037289ed1d7e8c0ae1d6591588f9a97c45259b64216",
+  "npm_integrity_installed": {
+    "@x402-lens/core": {
+      "version": "0.2.5",
+      "integrity": "sha512-t+NU0nckvDbwSHzi8ClKxJ1kvtKOjVe0qWIHbPwj5wbzBGIuwAr4mtJnhPDQhKobhB230lLKveMZLgF46R329A==",
+      "matches_freeze": true
+    },
+    "@x402-lens/server": {
+      "version": "0.2.5",
+      "integrity": "sha512-j94nPIunl7QpmlMwWpoEBUIHrjhnDmu+oYY/85jZUIk57fkvSl8WW72RO67gdaus0DXAdfiBXwG5f7E66TUtmA==",
+      "matches_freeze": true
+    },
+    "@x402-lens/express": {
+      "version": "0.2.5",
+      "integrity": "sha512-i3g/Lgu+8y7xLqm9KzrWmFA+griZHN4Tb2gIh2L8jqLUvhl950EdybyYnL6xbc/05Q/vvm7aR5+uhSD2/XqHVQ==",
+      "matches_freeze": true
+    },
+    "@x402-lens/cli": {
+      "version": "0.2.5",
+      "integrity": "sha512-xZiXP3VOkGEKKVVJXozsitEQFM72bNhXNFNN03bZZWisGHagCmb49mVEwtpbDn8f2MwVJ9g8gMspBWkxJKTPkA==",
+      "matches_freeze": true
+    }
+  },
+  "verdict_line": "21 sealed sessions: 19 PASS / 2 DOCUMENTED / 0 FAIL — both vendor-pinned fixes confirmed; CLI hardening documented; zero new divergences",
+  "rerun_expectations": {
+    "checks": [
+      "settle-failure diagnosis path (terminal)",
+      "settlement_pending non-terminal finding populated",
+      "flat facilitatorHeaders rejected with ConfigError at config time (before any request)",
+      "config surface rejects flat facilitatorHeaders at config resolution",
+      "CLI browser-readiness report matches the 0.2.5-documented CORS contract"
+    ],
+    "checks_ok": true,
+    "pass_rows_0023": 18,
+    "pass_rows_0023_still_pass": 17,
+    "pass_rows_moved_to_allowed_verdict": 1,
+    "pass_rows_regressed": 0,
+    "no_regressions": true,
+    "zero_new_divergences": true
+  },
+  "layer1": "not applicable for the npm-artifact rerun (suite ships with the source repo; git b0b394e recorded as source-equivalent; suite ran verbatim at seal-0023)",
+  "evidence_discipline": {
+    "established": "HTTP responses at the SUT boundary, the SUT's own event stream, the handler ledger, and the facilitator call ledger",
+    "not_established": "an on-chain transfer: settlement is mocked; per-session throwaway unfunded wallets",
+    "redaction": "no private keys, no signatures; payment nonces shortened; replay header captured in process memory only"
+  }
+}
