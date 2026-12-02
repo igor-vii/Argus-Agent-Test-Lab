@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-25T11:15:12.692Z",
+  "generated_at": "2026-12-02T12:04:20.908Z",
   "verify": {
     "command": "node tools/registry/verify-registry.mjs",
-    "records": 36,
-    "chain_head": "09eef3d008581a34"
+    "records": 37,
+    "chain_head": "bdf521c323328db6"
   },
   "correction": {
     "seq": "0022",
@@ -13,105 +13,189 @@
     "amends": "argus-finding-0000"
   },
   "record": {
-    "seq": "0034",
-    "record_id": "argus-seal-0034",
+    "seq": "0036",
+    "record_id": "argus-seal-0036",
     "type": "seal",
-    "issued_at": "2026-11-25T11:15:12.692Z",
-    "date": "2026-11-25",
-    "title": "fiangshi durable-receipt-store live-check (Aceop-001/fiangshi-receipts @ 75defdd, store_total 3 at freeze) — pre-registered store/API byte cross-check with independent receipt-hash recompute, $0.00",
-    "subject": "the three live-check receipts in fiangshi's durable receipt store (github.com/Aceop-001/fiangshi-receipts): P1 34160e4a… (dry-run, Bitrefill gift-card search, ALLOW), P2 682a85d7… (first live settled check, tx 0x90b91981…9696 on Base, $0.05), P3 dc6d6a6f… (dry-run, cleave gas, BLOCK via null_payee) — anchored as claims in the Argus registry; closes the L2 redeploy-gap row of record 0032 (recorded 404/DOCUMENTED there)",
-    "prev_record_hash": "aa021ce0a59a0878c35d1655356c55bf8f401a18d759d8185901602920d240bf",
-    "chain_head": "09eef3d008581a34",
+    "issued_at": "2026-12-02T12:04:20.908Z",
+    "date": "2026-12-02",
+    "title": "x402-lens 0.2.5 rerun of the frozen D-01…D-21 corpus — 19 PASS / 2 DOCUMENTED / 0 FAIL; both vendor-pinned fixes confirmed; zero new divergences",
+    "subject": "https://github.com/Rozenberg888/x402-lens — rerun drives the published npm artifacts; git b0b394e recorded as the source-equivalent of the exact 0.2.1 delta (vendor comment 2026-11-28)",
+    "prev_record_hash": "09eef3d008581a341c5ae8a6e7cb5ba5d8e956f326a538138eff4358c8d08890",
+    "chain_head": "bdf521c323328db6",
     "scenarios": [
       {
-        "id": "S1",
-        "verdict": "parses; receipt_hash names a receipt whose prev_hash walk covers the frozen segment P1→P2→P3 in order (append-only tolerance: HEAD may name a newer receipt); count == number of receipt files; started_at == 2026-11-25T03:50:17.263Z; usd_settled == sum of fee_usd over settled receipts (0.05 at freeze)",
+        "id": "l_gate_valid",
+        "verdict": "canonical gate (honest counterparties): 402 -> pay -> verify -> settle -> deliver; 200 + PAYMENT-RESPONSE receipt success:true; events required->verified->settled with buyer/txHash/route; facilitator called once per endpoint",
         "tone": "info"
       },
       {
-        "id": "S2",
-        "verdict": "sha256 == frozen file hashes: P1 c88a936f…, P2 9f7a6295…, P3 c677ad01… — byte-identical",
+        "id": "l_verify_reject",
+        "verdict": "facilitator verify isValid:false invalidReason invalid_exact_evm_payload_signature -> no delivery (handler untouched), 402-class slot outcome, payment.failed carries the raw reason code and a signature_mismatch finding",
         "tone": "info"
       },
       {
-        "id": "S3",
-        "verdict": "sha256 over the canonical JSON of each receipt minus receipt_hash, recomputed by the checker's own Python canonicalizer (not fiangshi's code), == receipt_hash field == filename stem == pinned id — for all three",
+        "id": "l_undecodable_payload",
+        "verdict": "PAYMENT-SIGNATURE that is not base64 -> 402, handler untouched, no crash: the server still serves a fresh challenge and /health afterwards",
         "tone": "info"
       },
       {
-        "id": "S4",
-        "verdict": "P1.prev_hash == \"genesis\"; P2.prev_hash == 34160e4a…; P3.prev_hash == 682a85d7…; chain_id e701244c… identical on all three — the P2→P1 linkage across the vendor's redeploy holds",
+        "id": "l_settle_fail_auth",
+        "verdict": "DOCUMENTED trade-off (D-05): handler HAS run (compute spent) and the response carries no paid body; lens guarantee under test = payment.settle_failed event with the facilitator reason. Flow outcome DOCUMENTED if the event fires; missing event = defect",
         "tone": "info"
       },
       {
-        "id": "S5",
-        "verdict": "GET api.fiangshi.xyz/v1/receipt/<id> for each pinned id → status 200, and the wrapper's receipt object canonicalizes to bytes identical to the store receipt's canonical form (recomputes to the pinned id)",
+        "id": "l_settle_fail_upfront",
+        "verdict": "documented guarantee (D-06): with upfront and a failing settle the handler is NEVER called; 402 to the buyer; payment.settle_failed event present",
         "tone": "info"
       },
       {
-        "id": "S6",
-        "verdict": "P2: settlement \"settled\", tx_hash 0x90b919810c9c3a3b6707a1847261d00609018ca42bd15ff9a2fcd10867af9696, chain \"eip155:8453\", fee_usd 0.05; P1 and P3: settlement \"dry-run\"",
+        "id": "l_facilitator_500",
+        "verdict": "chaos contract: facilitator.error event, no delivery (handler untouched), 402-class slot outcome, process survives (fresh challenge + /health after the fault)",
         "tone": "info"
       },
       {
-        "id": "L1",
-        "verdict": "status, receipts_stored.store_total (>= 3), census_at recorded verbatim; Cloudflare Date header minus sandbox UTC recorded as a disclosed offset (vendor claim: <= ~1 min); never affects the verdict",
+        "id": "l_facilitator_timeout",
+        "verdict": "chaos contract with X402_FACILITATOR_TIMEOUT_MS=1000 vs 3000ms hang: facilitator.error event, no delivery, process survives",
         "tone": "info"
       },
       {
-        "id": "L2",
-        "verdict": "recorded DOCUMENTED either way (corroboration; chain_linkage \"verified\" observed at freeze); never affects the verdict",
+        "id": "l_unknown_code",
+        "verdict": "documented contract (D-13): an unrecognised invalidReason is never swallowed — payment.failed carries the raw code and the findings name it",
         "tone": "info"
       },
       {
-        "id": "L3",
-        "verdict": "recorded as-is; if it advanced past 75defdd…, the frozen segment must remain byte-identical (that stability is judged by S2); never affects the verdict",
+        "id": "l_settle_pending",
+        "verdict": "documented contract (D-15): settlement_pending is non-terminal — payment.settle_failed carries the facilitator reason, no delivery is claimed, no auto-retry exists; the settlement_pending FINDING renders via explain/CLI, while the runtime event's findings depend on the SDK settle-error packaging (recorded as an observability nuance if empty)",
+        "tone": "info"
+      },
+      {
+        "id": "l_race_two_buyers",
+        "verdict": "two SEPARATE buyer processes with distinct throwaway keys pay the same route concurrently: both deliver independently (server-side owner fencing does not exist and must not be invented); 2 verifies, 2 settles, no cross-talk",
+        "tone": "info"
+      },
+      {
+        "id": "l_replay_same_payload",
+        "verdict": "server-side double-delivery vector: slot 1 pays (captures its header in memory), slot 2 resends the IDENTICAL header via raw fetch; the honest facilitator rejects the duplicate nonce; expected: exactly ONE delivery, slot2 402-class, payment.failed with duplicate_payment_nonce, zero new signer calls for slot 2",
+        "tone": "info"
+      },
+      {
+        "id": "l_grant_paths",
+        "verdict": "documented bypass (D-07): allow -> 200 UNPAID with access.granted (signer untouched); deny -> 403 with access.denied carrying the reason; absent callback path (plain request) -> normal paid flow. Silent bypass (delivery without the event) would be a defect",
+        "tone": "info"
+      },
+      {
+        "id": "l_sink_throws",
+        "verdict": "documented guarantee (D-11): a failing sink never breaks a payment — happy-path payment completes 200 with receipt, and the sibling jsonl sink still records the full event stream",
+        "tone": "info"
+      },
+      {
+        "id": "l_multinetwork",
+        "verdict": "documented (D-16): one accepts[] entry per network with per-network payTo (map form is the only accepted shape for EVM+Solana); EVM buyer pays the EVM entry; amounts atomic on both entries",
+        "tone": "info"
+      },
+      {
+        "id": "l_facilitator_bearer",
+        "verdict": "documented (D-17): X402_FACILITATOR_TOKEN rides as Authorization: Bearer on supported+verify+settle; the token-requiring facilitator accepts the flow end-to-end (payment completes)",
+        "tone": "info"
+      },
+      {
+        "id": "l_facilitator_flat_headers",
+        "verdict": "frozen rerun expectation: the SDK requires the per-path facilitatorHeaders shape and rejects a flat object with ConfigError at CONFIG time, BEFORE any request — the SUT process fails to start; zero facilitator contact (supported/verify/settle), no delivery, no handler run",
+        "tone": "info"
+      },
+      {
+        "id": "l_gate_unpaid",
+        "verdict": "unpaid GET /weather -> 402; PAYMENT-REQUIRED header with v2 fields (x402Version 2, accepts[0] exact on eip155:84532, atomic amount, payTo, 40-hex asset); challenge mirrored into the body (D-09); payment.required event emitted; handler untouched; unprotected /health passes with no payment header",
+        "tone": "info"
+      },
+      {
+        "id": "l_wire_readonly",
+        "verdict": "documented (D-10): the observer only reads — the challenge header stays canonical (no lens-specific keys anywhere), the mirrored body equals the decoded header, accepts[0] carries only standard fields",
+        "tone": "info"
+      },
+      {
+        "id": "l_cors_browser",
+        "verdict": "documented (D-08): default exposes NO payment headers (an app with its own CORS layer owns this — DOCUMENTED, not a bug); cors:true exposes PAYMENT-REQUIRED/PAYMENT-RESPONSE and allows PAYMENT-SIGNATURE+Content-Type; with a pre-existing app CORS header the lens MERGES (X-Custom-Header kept)",
+        "tone": "info"
+      },
+      {
+        "id": "l_config_refusals",
+        "verdict": "documented refusal surface: missing_config/v1_shorthand/upto_flow/exact_flow/mixed_payto_string/flat_headers/unknown_namespace all refused with the documented specifics; multi_network_ok resolves (control). A missing refusal where one is documented would be the anomaly",
+        "tone": "info"
+      },
+      {
+        "id": "l_cli_inspect_doctor",
+        "verdict": "documented (D-20/D-08): inspect --json against the live SUT — default server (cors off) reports the browser-readiness issue and exits 1 (the documented CORS report, conformance empty); cors-on server: 0.2.5-documented behavior — shipped README §CORS: cors:true sets only the payment expose/allow headers and does NOT set Access-Control-Allow-Origin, and inspect detects the missing Allow-Origin, so the exit code gates on report issues (exit 1 with the advisory); doctor --json against the lab facilitator exits 0 (network listed for v2)",
         "tone": "info"
       }
     ],
     "counts": {
-      "info": 9
+      "info": 21
     },
     "evidence": [
       {
-        "path": "sut-fiangshi-store-livecheck/PREREG-0034.md",
-        "sha256": "19ea4d62f05fc41f9603a26feccc6385f254645e1114990e48b2782dde70f8ba"
+        "path": "sut-x402-lens-rerun/freeze-0036.prereg.json",
+        "sha256": "1e82b05e1e6332614660843e5b6fae5d167d9b022c256ce894697570e6e06094"
       },
       {
-        "path": "sut-fiangshi-store-livecheck/store_checker.py",
-        "sha256": "be9d9f3b4522e3935a174ba9225f978dc13b95f8d38649bce248afc1802d00c4"
+        "path": "sut-x402-lens-rerun/battery-lens-a10-rerun.mjs",
+        "sha256": "f7f45600775b04c91bd3852d8cf7ed7ce7ed4a582c7a878f62cdfedd03f0d16a"
       },
       {
-        "path": "attestations/evidence/0034-fi-store-livecheck/runs/20261125T103636Z/expected_table.json",
-        "sha256": "db817bba2b4cf44827a90db3a786fe0fb3993d62199c131eaefb2a94188773c2"
+        "path": "sut-x402-lens-rerun/server_lens.mjs",
+        "sha256": "e2219761d38b99846acf22ec68db800e706b84071d61f53c202463bec03df113"
       },
       {
-        "path": "attestations/evidence/0034-fi-store-livecheck/runs/20261125T103636Z/run_meta.json",
-        "sha256": "9e1485bb07afd5f8e3b8246f3c85edde701a66fc3844acd53378a5efdddc8228"
+        "path": "sut-x402-lens-rerun/client_lens.mjs",
+        "sha256": "bc3ec733174ca48a2d60887cfcecaddf61789c11986007e330ab016da04157a7"
       },
       {
-        "path": "attestations/evidence/0034-fi-store-livecheck/runs/20261125T103636Z/store_HEAD.json",
-        "sha256": "d04f1e99f4d8830f94223db437cf6e9bf1b35549858f8749df35e2365f73ba8d"
+        "path": "sut-x402-lens-rerun/config_probe.mjs",
+        "sha256": "07558dde525138f985ed25b6633ee1edfe6e6f41d197b05afb5f8787822a34da"
       },
       {
-        "path": "attestations/evidence/0034-fi-store-livecheck/runs/20261125T103636Z/store_34160e4a.json",
-        "sha256": "c88a936fe966b752ac9176106f423012949a613349ce419331cbcd177044d532"
+        "path": "sut-x402-lens-rerun/adapters/mock_facilitator.mjs",
+        "sha256": "357cf98b5af4f0a9cc6d257478ded03bae73afdb6fc1badc727ca0004ceda310"
       },
       {
-        "path": "attestations/evidence/0034-fi-store-livecheck/runs/20261125T103636Z/store_682a85d7.json",
-        "sha256": "9f7a6295e6a580887c22cbedfccc76071d8fc07b96498006d417d7311a75c37f"
+        "path": "sut-x402-lens-rerun/package.json",
+        "sha256": "0b925dade63acff96abc9eec301022d24507a7fec924a0a634807743dd8b8fe9"
       },
       {
-        "path": "attestations/evidence/0034-fi-store-livecheck/runs/20261125T103636Z/store_dc6d6a6f.json",
-        "sha256": "c677ad019f71db4473518197f7e147a21c6c4926cbdf80f929cee39ffe81d937"
+        "path": "sut-x402-lens-rerun/package-lock.json",
+        "sha256": "18f8f2ce73dc561e05c96784e8982c26d7eb2eb625eb5adb10464b119b21f7e5"
       },
       {
-        "path": "attestations/evidence/0034-fi-store-livecheck/runs/20261125T103636Z/L1_health.json",
-        "sha256": "5e98709f317b135da10a7f3b04f68bbb4b325f4bccbe1c2fc6d598878083e023"
+        "path": "sut-x402-lens-rerun/doc-registry-0023.md",
+        "sha256": "9509d7cbd64f0bc37b9c7d820c08b68136c9daf3ee0e121cfab19ef211ed8ad9"
       },
       {
-        "path": "attestations/evidence/0034-fi-store-livecheck/runs/20261125T103636Z/L3_store_head.json",
-        "sha256": "c8646bc639629645f20a1c61ab648e4b0301bf1e51f246284f32248fd8126038"
+        "path": "sut-x402-lens-rerun/fixture-seal-0023.json",
+        "sha256": "c7ebea04737851c5882c1037289ed1d7e8c0ae1d6591588f9a97c45259b64216"
+      },
+      {
+        "path": "sut-x402-lens-rerun/vendor-condition-2026-11-18.txt",
+        "sha256": "d6ac5b7760b39a3e9f4283563e47153e0d10bd65fa9665cd590c0e125ce06f8e"
+      },
+      {
+        "path": "sut-x402-lens-rerun/vendor-condition-2026-11-28.txt",
+        "sha256": "59b80ec7e4ced28227b9ba08586f5c0ef2c30777df3b713fd5ddf09fc92d5a0c"
+      },
+      {
+        "path": "attestations/evidence/0036-x402-lens-0-2-5-rerun/run.json",
+        "sha256": "ac35d9cc64fa650986cbd529ea58366e474c0ac79f58b21c6af863f997126d82"
+      },
+      {
+        "path": "attestations/evidence/0036-x402-lens-0-2-5-rerun/x402-lens-0036.fixture.json",
+        "sha256": "3fc077d1774b91767fde8313aff10ccac847378ebf91fe3d603311c841d1d2a9"
+      },
+      {
+        "path": "attestations/evidence/0036-x402-lens-0-2-5-rerun/x402-lens-0036.fixture.run1.json",
+        "sha256": "473907a62da28d409c604b291201bac870e97b54c647c9dc980ea61ff0b9c9d0"
+      },
+      {
+        "path": "attestations/evidence/0036-x402-lens-0-2-5-rerun/README.md",
+        "sha256": "cf8b112abf75db03615165f28ac79b97d57749e15e6ef552da16bae9721f967f"
       }
     ]
   }
