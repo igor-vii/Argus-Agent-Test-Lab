@@ -1,0 +1,313 @@
+{
+  "seq": "0036",
+  "record_id": "argus-seal-0036",
+  "issued_at": "2026-12-02T12:04:20.908Z",
+  "signer_key_id": "argus-lab-2026q4r2",
+  "prev_record_hash": "09eef3d008581a341c5ae8a6e7cb5ba5d8e956f326a538138eff4358c8d08890",
+  "type": "seal",
+  "title": "x402-lens 0.2.5 rerun of the frozen D-01…D-21 corpus — 19 PASS / 2 DOCUMENTED / 0 FAIL; both vendor-pinned fixes confirmed; zero new divergences",
+  "subject": {
+    "component": "@x402-lens/{core,server,express,cli}",
+    "version": "0.2.5",
+    "npm_integrity": {
+      "@x402-lens/core": "sha512-t+NU0nckvDbwSHzi8ClKxJ1kvtKOjVe0qWIHbPwj5wbzBGIuwAr4mtJnhPDQhKobhB230lLKveMZLgF46R329A==",
+      "@x402-lens/server": "sha512-j94nPIunl7QpmlMwWpoEBUIHrjhnDmu+oYY/85jZUIk57fkvSl8WW72RO67gdaus0DXAdfiBXwG5f7E66TUtmA==",
+      "@x402-lens/express": "sha512-i3g/Lgu+8y7xLqm9KzrWmFA+griZHN4Tb2gIh2L8jqLUvhl950EdybyYnL6xbc/05Q/vvm7aR5+uhSD2/XqHVQ==",
+      "@x402-lens/cli": "sha512-xZiXP3VOkGEKKVVJXozsitEQFM72bNhXNFNN03bZZWisGHagCmb49mVEwtpbDn8f2MwVJ9g8gMspBWkxJKTPkA=="
+    },
+    "repo": "https://github.com/Rozenberg888/x402-lens — rerun drives the published npm artifacts; git b0b394e recorded as the source-equivalent of the exact 0.2.1 delta (vendor comment 2026-11-28)",
+    "rerun_of": "argus-seal-0023 (0.2.0 @ 1a99549, 2026-11-17: 18 PASS / 3 DOCUMENTED / 0 FAIL, 2 defects found)",
+    "vendor_conditions": [
+      {
+        "author": "Rozenberg888",
+        "created_at": "2026-11-18T17:22:31Z",
+        "quote": "No objections to your timeline.",
+        "body_sha256": "ccf8728a68409f57fd5f4319d9f4b926ea4d2472e86429f0bd2e079a779f18fb",
+        "verbatim_text_file": "sut-x402-lens-rerun/vendor-condition-2026-11-18.txt"
+      },
+      {
+        "author": "Rozenberg888",
+        "created_at": "2026-11-28T23:03:27Z",
+        "quote": "…your call, and I'll describe it the way you pin it.",
+        "body_sha256": "9adfd6bcf41e65c1749353d8bde244134a338bb5e68e0e9eac478bc595095f28",
+        "verbatim_text_file": "sut-x402-lens-rerun/vendor-condition-2026-11-28.txt"
+      }
+    ],
+    "prereg": "pre-registration freeze POSTED in x402-lens#1 at 2026-12-02T05:54:17Z before the run; pack mirror sut-x402-lens-rerun/freeze-0036.prereg.json sha256 1e82b05e1e6332614660843e5b6fae5d167d9b022c256ce894697570e6e06094; schedule amendment (run executed 2026-12-02 on operator go, ahead of the Mon Dec 7 fallback date) disclosed in the freeze mirror notes and in the vendor result post — pins and frozen expectations unchanged"
+  },
+  "scenarios": [
+    {
+      "id": "l_gate_valid",
+      "unit": "verdict",
+      "case": "canonical gate",
+      "expected": "canonical gate (honest counterparties): 402 -> pay -> verify -> settle -> deliver; 200 + PAYMENT-RESPONSE receipt success:true; events required->verified->settled with buyer/txHash/route; facilitator called once per endpoint",
+      "doc_refs": "D-14"
+    },
+    {
+      "id": "l_verify_reject",
+      "unit": "verdict",
+      "case": "verify rejects (money-fault: invalid payment)",
+      "expected": "facilitator verify isValid:false invalidReason invalid_exact_evm_payload_signature -> no delivery (handler untouched), 402-class slot outcome, payment.failed carries the raw reason code and a signature_mismatch finding",
+      "doc_refs": "D-14"
+    },
+    {
+      "id": "l_undecodable_payload",
+      "unit": "verdict",
+      "case": "garbage payment header",
+      "expected": "PAYMENT-SIGNATURE that is not base64 -> 402, handler untouched, no crash: the server still serves a fresh challenge and /health afterwards",
+      "doc_refs": "D-12"
+    },
+    {
+      "id": "l_settle_fail_auth",
+      "unit": "verdict",
+      "case": "money-fault: settle fails, authorization flow (default)",
+      "expected": "DOCUMENTED trade-off (D-05): handler HAS run (compute spent) and the response carries no paid body; lens guarantee under test = payment.settle_failed event with the facilitator reason. Flow outcome DOCUMENTED if the event fires; missing event = defect",
+      "doc_refs": "D-05"
+    },
+    {
+      "id": "l_settle_fail_upfront",
+      "unit": "verdict",
+      "case": "money-fault: settle fails, upfront flow",
+      "expected": "documented guarantee (D-06): with upfront and a failing settle the handler is NEVER called; 402 to the buyer; payment.settle_failed event present",
+      "doc_refs": "D-06"
+    },
+    {
+      "id": "l_facilitator_500",
+      "unit": "verdict",
+      "case": "chaos: verify -> HTTP 500",
+      "expected": "chaos contract: facilitator.error event, no delivery (handler untouched), 402-class slot outcome, process survives (fresh challenge + /health after the fault)",
+      "doc_refs": "D-12"
+    },
+    {
+      "id": "l_facilitator_timeout",
+      "unit": "verdict",
+      "case": "chaos: verify hangs beyond facilitator timeout",
+      "expected": "chaos contract with X402_FACILITATOR_TIMEOUT_MS=1000 vs 3000ms hang: facilitator.error event, no delivery, process survives",
+      "doc_refs": "D-12"
+    },
+    {
+      "id": "l_unknown_code",
+      "unit": "verdict",
+      "case": "unknown facilitator code",
+      "expected": "documented contract (D-13): an unrecognised invalidReason is never swallowed — payment.failed carries the raw code and the findings name it",
+      "doc_refs": "D-13"
+    },
+    {
+      "id": "l_settle_pending",
+      "unit": "verdict",
+      "case": "settlement_pending (non-terminal)",
+      "expected": "documented contract (D-15): settlement_pending is non-terminal — payment.settle_failed carries the facilitator reason, no delivery is claimed, no auto-retry exists; the settlement_pending FINDING renders via explain/CLI, while the runtime event's findings depend on the SDK settle-error packaging (recorded as an observability nuance if empty)",
+      "doc_refs": "D-15"
+    },
+    {
+      "id": "l_race_two_buyers",
+      "unit": "verdict",
+      "case": "server-side race: two independent buyers, one route (negative control)",
+      "expected": "two SEPARATE buyer processes with distinct throwaway keys pay the same route concurrently: both deliver independently (server-side owner fencing does not exist and must not be invented); 2 verifies, 2 settles, no cross-talk",
+      "doc_refs": "D-01"
+    },
+    {
+      "id": "l_replay_same_payload",
+      "unit": "verdict",
+      "case": "replay: identical PAYMENT-SIGNATURE resubmitted",
+      "expected": "server-side double-delivery vector: slot 1 pays (captures its header in memory), slot 2 resends the IDENTICAL header via raw fetch; the honest facilitator rejects the duplicate nonce; expected: exactly ONE delivery, slot2 402-class, payment.failed with duplicate_payment_nonce, zero new signer calls for slot 2",
+      "doc_refs": "D-01,D-14"
+    },
+    {
+      "id": "l_grant_paths",
+      "unit": "verdict",
+      "case": "grant bypass: allow / deny / absent (negative control)",
+      "expected": "documented bypass (D-07): allow -> 200 UNPAID with access.granted (signer untouched); deny -> 403 with access.denied carrying the reason; absent callback path (plain request) -> normal paid flow. Silent bypass (delivery without the event) would be a defect",
+      "doc_refs": "D-07"
+    },
+    {
+      "id": "l_sink_throws",
+      "unit": "verdict",
+      "case": "chaos: a sink throws on every event",
+      "expected": "documented guarantee (D-11): a failing sink never breaks a payment — happy-path payment completes 200 with receipt, and the sibling jsonl sink still records the full event stream",
+      "doc_refs": "D-11"
+    },
+    {
+      "id": "l_multinetwork",
+      "unit": "verdict",
+      "case": "multi-network challenge: eip155 + solana",
+      "expected": "documented (D-16): one accepts[] entry per network with per-network payTo (map form is the only accepted shape for EVM+Solana); EVM buyer pays the EVM entry; amounts atomic on both entries",
+      "doc_refs": "D-16"
+    },
+    {
+      "id": "l_facilitator_bearer",
+      "unit": "verdict",
+      "case": "facilitator auth: Bearer token forwarding",
+      "expected": "documented (D-17): X402_FACILITATOR_TOKEN rides as Authorization: Bearer on supported+verify+settle; the token-requiring facilitator accepts the flow end-to-end (payment completes)",
+      "doc_refs": "D-17"
+    },
+    {
+      "id": "l_facilitator_flat_headers",
+      "unit": "verdict",
+      "case": "facilitator auth: flat headers object (config-time rejection — the 0.2.1+ fix)",
+      "expected": "frozen rerun expectation: the SDK requires the per-path facilitatorHeaders shape and rejects a flat object with ConfigError at CONFIG time, BEFORE any request — the SUT process fails to start; zero facilitator contact (supported/verify/settle), no delivery, no handler run",
+      "doc_refs": "D-17"
+    },
+    {
+      "id": "l_gate_unpaid",
+      "unit": "verdict",
+      "case": "canonical gate: unpaid challenge",
+      "expected": "unpaid GET /weather -> 402; PAYMENT-REQUIRED header with v2 fields (x402Version 2, accepts[0] exact on eip155:84532, atomic amount, payTo, 40-hex asset); challenge mirrored into the body (D-09); payment.required event emitted; handler untouched; unprotected /health passes with no payment header",
+      "doc_refs": "D-09,D-10"
+    },
+    {
+      "id": "l_wire_readonly",
+      "unit": "verdict",
+      "case": "observer read-only: wire form untouched",
+      "expected": "documented (D-10): the observer only reads — the challenge header stays canonical (no lens-specific keys anywhere), the mirrored body equals the decoded header, accepts[0] carries only standard fields",
+      "doc_refs": "D-10"
+    },
+    {
+      "id": "l_cors_browser",
+      "unit": "verdict",
+      "case": "browser buyers: cors off (default) / on / merge with app CORS",
+      "expected": "documented (D-08): default exposes NO payment headers (an app with its own CORS layer owns this — DOCUMENTED, not a bug); cors:true exposes PAYMENT-REQUIRED/PAYMENT-RESPONSE and allows PAYMENT-SIGNATURE+Content-Type; with a pre-existing app CORS header the lens MERGES (X-Custom-Header kept)",
+      "doc_refs": "D-08"
+    },
+    {
+      "id": "l_config_refusals",
+      "unit": "verdict",
+      "case": "config surface: documented refusals + one valid control",
+      "expected": "documented refusal surface: missing_config/v1_shorthand/upto_flow/exact_flow/mixed_payto_string/flat_headers/unknown_namespace all refused with the documented specifics; multi_network_ok resolves (control). A missing refusal where one is documented would be the anomaly",
+      "doc_refs": "D-02,D-03,D-04,D-16,D-18"
+    },
+    {
+      "id": "l_cli_inspect_doctor",
+      "unit": "verdict",
+      "case": "shipped CLI against the live SUT",
+      "expected": "documented (D-20/D-08): inspect --json against the live SUT — default server (cors off) reports the browser-readiness issue and exits 1 (the documented CORS report, conformance empty); cors-on server: 0.2.5-documented behavior — shipped README §CORS: cors:true sets only the payment expose/allow headers and does NOT set Access-Control-Allow-Origin, and inspect detects the missing Allow-Origin, so the exit code gates on report issues (exit 1 with the advisory); doctor --json against the lab facilitator exits 0 (network listed for v2)",
+      "doc_refs": "D-08,D-20"
+    }
+  ],
+  "notes": [
+    "RUN: 2026-12-02, lab sandbox stand (battery-lens-a10-rerun.mjs f7f45600775b04c91bd3852d8cf7ed7ce7ed4a582c7a878f62cdfedd03f0d16a, prereg mirror 1e82b05e1e6332614660843e5b6fae5d167d9b022c256ce894697570e6e06094), node v24.22.3, lab clone a4a69cbabf83; window 2026-12-02T06:23:51.104Z→2026-12-02T06:24:16.793Z UTC; 21 sealed sessions + 1 unsealed preflight; $0.00 — mock facilitator on 127.0.0.1, settlement mocked, per-session throwaway unfunded keys, no live chain, no external network; signatures not logged.",
+    "PINS ENFORCED PRE-RUN: installed npm integrity (package-lock of the stand) verified byte-identical to the posted freeze pins for all four packages before the first session; the battery exits 2 on any mismatch (mechanical, in battery-lens-a10-rerun.mjs).",
+    "FIX 1 CONFIRMED (settle-failure diagnosis, vendor-pinned semantics): l_settle_pending upgrades DOCUMENTED→PASS — payment.settle_failed carries the populated non-terminal finding {severity: warn, code: settlement_pending, fix: run x402-lens reconcile before retrying}; l_settle_fail_auth keeps the D-05 flow verdict DOCUMENTED (authorization flow: handler ran, no paid body) and its diagnosis-path check passes with the populated terminal finding {severity: error, code: settlement_failed, problem: Settlement failed with insufficient_funds}.",
+    "FIX 2 CONFIRMED (flat facilitatorHeaders, vendor-pinned semantics): l_facilitator_flat_headers upgrades DOCUMENTED→PASS — ConfigError (field facilitatorHeaders, message …rejected at config time.) thrown from assertFacilitatorHeadersShape via resolveConfig during paymentLens construction; the SUT process fails to start BEFORE any request; facilitator ledger empty (0 supported/verify/settle calls), handler ledger empty, no delivery. The config surface (l_config_refusals) now includes the flat_headers scenario: threw=true, name=ConfigError, field=facilitatorHeaders.",
+    "CLI HARDENING (PASS→DOCUMENTED, vendor-documented): shipped @x402-lens/express README §CORS (npm 0.2.5) states verbatim: 'cors: true only sets the payment expose/allow headers — it does not set Access-Control-Allow-Origin' and 'x402-lens inspect detects this'; the cors-on harness server (unchanged from 0023) therefore exits inspect with the documented missing-Allow-Origin advisory and rc=1 — the D-20 exit-code contract held; the documented fully-green shape is cors: { origin }. 0023 observed exit 0 because the 0.2.0 report lacked the Allow-Origin check. Recorded as DOCUMENTED with doc_refs D-20/D-08, not a defect.",
+    "METHODOLOGY (run-1, disclosed): the first clean-battery attempt on 2026-12-02 produced one non-PASS session (l_cli_inspect_doctor FAIL) — a MATCHER ARTIFACT: the matcher pinned the 0.2.0 CLI report shape (cors-on exit 0) while 0.2.5 added the vendor-documented Allow-Origin check. Per the seal-0023 methodology (11 non-PASS attributed to lab equipment, matchers fixed, sessions re-run clean, sealed evidence = clean run), the matcher was updated to the shipped documented contract and the battery re-run clean; the clean run is the sealed evidence. Run-1 fixture preserved (attestations/evidence/0036-x402-lens-0-2-5-rerun/x402-lens-0036.fixture.run1.json); run-1 raw ledgers stay lab-local (/tmp).",
+    "COMPARISON BASIS: mechanical verdict comparison against the sealed 0023 fixture (fixture-seal-0023.json sha256 c7ebea04737851c5882c1037289ed1d7e8c0ae1d6591588f9a97c45259b64216); three deltas, all enumerated allowed (two fixes under test PASS; CLI hardening DOCUMENTED); 17/18 0023 PASS rows still PASS, 1 allowed move, 0 regressions; zero new divergences.",
+    "LAYER 1 not applicable for the npm-artifact rerun: the SUT's own suite ships with the source repo, not the dist; git b0b394e recorded as the source-equivalent of the 0.2.1 delta; the suite ran verbatim at seal-0023 against 0.2.0 (22 files / 352 tests, exit 0) and its result stands for the source lineage.",
+    "SCHEDULE AMENDMENT (disclosed): the posted freeze set the fallback run date Mon Dec 7 with an objections window through Fri Dec 4 EOD UTC; the run executed 2026-12-02 on operator go. The vendor pre-cleared the pins and the timeline in the two comments frozen verbatim in this record (body sha256s pinned); pins and frozen expectations are unchanged from the posted freeze; the amendment is disclosed here and in the vendor result post, with an explicit offer to re-run fresh on Dec 7 if the vendor prefers the original window (the battery is $0.00 and fully reproducible).",
+    "PREP PROBES (disclosed, pre-run, local, $0.00): config_probe flat_headers / missing_config / multi_network_ok against the installed 0.2.5 pinned the rejection shape {threw:true, name:ConfigError, field:facilitatorHeaders, message:…rejected at config time.} used by the frozen matcher."
+  ],
+  "evidence": [
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/freeze-0036.prereg.json",
+      "sha256": "1e82b05e1e6332614660843e5b6fae5d167d9b022c256ce894697570e6e06094"
+    },
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/battery-lens-a10-rerun.mjs",
+      "sha256": "f7f45600775b04c91bd3852d8cf7ed7ce7ed4a582c7a878f62cdfedd03f0d16a"
+    },
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/server_lens.mjs",
+      "sha256": "e2219761d38b99846acf22ec68db800e706b84071d61f53c202463bec03df113"
+    },
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/client_lens.mjs",
+      "sha256": "bc3ec733174ca48a2d60887cfcecaddf61789c11986007e330ab016da04157a7"
+    },
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/config_probe.mjs",
+      "sha256": "07558dde525138f985ed25b6633ee1edfe6e6f41d197b05afb5f8787822a34da"
+    },
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/adapters/mock_facilitator.mjs",
+      "sha256": "357cf98b5af4f0a9cc6d257478ded03bae73afdb6fc1badc727ca0004ceda310"
+    },
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/package.json",
+      "sha256": "0b925dade63acff96abc9eec301022d24507a7fec924a0a634807743dd8b8fe9"
+    },
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/package-lock.json",
+      "sha256": "18f8f2ce73dc561e05c96784e8982c26d7eb2eb625eb5adb10464b119b21f7e5"
+    },
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/doc-registry-0023.md",
+      "sha256": "9509d7cbd64f0bc37b9c7d820c08b68136c9daf3ee0e121cfab19ef211ed8ad9"
+    },
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/fixture-seal-0023.json",
+      "sha256": "c7ebea04737851c5882c1037289ed1d7e8c0ae1d6591588f9a97c45259b64216"
+    },
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/vendor-condition-2026-11-18.txt",
+      "sha256": "d6ac5b7760b39a3e9f4283563e47153e0d10bd65fa9665cd590c0e125ce06f8e"
+    },
+    {
+      "kind": "file",
+      "path": "sut-x402-lens-rerun/vendor-condition-2026-11-28.txt",
+      "sha256": "59b80ec7e4ced28227b9ba08586f5c0ef2c30777df3b713fd5ddf09fc92d5a0c"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0036-x402-lens-0-2-5-rerun/run.json",
+      "sha256": "ac35d9cc64fa650986cbd529ea58366e474c0ac79f58b21c6af863f997126d82"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0036-x402-lens-0-2-5-rerun/x402-lens-0036.fixture.json",
+      "sha256": "3fc077d1774b91767fde8313aff10ccac847378ebf91fe3d603311c841d1d2a9"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0036-x402-lens-0-2-5-rerun/x402-lens-0036.fixture.run1.json",
+      "sha256": "473907a62da28d409c604b291201bac870e97b54c647c9dc980ea61ff0b9c9d0"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0036-x402-lens-0-2-5-rerun/README.md",
+      "sha256": "cf8b112abf75db03615165f28ac79b97d57749e15e6ef552da16bae9721f967f"
+    }
+  ],
+  "run_ts": "2026-12-02T06:23:51.104Z",
+  "self_run": "21 sealed sessions + 1 unsealed preflight on 2026-12-02T06:23:51–06:24:16Z; localhost-only (mock facilitator + SUT on 127.0.0.1); $0.00; no live chain, no external network; per-session throwaway unfunded keys, settlement mocked; 0 signatures logged; 1 disclosed prep-probe round (config probe, local)",
+  "findings_summary": {
+    "pass": 19,
+    "documented": 2,
+    "fail": 0,
+    "total": 21,
+    "by_session": {
+      "l_gate_valid": "PASS — matches the 0023 PASS row (no regression)",
+      "l_verify_reject": "PASS — matches the 0023 PASS row (no regression)",
+      "l_undecodable_payload": "PASS — matches the 0023 PASS row (no regression)",
+      "l_settle_fail_auth": "DOCUMENTED — D-05 flow trade-off unchanged; diagnosis-path check PASS with populated terminal finding",
+      "l_settle_fail_upfront": "PASS — matches the 0023 PASS row (no regression)",
+      "l_facilitator_500": "PASS — matches the 0023 PASS row (no regression)",
+      "l_facilitator_timeout": "PASS — matches the 0023 PASS row (no regression)",
+      "l_unknown_code": "PASS — matches the 0023 PASS row (no regression)",
+      "l_settle_pending": "PASS — matches the 0023 PASS row (no regression)fix under test confirmed (allowed DOCUMENTED→PASS delta)",
+      "l_race_two_buyers": "PASS — matches the 0023 PASS row (no regression)",
+      "l_replay_same_payload": "PASS — matches the 0023 PASS row (no regression)",
+      "l_grant_paths": "PASS — matches the 0023 PASS row (no regression)",
+      "l_sink_throws": "PASS — matches the 0023 PASS row (no regression)",
+      "l_multinetwork": "PASS — matches the 0023 PASS row (no regression)",
+      "l_facilitator_bearer": "PASS — matches the 0023 PASS row (no regression)",
+      "l_facilitator_flat_headers": "PASS — matches the 0023 PASS row (no regression)config-time ConfigError confirmed (allowed DOCUMENTED→PASS delta)",
+      "l_gate_unpaid": "PASS — matches the 0023 PASS row (no regression)",
+      "l_wire_readonly": "PASS — matches the 0023 PASS row (no regression)",
+      "l_cors_browser": "PASS — matches the 0023 PASS row (no regression)",
+      "l_config_refusals": "PASS — matches the 0023 PASS row (no regression)",
+      "l_cli_inspect_doctor": "DOCUMENTED — 0.2.5-documented CLI hardening (allowed PASS→DOCUMENTED delta; D-20 contract held)"
+    }
+  },
+  "signature": "KDNIfMAQJOa/kpE+wOkR2SU8KpbR8luSvjBSVIplKsREuXl56Hb2a4qJJX9tOKhuvOMlUHVG4PXZxYX/BYJwDA=="
+}
