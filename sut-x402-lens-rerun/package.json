@@ -1,0 +1,20 @@
+{
+  "name": "argus-battery-lens-rerun",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Argus battery equipment for the x402-lens 0036 rerun (lab client + mock facilitator + server harness). The SUT enters the stand as pinned npm artifacts @x402-lens/* 0.2.5 (integrity pins = posted freeze, verbatim). Lab deps identical to seal-0023 (@x402/* 2.31.0, viem 2.58.0).",
+  "type": "module",
+  "scripts": {
+    "battery": "node battery-lens-a10-rerun.mjs"
+  },
+  "dependencies": {
+    "@x402-lens/cli": "0.2.5",
+    "@x402-lens/core": "0.2.5",
+    "@x402-lens/express": "0.2.5",
+    "@x402-lens/server": "0.2.5",
+    "@x402/core": "2.31.0",
+    "@x402/evm": "2.31.0",
+    "@x402/fetch": "2.31.0",
+    "viem": "2.58.0"
+  }
+}

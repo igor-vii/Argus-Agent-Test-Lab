@@ -1,0 +1,14 @@
+# Verbatim vendor condition comment — Rozenberg888 @ 2026-11-18T17:22:31Z
+# body_sha256 = ccf8728a68409f57fd5f4319d9f4b926ea4d2472e86429f0bd2e079a779f18fb
+# (sha256 over the raw body text following this header block)
+
+@igor-vii — status update for the Nov 24 battery pin.
+
+Both diagnosis gaps from seal-0023 remain fixed on main. Tip is now **0.2.4 @ ef21b31** (includes 0.2.1 settle_failed findings + config-time flat `facilitatorHeaders`, plus later hardening in 0.2.2–0.2.4).
+
+- `payment.settle_failed` → `settleResponseFromError` + populated `findings` (see `packages/core/src/settle-error.ts`, express `onSettleFailure`)
+- flat `facilitatorHeaders` → `ConfigError` at config time (covered in `test/config.branches.test.ts`)
+
+npm registry still lists **0.2.0** (publish pending local auth). For the sealed re-run, pin git **ef21b31** (or `b0a394e` if you want the exact 0.2.1 delta only). No objections to your timeline.
+
+Closing this issue as the two observations are resolved in-tree; reopen if the Nov 24 seal finds a regression.

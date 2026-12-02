@@ -1,0 +1,41 @@
+# Verbatim vendor condition comment — Rozenberg888 @ 2026-11-28T23:03:27Z
+# body_sha256 = 9adfd6bcf41e65c1749353d8bde244134a338bb5e68e0e9eac478bc595095f28
+# (sha256 over the raw body text following this header block)
+
+Hi Igor,
+
+Two things — one about the re-run, one about attribution.
+
+**The Nov 24 seal**
+
+You planned to re-run the frozen D-01…D-21 battery against 0.2.1 @ b0a394e on Tue, Nov 24, and seal the delta "regardless of outcome". I don't see a new record in the repo, so I'd rather ask than assume:
+
+- Did the run happen?
+- If it's still pending, is it still planned, and should I pin a specific artifact for it?
+- If it ran and found something, I want to fix it before anything else.
+
+One thing that changed since your timeline pin: the registry now carries **0.2.5** for `@x402-lens/core`, `@x402-lens/server`, `@x402-lens/express` and `@x402-lens/cli` (published Nov 25). The path from 0.2.1 to 0.2.5 keeps both fixes and their semantics intact — `payment.settle_failed` carries populated findings via `settleResponseFromError` (`packages/core/src/settle-error.ts`), and a flat `facilitatorHeaders` throws `ConfigError` during config resolution. Later releases only add hardening around them.
+
+So if you'd rather pin a published artifact than git `b0a394e`, 0.2.5 is available. Pinning `b0a394e` for the exact 0.2.1 delta is equally fine — your call, and I'll describe it the way you pin it.
+
+**Attribution**
+
+Separately: may I reference this audit publicly?
+
+Concretely, something like: "Independently audited by Argus Agent Test Lab at 0.2.0 @ 1a99549 — 18 PASS, 3 documented contracts, 0 FAIL (seal-0023)", with a link to your registry entry or to this thread. Probably in the README and in a short write-up about the two defects you found.
+
+I'm asking rather than assuming because I don't want to misrepresent what a seal means. Your own page is explicit that a seal attests run validity and findings completeness, not bug-freeness — so if I quote it, I want to quote it that way, not as a badge.
+
+A few specific questions so I get it right:
+
+- Is a short factual citation like the above acceptable, or would you prefer I only link to the seal without characterising it?
+- Should the citation name Argus Agent Test Lab, or point at the registry entry only?
+- Is there a preferred link target — the seal record, the `verify-registry.mjs` command, or this issue?
+- If you'd rather I not cite it at all, say so and I'll drop it. No hard feelings either way; the fixes were worth the run by themselves.
+
+And if the answer is yes, I'd like to know what wording you'd be comfortable defending if a third party asks you about it next year.
+
+Thanks again for the battery. It found the two things my own 759 tests could not, because both live at a boundary rather than in a branch.
+
+— Rozenberg
+

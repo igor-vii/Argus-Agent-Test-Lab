@@ -1,0 +1,64 @@
+{
+  "$comment": "FREEZE-0036 (prereg) — machine-readable mirror of the pre-registration freeze POSTED in Rozenberg888/x402-lens#1 at 2026-12-02T05:54:17Z, before the run. Schedule amendment (disclosed): the posted fallback date was Mon Dec 7 with an objections window through Fri Dec 4 EOD UTC; the run executed 2026-12-02 on operator go — vendor pre-cleared the pins and the timeline via the two comments frozen verbatim below; pins and frozen expectations unchanged; amendment disclosed in the record notes and in the vendor result post.",
+  "record_slot": "0036",
+  "run_id": "argus-0036-x402-lens-0.2.5-rerun-d01-d21",
+  "expected_record_type": "seal if every verdict delta vs seal-0023 is an allowed one (the two fixes under test PASS, CLI hardening DOCUMENTED) and no session regresses; finding otherwise (decided by results, never retro-fitted)",
+  "subject": {
+    "component": "@x402-lens/{core,server,express,cli}",
+    "version": "0.2.5",
+    "npm_integrity": {
+      "@x402-lens/core": "sha512-t+NU0nckvDbwSHzi8ClKxJ1kvtKOjVe0qWIHbPwj5wbzBGIuwAr4mtJnhPDQhKobhB230lLKveMZLgF46R329A==",
+      "@x402-lens/server": "sha512-j94nPIunl7QpmlMwWpoEBUIHrjhnDmu+oYY/85jZUIk57fkvSl8WW72RO67gdaus0DXAdfiBXwG5f7E66TUtmA==",
+      "@x402-lens/express": "sha512-i3g/Lgu+8y7xLqm9KzrWmFA+griZHN4Tb2gIh2L8jqLUvhl950EdybyYnL6xbc/05Q/vvm7aR5+uhSD2/XqHVQ==",
+      "@x402-lens/cli": "sha512-xZiXP3VOkGEKKVVJXozsitEQFM72bNhXNFNN03bZZWisGHagCmb49mVEwtpbDn8f2MwVJ9g8gMspBWkxJKTPkA=="
+    },
+    "npm_dist_tags_latest_at_freeze": "0.2.5",
+    "repo": "https://github.com/Rozenberg888/x402-lens (public repo; the rerun drives the published npm artifacts, not a git checkout)",
+    "git_source_equivalent": "b0b394e — recorded as the source-equivalent of the exact 0.2.1 delta, per vendor comment 2026-11-28T23:03:27Z"
+  },
+  "rerun_of": {
+    "record": "argus-seal-0023",
+    "subject_at_0023": "Rozenberg888/x402-lens @ 1a99549, packages 0.2.0, built dist",
+    "result_0023": "21 sealed sessions: 18 PASS / 3 DOCUMENTED / 0 FAIL; 2 defects found (settle-failure findings empty; flat facilitatorHeaders rejected only at request time), both fixed by the vendor in 0.2.1+"
+  },
+  "issued_conditions_verbatim": [
+    {
+      "author": "Rozenberg888",
+      "created_at": "2026-11-18T17:22:31Z",
+      "quote": "No objections to your timeline.",
+      "body_sha256": "ccf8728a68409f57fd5f4319d9f4b926ea4d2472e86429f0bd2e079a779f18fb",
+      "verbatim_text_file": "vendor-condition-2026-11-18.txt",
+      "fix_claims_pinned": "payment.settle_failed -> settleResponseFromError + populated findings; flat facilitatorHeaders -> ConfigError at config time"
+    },
+    {
+      "author": "Rozenberg888",
+      "created_at": "2026-11-28T23:03:27Z",
+      "quote": "…your call, and I'll describe it the way you pin it.",
+      "body_sha256": "9adfd6bcf41e65c1749353d8bde244134a338bb5e68e0e9eac478bc595095f28",
+      "verbatim_text_file": "vendor-condition-2026-11-28.txt",
+      "fix_claims_pinned": "payment.settle_failed carries populated findings via settleResponseFromError (packages/core/src/settle-error.ts); a flat facilitatorHeaders throws ConfigError during config resolution; later releases only add hardening around them"
+    }
+  ],
+  "readme_pins": {
+    "provenance": "shipped @x402-lens/express README (node_modules, npm 0.2.5) — §CORS quoted in the record notes for the CLI hardening verdict"
+  },
+  "budget": "$0.00 — lab-owned mock facilitator on 127.0.0.1, settlement mocked, per-session throwaway unfunded keys; no live chain, no external network, nothing signed",
+  "battery": "the frozen D-01…D-21 corpus, unchanged (21 sealed sessions + 1 unsealed preflight), harness = seal-0023 argus-battery kit with the two freeze-driven rerun changes (flat-headers runner asserts config-time rejection; config surface adds the flat_headers scenario); fresh facilitator + fresh SUT process + fresh client per session",
+  "frozen_expectations": {
+    "pass_rows": "the 18 seal-0023 PASS rows unchanged (no regressions; the two fixes under test may upgrade DOCUMENTED→PASS; the CLI hardening may move PASS→DOCUMENTED per the shipped README §CORS)",
+    "settle_failure_diagnosis": "the settle-failure diagnosis path yields settlement_failed (terminal) or the non-terminal settlement_pending finding — populated findings on payment.settle_failed",
+    "flat_headers": "flat facilitatorHeaders rejected with ConfigError at config time, before any request",
+    "divergences": "zero new divergences — every verdict delta vs the sealed 0023 fixture must be one of the three enumerated allowed deltas",
+    "documented_recheck": "D-05/D-15/D-17 re-checked as documented"
+  },
+  "registry_binding": {
+    "chain_head_at_freeze": "09eef3d008581a341c5ae8a6e7cb5ba5d8e956f326a538138eff4358c8d08890 (36 records 0000-0035, verify-registry green on clone a4a69cbabf83)",
+    "prereg_source": "posted comment 2026-12-02T05:54:17Z in x402-lens#1; this file is the pack mirror; sha256 recorded in the draft subject.prereg",
+    "battery_committed_with_evidence": "battery-lens-a10-rerun.mjs committed together with the evidence pack (RUNBOOK P1 note: the freeze CONTENT was public pre-run; the battery file hash is pinned in the draft evidence array)"
+  },
+  "identity_and_disclosure": {
+    "operator_go": "operator (igor-vii) instructed the run after posting the freeze; amendment disclosed here and to the vendor",
+    "prep_probes_disclosed": "config_probe flat_headers / missing_config / multi_network_ok against the installed 0.2.5 before the battery (local, $0.00) — pinned the rejection shape: {threw:true, name:ConfigError, field:facilitatorHeaders, message:…rejected at config time.}",
+    "no_retries": "1 canonical clean run per session; the single earlier attempt (run-1) is preserved as methodology evidence (matcher artifact on l_cli_inspect_doctor), raw ledgers lab-local"
+  }
+}
