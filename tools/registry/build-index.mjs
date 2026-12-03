@@ -54,7 +54,7 @@ const row = (r) => {
     : `${r.subject?.component ?? r.subject?.repo ?? ''} ${r.subject?.version ?? ''}`;
   const status = r.type === 'seal'
     ? sealVerdictCell(r)
-    : `${r.status?.state ?? '?'}${r.status?.note ? ' — ' + r.status.note : ''}`;
+    : `${r.status?.state ?? '—'}${r.status?.note ? ' — ' + r.status.note : ''}`;
   return `| #${r.seq} | \`${r.record_id}\` | ${subject} | ${r.title} | ${status} | ${(r.issued_at ?? '').slice(0, 10)} |`;
 };
 
@@ -76,7 +76,7 @@ const sealVerdictCell = (r) => {
 };
 
 const rowCorr = (r) =>
-  `| #${r.seq} | \`${r.record_id}\` | ${r.amends?.label ?? '—'} → #${r.amends?.seq ?? '?'} | ${r.title} | ${r.status?.state ?? '?'} | ${(r.issued_at ?? '').slice(0, 10)} |`;
+  `| #${r.seq} | \`${r.record_id}\` | ${r.amends?.label ?? '—'} → #${r.amends?.seq ?? '—'} | ${r.title} | ${r.status?.state ?? '—'} | ${(r.issued_at ?? '').slice(0, 10)} |`;
 
 const md = `# Argus registry — INDEX (generated; do not edit)
 
