@@ -22,6 +22,9 @@ export function LatestSealBlock() {
     typeof rec.subject === "string"
       ? rec.subject
       : ((rec.subject as { component?: string } | null)?.component ?? "");
+  /* header line stays compact: the full rerun note lives in the title attr */
+  const subjectHead = subjectText.split(" — ")[0] ?? subjectText;
+  const hasDetails = rec.scenarios.some((s) => s.detail);
 
   return (
     <article
@@ -53,7 +56,10 @@ export function LatestSealBlock() {
             {rec.record_id}
           </span>
           <span className="font-mono text-[11px] text-al-muted">{rec.date}</span>
-          <span className="font-mono text-[11px] text-al-muted">{subjectText}</span>
+          <span className="font-mono text-[11px] text-al-muted" title={subjectText}>
+            {subjectHead}
+            {subjectText !== subjectHead ? " — …" : ""}
+          </span>
         </div>
 
         <h3 className="mb-4 max-w-4xl text-lg font-semibold leading-snug text-al-text">
@@ -62,7 +68,7 @@ export function LatestSealBlock() {
 
         {/* verdict badges — the accent lives here, where it belongs */}
         <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-al-muted">verdicts</p>
-        <div className="mb-5 flex flex-wrap gap-1.5">
+        <div className={hasDetails ? "mb-3 flex flex-wrap gap-1.5" : "mb-5 flex flex-wrap gap-1.5"}>
           {rec.scenarios.map((s) => (
             <VerdictBadge
               key={s.id}
@@ -71,6 +77,27 @@ export function LatestSealBlock() {
             />
           ))}
         </div>
+
+        {/* frozen expectations — collapsed; the chips above carry the short
+         * outcome token (PASS / DOCUMENTED), the full frozen text stays here */}
+        {hasDetails && (
+          <details className="mb-5 rounded-lg border border-al-line bg-al-panel2 px-3 py-2">
+            <summary className="cursor-pointer select-none font-mono text-[11px] uppercase tracking-widest text-al-muted transition-colors hover:text-al-text">
+              frozen expectations ({rec.scenarios.filter((s) => s.detail).length})
+            </summary>
+            <ul className="mt-3 space-y-2.5">
+              {rec.scenarios
+                .filter((s) => s.detail)
+                .map((s) => (
+                  <li key={s.id} className="font-mono text-[11px] leading-relaxed text-al-muted">
+                    <span className="text-al-text">{s.id}</span>
+                    {s.doc_refs ? <span> · {s.doc_refs}</span> : null}
+                    <span className="block">{s.detail}</span>
+                  </li>
+                ))}
+            </ul>
+          </details>
+        )}
 
         {/* hash chain */}
         <p className="mb-4 font-mono text-xs leading-relaxed text-al-muted">

@@ -110,13 +110,56 @@ const toneOf = (verdict) => {
   return "info";
 };
 
-/* prereg-style seals (#0029) freeze the outcome as `expected`, not `verdict` —
- * fall back so the LATEST SEAL card never renders "undefined" chips */
-const scenarios = (rec.scenarios ?? []).map((s) => ({
-  id: s.id ?? "",
-  verdict: s.verdict ?? s.expected ?? "",
-  tone: toneOf(s.verdict ?? s.expected ?? ""),
-}));
+/* prereg-style seals (#0029, #0036) freeze the outcome as `expected`, not
+ * `verdict`; the actual per-scenario outcome for such runs lives in
+ * findings_summary.by_session / .by_row ("PASS — …", "MATCH — …",
+ * "DOCUMENTED — …"). Rendering the frozen expectation text as a chip made the
+ * LATEST SEAL card explode (#0036: 21 chips × ~300 chars of frozen text).
+ * Chips carry the short outcome token; the full frozen text moves to `detail`
+ * and renders collapsed (see latest-seal.tsx). */
+const CHIP_MAX = 48;
+const sessionOutcomes = (() => {
+  const raw = rec.findings_summary?.by_session ?? rec.findings_summary?.by_row;
+  return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+})();
+const outcomeToken = (text) => String(text).split(/\s+[—–]\s+/)[0].trim();
+
+const chipFor = (s) => {
+  const frozen = String(s.verdict ?? s.expected ?? "").trim();
+  if (frozen.length > 0 && frozen.length <= CHIP_MAX) {
+    return { verdict: frozen, tone: toneOf(frozen), detail: "" };
+  }
+  if (sessionOutcomes) {
+    const key = Object.keys(sessionOutcomes).find(
+      (k) => k === s.id || k.startsWith(`${s.id}_`) || k.startsWith(`${s.id}-`),
+    );
+    if (key) {
+      const token = outcomeToken(sessionOutcomes[key]);
+      if (token && token.length <= CHIP_MAX) {
+        return { verdict: token, tone: toneOf(token), detail: frozen };
+      }
+    }
+  }
+  /* nothing shorter derivable — truncate the chip to a word boundary and
+   * keep the full text in `detail` (never a generic dead label) */
+  if (frozen.length > CHIP_MAX) {
+    const cut = frozen.slice(0, CHIP_MAX - 1).replace(/\s+\S*$/, "");
+    return { verdict: `${cut}…`, tone: toneOf(frozen), detail: frozen };
+  }
+  return { verdict: frozen, tone: toneOf(frozen), detail: "" };
+};
+
+const scenarios = (rec.scenarios ?? []).map((s) => {
+  const chip = chipFor(s);
+  return {
+    id: s.id ?? "",
+    case: s.case ?? "",
+    verdict: chip.verdict,
+    tone: chip.tone,
+    doc_refs: s.doc_refs ?? "",
+    detail: chip.detail,
+  };
+});
 const counts = {};
 for (const s of scenarios) counts[s.tone] = (counts[s.tone] ?? 0) + 1;
 

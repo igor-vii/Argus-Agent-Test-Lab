@@ -46,6 +46,15 @@ function SealNode({
 export function ChainExplorer() {
   const [selected, setSelected] = useState<Seal>(SEALS[SEALS.length - 1]);
 
+  /* joined notes paragraphs (#0029+) render as a short teaser plus a collapsed
+   * full-text block — the explorer panel stays scannable */
+  const SUMMARY_INLINE_CHARS = 360;
+  const fullSummary = selected.summary ?? "";
+  const isLongSummary = fullSummary.length > SUMMARY_INLINE_CHARS;
+  const inlineSummary = isLongSummary
+    ? `${fullSummary.slice(0, SUMMARY_INLINE_CHARS).replace(/\s+\S*$/, "")} …`
+    : fullSummary;
+
   return (
     <div className="rounded-2xl border border-al-line bg-al-panel">
       {/* terminal header */}
@@ -87,7 +96,19 @@ export function ChainExplorer() {
         </div>
 
         <h3 className="mb-2 text-lg font-semibold text-al-text">{selected.title}</h3>
-        <p className="mb-4 max-w-3xl text-sm leading-relaxed text-al-muted">{selected.summary}</p>
+        <p className="mb-4 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-al-muted">
+          {inlineSummary}
+        </p>
+        {isLongSummary && (
+          <details className="mb-4 max-w-3xl rounded-lg border border-al-line bg-al-panel2 px-3 py-2">
+            <summary className="cursor-pointer select-none font-mono text-[11px] uppercase tracking-widest text-al-muted transition-colors hover:text-al-text">
+              full record notes ({fullSummary.length} chars)
+            </summary>
+            <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-al-muted">
+              {fullSummary}
+            </p>
+          </details>
+        )}
 
         <div className="grid gap-4 md:grid-cols-2">
           <div>
@@ -97,6 +118,23 @@ export function ChainExplorer() {
                 <VerdictBadge key={v.id} label={`${v.id}: ${v.verdict}`} tone={v.tone} />
               ))}
             </div>
+            {selected.verdict_details && selected.verdict_details.length > 0 && (
+              <details className="mt-3 rounded-lg border border-al-line bg-al-panel2 px-3 py-2">
+                <summary className="cursor-pointer select-none font-mono text-[11px] uppercase tracking-widest text-al-muted transition-colors hover:text-al-text">
+                  frozen expectations ({selected.verdict_details.length})
+                </summary>
+                <ul className="mt-2 space-y-2">
+                  {selected.verdict_details.map((d) => (
+                    <li key={d.id} className="font-mono text-[11px] leading-relaxed text-al-muted">
+                      <span className="text-al-text">{d.id}</span>
+                      {d.doc_refs ? <span> · {d.doc_refs}</span> : null}
+                      {d.case ? <span> — {d.case}</span> : null}
+                      <span className="block">{d.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
             <p className="mt-3 font-mono text-[11px] text-al-muted">
               {selected.evidence} hash-pinned evidence file{selected.evidence === 1 ? "" : "s"}
             </p>

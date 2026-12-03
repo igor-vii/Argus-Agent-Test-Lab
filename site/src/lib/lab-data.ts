@@ -51,6 +51,9 @@ export interface Seal {
   subject: string;
   summary: string;
   verdicts: SealVerdict[];
+  /* full frozen-expectation / observed text for chips that were shortened to
+   * an outcome token (PASS / MATCH / DOCUMENTED …) by gen-seals-catalog.mjs */
+  verdict_details?: { id: string; case?: string; doc_refs?: string; detail: string }[];
   findings: SealFinding[];
   evidence: number;
   links?: { label: string; href: string }[];

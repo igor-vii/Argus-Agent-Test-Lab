@@ -94,11 +94,15 @@ function findingsItems(raw) {
       });
   }
   if (raw && typeof raw === "object") {
-    return Object.entries(raw).map(([id, text]) => ({
-      id,
-      severity: "info",
-      text: String(text),
-    }));
+    /* nested blocks (by_session / by_row / live_evidence_only) rendered as
+     * "[object Object]" junk rows — keep scalar counters and strings only */
+    return Object.entries(raw)
+      .filter(([, v]) => v == null || typeof v !== "object")
+      .map(([id, text]) => ({
+        id,
+        severity: "info",
+        text: String(text),
+      }));
   }
   return [];
 }
@@ -124,17 +128,66 @@ let editorialCount = 0;
 
 for (const f of files) {
   const rec = JSON.parse(fs.readFileSync(path.join(RECORDS_DIR, f), "utf8"));
+
+  /* verdict chips: keep short outcome tokens; shorten long frozen/observed
+   * text via findings_summary.by_session / .by_row ("PASS — …", "MATCH — …",
+   * "DOCUMENTED — …"); the full text lands in verdict_details so the chain
+   * explorer can show it collapsed. (#0036: 21 chips × ~300 frozen-expectation
+   * characters blew up the explorer panel.) */
+  const CHIP_MAX = 48;
+  const fsAny = rec.findings_summary ?? {};
+  const sessionOutcomes =
+    [fsAny.by_session, fsAny.by_row].find(
+      (m) => m && typeof m === "object" && !Array.isArray(m),
+    ) ?? null;
+  const outcomeToken = (text) => String(text).split(/\s+[—–]\s+/)[0].trim();
+  const verdictDetails = [];
+  const chipFor = (s) => {
+    const frozen = String(s.verdict ?? s.expected ?? "").trim();
+    if (frozen.length > 0 && frozen.length <= CHIP_MAX) {
+      return { verdict: frozen, tone: toneOf(frozen) };
+    }
+    if (sessionOutcomes) {
+      const key = Object.keys(sessionOutcomes).find(
+        (k) => k === s.id || k.startsWith(`${s.id}_`) || k.startsWith(`${s.id}-`),
+      );
+      if (key) {
+        const token = outcomeToken(sessionOutcomes[key]);
+        if (token && token.length <= CHIP_MAX) {
+          verdictDetails.push({
+            id: s.id ?? "",
+            ...(s.case ? { case: String(s.case) } : {}),
+            ...(s.doc_refs ? { doc_refs: String(s.doc_refs) } : {}),
+            detail: frozen,
+          });
+          return { verdict: token, tone: toneOf(token) };
+        }
+      }
+    }
+    /* nothing shorter derivable — truncate the chip to a word boundary and
+     * keep the full text in verdict_details (never a generic dead label) */
+    if (frozen.length > CHIP_MAX) {
+      const cut = frozen.slice(0, CHIP_MAX - 1).replace(/\s+\S*$/, "");
+      const chipText = `${cut}…`;
+      verdictDetails.push({
+        id: s.id ?? "",
+        ...(s.case ? { case: String(s.case) } : {}),
+        ...(s.doc_refs ? { doc_refs: String(s.doc_refs) } : {}),
+        detail: frozen,
+      });
+      return { verdict: chipText, tone: toneOf(frozen) };
+    }
+    return { verdict: frozen, tone: toneOf(frozen) };
+  };
+
   // registry-derived verdicts; corrections carry no scenarios, so fall back to
   // their status (editorial overlay may override anyway)
   const derivedVerdicts =
     (rec.scenarios ?? []).length > 0
-      ? (rec.scenarios ?? []).map((s) => ({
-          id: s.id ?? "",
-          /* prereg-style seals (#0029) freeze the outcome as `expected`, not
-           * `verdict` — show that instead of rendering "undefined" chips */
-          verdict: s.verdict ?? s.expected ?? "",
-          tone: toneOf(s.verdict ?? s.expected ?? ""),
-        }))
+      ? (rec.scenarios ?? []).map((s) => {
+          const chip = chipFor(s);
+          return { id: s.id ?? "", verdict: chip.verdict, tone: chip.tone };
+        })
       : rec.type === "correction"
         ? [{ id: "correction status", verdict: rec.status?.state ?? "applied", tone: "info" }]
         : [];
@@ -151,8 +204,16 @@ for (const f of files) {
       rec.subject?.repo ??
       rec.subject?.component ??
       (typeof rec.subject === "string" ? rec.subject : ""),
-    summary: rec.notes ?? "",
+    /* notes may be a free-text string or an array of note paragraphs (#0029+);
+     * join arrays so `summary` stays a string for the Seal type and rendering */
+    summary: Array.isArray(rec.notes)
+      ? rec.notes.map((n) => String(n)).join("\n\n")
+      : rec.notes != null && typeof rec.notes === "object"
+        ? JSON.stringify(rec.notes)
+        : (rec.notes ?? ""),
     verdicts: derivedVerdicts,
+    /* full frozen/observed text for chips shortened to an outcome token */
+    ...(verdictDetails.length ? { verdict_details: verdictDetails } : {}),
     findings: findingsItems(rec.findings_summary),
     evidence: (rec.evidence ?? []).filter((e) => e.kind === "file" && e.path).length,
     links: [
@@ -176,6 +237,9 @@ for (const f of files) {
     subject: merged.subject,
     summary: merged.summary,
     verdicts: merged.verdicts,
+    ...(Array.isArray(merged.verdict_details) && merged.verdict_details.length
+      ? { verdict_details: merged.verdict_details }
+      : {}),
     findings: merged.findings,
     evidence: merged.evidence,
     ...(Array.isArray(merged.links) && merged.links.length ? { links: merged.links } : {}),

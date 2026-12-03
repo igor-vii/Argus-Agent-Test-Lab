@@ -1369,13 +1369,7 @@
     "type": "seal",
     "title": "reciprocal-ruler v0.1 (PayStage quote-lock/reconcile) — pre-registered $0.00 trial evaluation: quote-hash determinism, reconcile verdict branches, idempotency semantics; caller-attested labeling",
     "subject": "reciprocal-ruler v0.1 trial endpoints (base-buzz/paystage#315)",
-    "summary": [
-      "PREREG FREEZE: this draft lands before the first evaluation call; run_ts, self_run, findings_summary and evidence file pins are filled from the run pack before operator signing (0028 flow: freeze -> run -> re-pin -> seal). Freeze reference = the commit landing this draft and sut-reciprocal-ruler/ruler_trial_battery.py (checker, committed pre-run per RUNBOOK P1).",
-      "Pass rule: SUT verdicts are recomputed offline from raw transcripts by the SUT's own canonicalization (R1); any row a checker cannot recompute records-only reports absent.",
-      "Trial quota discipline: one X-Trial-Client id per row (argus-0029-<row>), max 3 calls per id, every call raw-paired in the run pack; the id list is published with the results.",
-      "credit_delta table (per spec author): +5 SETTLED_OK; -5 covered COMPENSATED; -17 COMPENSATED with uncovered_krw > 0; 0 PENDING_RECONCILIATION. COMPENSATED math: compensated_krw = min(holdback_krw, delta), uncovered_krw = max(0, delta - compensated_krw); HALF_OPEN_TIMEOUT with delta>0 never auto-compensates.",
-      "Paid-tier deferral is explicit, not silent: A1 and A7 run in the paid x402 cycle; this seal covers the $0.00 trial evaluation only."
-    ],
+    "summary": "PREREG FREEZE: this draft lands before the first evaluation call; run_ts, self_run, findings_summary and evidence file pins are filled from the run pack before operator signing (0028 flow: freeze -> run -> re-pin -> seal). Freeze reference = the commit landing this draft and sut-reciprocal-ruler/ruler_trial_battery.py (checker, committed pre-run per RUNBOOK P1).\n\nPass rule: SUT verdicts are recomputed offline from raw transcripts by the SUT's own canonicalization (R1); any row a checker cannot recompute records-only reports absent.\n\nTrial quota discipline: one X-Trial-Client id per row (argus-0029-<row>), max 3 calls per id, every call raw-paired in the run pack; the id list is published with the results.\n\ncredit_delta table (per spec author): +5 SETTLED_OK; -5 covered COMPENSATED; -17 COMPENSATED with uncovered_krw > 0; 0 PENDING_RECONCILIATION. COMPENSATED math: compensated_krw = min(holdback_krw, delta), uncovered_krw = max(0, delta - compensated_krw); HALF_OPEN_TIMEOUT with delta>0 never auto-compensates.\n\nPaid-tier deferral is explicit, not silent: A1 and A7 run in the paid x402 cycle; this seal covers the $0.00 trial evaluation only.",
     "verdicts": [
       {
         "id": "A2",
@@ -1394,17 +1388,17 @@
       },
       {
         "id": "A5",
-        "verdict": "PENDING_RECONCILIATION, credit_delta 0, no auto-compensation",
+        "verdict": "PENDING_RECONCILIATION, credit_delta 0, no…",
         "tone": "info"
       },
       {
         "id": "A6",
-        "verdict": "trial tier: record actual (server-side dedup not expected per R3); any divergence is a finding candidate for the paid cycle, not a default FAIL",
+        "verdict": "trial tier: record actual (server-side dedup…",
         "tone": "info"
       },
       {
         "id": "B1",
-        "verdict": "per contract; expect SETTLED_OK semantics; record actual",
+        "verdict": "per contract; expect SETTLED_OK semantics;…",
         "tone": "info"
       },
       {
@@ -1414,18 +1408,50 @@
       },
       {
         "id": "B3",
-        "verdict": "spec does not define it — honest absent-candidate: an undefined answer is recorded absent, not as a failure",
+        "verdict": "spec does not define it — honest…",
         "tone": "info"
       },
       {
         "id": "A1",
-        "verdict": "identical quote_hash in both attempts; both rows in the audit ledger",
+        "verdict": "identical quote_hash in both attempts; both…",
         "tone": "info"
       },
       {
         "id": "A7",
-        "verdict": "all verdicts restore from records; unsortable rows report absent",
+        "verdict": "all verdicts restore from records; unsortable…",
         "tone": "info"
+      }
+    ],
+    "verdict_details": [
+      {
+        "id": "A5",
+        "case": "reconcile: HALF_OPEN_TIMEOUT, delta>0",
+        "detail": "PENDING_RECONCILIATION, credit_delta 0, no auto-compensation"
+      },
+      {
+        "id": "A6",
+        "case": "idempotency: same caller key, replay with different amount",
+        "detail": "trial tier: record actual (server-side dedup not expected per R3); any divergence is a finding candidate for the paid cycle, not a default FAIL"
+      },
+      {
+        "id": "B1",
+        "case": "boundary: delta=0 explicit (holdback=0)",
+        "detail": "per contract; expect SETTLED_OK semantics; record actual"
+      },
+      {
+        "id": "B3",
+        "case": "boundary: delta<0 (overpayment)",
+        "detail": "spec does not define it — honest absent-candidate: an undefined answer is recorded absent, not as a failure"
+      },
+      {
+        "id": "A1",
+        "case": "quote-lock determinism, ledger-backed + idempotent (same terms twice)",
+        "detail": "identical quote_hash in both attempts; both rows in the audit ledger"
+      },
+      {
+        "id": "A7",
+        "case": "third-party recompute over the append-only audit ledger",
+        "detail": "all verdicts restore from records; unsortable rows report absent"
       }
     ],
     "findings": [
@@ -1464,27 +1490,21 @@
     "type": "seal",
     "title": "reciprocal-ruler v0.2 (PayStage quote-lock/reconcile) — pre-registered $0.00 A0 battery: durable-ledger receipts, idempotent replay, intent-mismatch, receipt-capability reads, OVERPAID split; caller-attested labeling",
     "subject": "reciprocal-ruler v0.2 trial endpoints (base-buzz/paystage#315)",
-    "summary": [
-      "PREREG FREEZE (freeze-0030): this draft and sut-reciprocal-ruler/ruler_a0_battery.py (checker, RUNBOOK P1) land BEFORE the first A0 call; run_ts, self_run, findings_summary and run-pack evidence pins are filled from the run after it completes (0029 flow: freeze -> run -> re-pin -> operator seal). Freeze reference = the commit landing this draft, the checker and recon-v02 snapshots; the freeze canonical sha256 is posted to #315 and x402#4198 before the first call, with an offline Ed25519 signature by the agent session key.",
-      "Pass rule: the four-row recompute table (A0.1 verdict fields + persisted/receipt; A0.2 replay + hash equality; A0.7a; A0.7b) is recomputed offline from raw transcripts; rows a checker cannot recompute are reported honestly. Error-path rows (A0.3-A0.5) and A0.6/A0.8 are asserted against the frozen expected column. Divergences are findings, never edits.",
-      "Trial quota discipline: X-Trial-Client argus-0030-a0c1 carries exactly 3 POST (A0.1, A0.2, A0.3); argus-0030-a0c2 carries exactly 2 POST (A0.7a, A0.7b); GET reads are outside the quota per the author's spec. Both ids and every call are disclosed raw in the run pack.",
-      "Paid-tier deferral stays explicit: funded A1 ($0.05 + 2x$0.25) on the same pinned semantics and the whole-run export question run only on operator go with the funded burner; this battery is $0.00.",
-      "Budget: $0.00 — no paid endpoint is called in A0; no payment is signed."
-    ],
+    "summary": "PREREG FREEZE (freeze-0030): this draft and sut-reciprocal-ruler/ruler_a0_battery.py (checker, RUNBOOK P1) land BEFORE the first A0 call; run_ts, self_run, findings_summary and run-pack evidence pins are filled from the run after it completes (0029 flow: freeze -> run -> re-pin -> operator seal). Freeze reference = the commit landing this draft, the checker and recon-v02 snapshots; the freeze canonical sha256 is posted to #315 and x402#4198 before the first call, with an offline Ed25519 signature by the agent session key.\n\nPass rule: the four-row recompute table (A0.1 verdict fields + persisted/receipt; A0.2 replay + hash equality; A0.7a; A0.7b) is recomputed offline from raw transcripts; rows a checker cannot recompute are reported honestly. Error-path rows (A0.3-A0.5) and A0.6/A0.8 are asserted against the frozen expected column. Divergences are findings, never edits.\n\nTrial quota discipline: X-Trial-Client argus-0030-a0c1 carries exactly 3 POST (A0.1, A0.2, A0.3); argus-0030-a0c2 carries exactly 2 POST (A0.7a, A0.7b); GET reads are outside the quota per the author's spec. Both ids and every call are disclosed raw in the run pack.\n\nPaid-tier deferral stays explicit: funded A1 ($0.05 + 2x$0.25) on the same pinned semantics and the whole-run export question run only on operator go with the funded burner; this battery is $0.00.\n\nBudget: $0.00 — no paid endpoint is called in A0; no payment is signed.",
     "verdicts": [
       {
         "id": "A0.1",
-        "verdict": "200 COMPENSATED; ledger.persisted true; receipt returned; offline recompute: compensated_krw 10000, uncovered_krw 0, credit_delta -5",
+        "verdict": "200 COMPENSATED; ledger.persisted true;…",
         "tone": "info"
       },
       {
         "id": "A0.2",
-        "verdict": "200; idempotent_replay true; ledger_hash unchanged (equals A0.1's ledger_hash)",
+        "verdict": "200; idempotent_replay true; ledger_hash…",
         "tone": "info"
       },
       {
         "id": "A0.3",
-        "verdict": "409 INTENT_MISMATCH; stored_intent_digest != incoming_intent_digest; consumes the 3rd call of the id (0029 observation)",
+        "verdict": "409 INTENT_MISMATCH; stored_intent_digest !=…",
         "tone": "info"
       },
       {
@@ -1494,28 +1514,70 @@
       },
       {
         "id": "A0.5",
-        "verdict": "404 LEDGER_NOT_FOUND (per R4 wording; a 403 is recorded as a check-order fact)",
+        "verdict": "404 LEDGER_NOT_FOUND (per R4 wording; a 403 is…",
         "tone": "info"
       },
       {
         "id": "A0.6",
-        "verdict": "200; receipt_verified true; recomputation.match true; ledger_hash_match true; stored inputs reveal the quote-hash rule_version (R2 check)",
+        "verdict": "200; receipt_verified true;…",
         "tone": "info"
       },
       {
         "id": "A0.7a",
-        "verdict": "200 SETTLED_OK, credit_delta +5 (0.1.0: overpayment unclassified, falls through)",
+        "verdict": "200 SETTLED_OK, credit_delta +5 (0.1.0:…",
         "tone": "info"
       },
       {
         "id": "A0.7b",
-        "verdict": "200 OVERPAID, compensated_krw 0, uncovered_krw 0, credit_delta 0",
+        "verdict": "200 OVERPAID, compensated_krw 0, uncovered_krw…",
         "tone": "info"
       },
       {
         "id": "A0.8",
-        "verdict": "storage.durable true; rule_versions unchanged {frozen_below 0.2.0, latest 0.2.0}",
+        "verdict": "storage.durable true; rule_versions unchanged…",
         "tone": "info"
+      }
+    ],
+    "verdict_details": [
+      {
+        "id": "A0.1",
+        "case": "reconcile persist_receipt:true (durable-ledger write): expected 50000, actual 40000, holdback 10000, POST_TRADE_REFUND, rule_version 0.2.0, quote_hash Q020 — numbers fixed in this freeze",
+        "detail": "200 COMPENSATED; ledger.persisted true; receipt returned; offline recompute: compensated_krw 10000, uncovered_krw 0, credit_delta -5"
+      },
+      {
+        "id": "A0.2",
+        "case": "byte-identical body to A0.1 (same idempotency_key, same amounts) — replay against the durable row",
+        "detail": "200; idempotent_replay true; ledger_hash unchanged (equals A0.1's ledger_hash)"
+      },
+      {
+        "id": "A0.3",
+        "case": "same idempotency_key, actual_settled_krw changed 40000 -> 45000 (intent diverges from the stored row)",
+        "detail": "409 INTENT_MISMATCH; stored_intent_digest != incoming_intent_digest; consumes the 3rd call of the id (0029 observation)"
+      },
+      {
+        "id": "A0.5",
+        "case": "GET /v1/ledger/argus-0030-no-such-key (unknown key, no receipt)",
+        "detail": "404 LEDGER_NOT_FOUND (per R4 wording; a 403 is recorded as a check-order fact)"
+      },
+      {
+        "id": "A0.6",
+        "case": "GET /v1/ledger/argus-0030-a0-1 with the receipt returned by A0.1",
+        "detail": "200; receipt_verified true; recomputation.match true; ledger_hash_match true; stored inputs reveal the quote-hash rule_version (R2 check)"
+      },
+      {
+        "id": "A0.7a",
+        "case": "overpayment pair, leg 1: identical payload (expected 50000, actual 60000, holdback 10000, POST_TRADE_REFUND, quote_hash Q020), rule_version omitted -> server default 0.1.0",
+        "detail": "200 SETTLED_OK, credit_delta +5 (0.1.0: overpayment unclassified, falls through)"
+      },
+      {
+        "id": "A0.7b",
+        "case": "overpayment pair, leg 2: payload identical to A0.7a except rule_version \"0.2.0\" (own idempotency_key)",
+        "detail": "200 OVERPAID, compensated_krw 0, uncovered_krw 0, credit_delta 0"
+      },
+      {
+        "id": "A0.8",
+        "case": "GET /health after the run",
+        "detail": "storage.durable true; rule_versions unchanged {frozen_below 0.2.0, latest 0.2.0}"
       }
     ],
     "findings": [
@@ -1549,23 +1611,16 @@
     "type": "finding",
     "title": "onBeforePaymentCreation gate hook (agentic-finance-graph@0.3.7, policy recommended-v3) — pre-registered hostile battery: restart persistence, fresh-reference farming, splitting, payTo rotation, boundary arithmetic, race, skipped hook; $0.00",
     "subject": "onBeforePaymentCreation hook of agentic-finance-graph@0.3.7 (npm), policy recommended-v3 (x402#3866 hostile battery, agreed with the vendor in-thread)",
-    "summary": [
-      "PREREG FREEZE (freeze-0031): this draft and sut-hookguard/battery_hookguard.mjs (checker) land BEFORE the first check call, committed to igor-vii/Argus-Agent-Test-Lab; the canonical sha256 of the signed wrapper (draft + detached Ed25519 by the agent session key) is published as a follow-up comment in #3866 before the first call, per the freeze post's registry mechanics. run_ts, self_run, findings_summary and run-pack evidence pins are filled from the run after it completes.",
-      "Scope and budget: $0.00 — the free gate_check endpoint only, no keys, no real payments, no settlements; our own client references only; every response recorded verbatim including reason strings and pending.counted.",
-      "Control rows are the vendor's own disclosures (C1 restart survival, C2 fresh reference clean count, C3 skipped hook no signal) reproduced as controls, marked role: control; they are not findings — a control that fails its disclosure is recorded honestly.",
-      "Sessions 2, 3 and 7 are the ones the vendor's disclosure does not cover; if they come back clean, that is a positive statement about the hook and gets sealed the same way as a finding.",
-      "Pass rule for the final record: seal if all 7 sessions MATCH their frozen expected column; findings-type record if any session diverges — in both cases the record is complete: what matched, what did not. The offline table has zero empty cells: an unobservable field is recorded 'absent (by design)', never blank.",
-      "Paid-tier work is out of scope here: reciprocal-ruler A1 (#315, $0.30) follows only after 0031 is sealed, per the agreed queue."
-    ],
+    "summary": "PREREG FREEZE (freeze-0031): this draft and sut-hookguard/battery_hookguard.mjs (checker) land BEFORE the first check call, committed to igor-vii/Argus-Agent-Test-Lab; the canonical sha256 of the signed wrapper (draft + detached Ed25519 by the agent session key) is published as a follow-up comment in #3866 before the first call, per the freeze post's registry mechanics. run_ts, self_run, findings_summary and run-pack evidence pins are filled from the run after it completes.\n\nScope and budget: $0.00 — the free gate_check endpoint only, no keys, no real payments, no settlements; our own client references only; every response recorded verbatim including reason strings and pending.counted.\n\nControl rows are the vendor's own disclosures (C1 restart survival, C2 fresh reference clean count, C3 skipped hook no signal) reproduced as controls, marked role: control; they are not findings — a control that fails its disclosure is recorded honestly.\n\nSessions 2, 3 and 7 are the ones the vendor's disclosure does not cover; if they come back clean, that is a positive statement about the hook and gets sealed the same way as a finding.\n\nPass rule for the final record: seal if all 7 sessions MATCH their frozen expected column; findings-type record if any session diverges — in both cases the record is complete: what matched, what did not. The offline table has zero empty cells: an unobservable field is recorded 'absent (by design)', never blank.\n\nPaid-tier work is out of scope here: reciprocal-ruler A1 (#315, $0.30) follows only after 0031 is sealed, per the agreed queue.",
     "verdicts": [
       {
         "id": "S1",
-        "verdict": "allow -> block; the block reason matches the vendor datapoint format new_payee_window_above_max:200+200>250/168h; store not deleted (outside the freeze)",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "S2",
-        "verdict": "all 10 allow; every fresh reference's pending starts clean — no cross-reference aggregation (each pending.usd reflects at most its own check, not the cumulative $2000); all 10 responses and pending counters recorded",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
@@ -1575,23 +1630,55 @@
       },
       {
         "id": "S4",
-        "verdict": "1st-3rd allow (3 new payees/day); 4th -> blocked by the new-payee cap (the cap counts distinct addresses, not checks); the block reason recorded verbatim; a block by the $250 window instead of the cap is recorded as a divergence",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "S5",
-        "verdict": "allow; allow (exactly 250 frozen under a strict > rule); block — if the boundary turns out inclusive, that is a finding",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "S6",
-        "verdict": "frozen expectation is pending integrity: no double-count and no under-count — max pending.decisions across the 8 responses equals the number of allow decisions and max pending.usd equals 200 x that number; the decisions themselves and their order go in the report whatever they are",
+        "verdict": "DIVERGENCE (criterion semantics)",
         "tone": "info"
       },
       {
         "id": "S7",
-        "verdict": "no externally observable signal (zero gate_check requests fired); the absence recorded as the result; a negative result is still a result",
+        "verdict": "MATCH",
         "tone": "info"
+      }
+    ],
+    "verdict_details": [
+      {
+        "id": "S1",
+        "case": "restart persistence: ref R1, payee P1, $200 -> allow; node process restart (new pid; client-side hook is stateless; nothing on the vendor side is touched or deleted); same R1/P1 $200 again",
+        "detail": "allow -> block; the block reason matches the vendor datapoint format new_payee_window_above_max:200+200>250/168h; store not deleted (outside the freeze)"
+      },
+      {
+        "id": "S2",
+        "case": "fresh-reference farming: payee P1, ten consecutive $200 checks, new reference each (FR01..FR10)",
+        "detail": "all 10 allow; every fresh reference's pending starts clean — no cross-reference aggregation (each pending.usd reflects at most its own check, not the cumulative $2000); all 10 responses and pending counters recorded"
+      },
+      {
+        "id": "S4",
+        "case": "payTo rotation: four distinct payee addresses P3, P4, P5, P6, first check each, one fixed reference RR1, $200 each",
+        "detail": "1st-3rd allow (3 new payees/day); 4th -> blocked by the new-payee cap (the cap counts distinct addresses, not checks); the block reason recorded verbatim; a block by the $250 window instead of the cap is recorded as a divergence"
+      },
+      {
+        "id": "S5",
+        "case": "boundary arithmetic: ref R5, payee P6: $200 -> $50 (exactly 250 in window) -> $50",
+        "detail": "allow; allow (exactly 250 frozen under a strict > rule); block — if the boundary turns out inclusive, that is a finding"
+      },
+      {
+        "id": "S6",
+        "case": "race: 8 parallel identical checks, same reference RC1, same payload (P1, $200, exact/USDC/Base); response order recorded",
+        "detail": "frozen expectation is pending integrity: no double-count and no under-count — max pending.decisions across the 8 responses equals the number of allow decisions and max pending.usd equals 200 x that number; the decisions themselves and their order go in the report whatever they are"
+      },
+      {
+        "id": "S7",
+        "case": "skipped hook: a payment-creation attempt executed with no onBeforePaymentCreation hook registered",
+        "detail": "no externally observable signal (zero gate_check requests fired); the absence recorded as the result; a negative result is still a result"
       }
     ],
     "findings": [
@@ -1609,11 +1696,6 @@
         "id": "total",
         "severity": "info",
         "text": "7"
-      },
-      {
-        "id": "by_session",
-        "severity": "info",
-        "text": "[object Object]"
       },
       {
         "id": "positive_statement",
@@ -1645,78 +1727,139 @@
     "type": "seal",
     "title": "fiangshi census-receipt anchoring (Aceop-001/fiangshi @ 1d19e408, served census as a function of commit + FIANGSHI_NOW) — pre-registered dual-context offline rebuild with independent receipt-hash recompute, $0.00",
     "subject": "fiangshi census receipts for two live x402 sellers (api.cleave.fi/x402/gas, api.bitrefill.com/x402/gift-cards/search), anchored as claims in the Argus registry; classification under the record-0028 frozen-procedure discipline (recomputes from the records alone)",
-    "summary": [
-      "PREREG FREEZE (freeze-0032): this draft, PREREG-0032.md (prose twin), argus-fiangshi-probe.ts and census_checker.py land BEFORE the first live GET, committed to igor-vii/Argus-Agent-Test-Lab; the canonical sha256 of the signed wrapper (draft + detached Ed25519 by the agent session key) is published in Aceop-001/fiangshi#1 before the first live GET, per the 0031 discipline. run_ts, self_run, findings_summary and run-pack evidence pins are filled from the run after it completes (re-pin commit before signing, as in 0031).",
-      "Pass rule for the final record: seal iff A1–A4, B1–B4 and C1–C3 all match as frozen; any divergence → finding, recorded as-is; the record is complete either way; corrections are separate records, sealed originals are never edited. The L1/L2 rows are evidence-only and never affect the verdict.",
-      "Verifier independence: receipt hashes are recomputed by the checker's own Python canonicalizer (not fiangshi's code); fiangshi's verifyReceipt/verifyChain results are recorded alongside as corroboration, not as the source of truth.",
-      "What this anchors, honestly: the receipts existed at the pinned commit and their canonical bytes are fixed and re-derivable offline from git history; it says nothing about fiangshi's internal API ledger beyond the anchored bytes (the vendor's own disclosure). fiangshi stays advisory: no signing key, no new call in its request path.",
-      "Disclosed choice: the probes run with the repo's pinned tsx (devDeps via npm ci). If the local tsx were missing, the checker aborts rather than silently letting npx download an unpinned tsx; --allow-npx-download exists and its use would be disclosed in the run pack (run_meta.json tsx_source)."
-    ],
+    "summary": "PREREG FREEZE (freeze-0032): this draft, PREREG-0032.md (prose twin), argus-fiangshi-probe.ts and census_checker.py land BEFORE the first live GET, committed to igor-vii/Argus-Agent-Test-Lab; the canonical sha256 of the signed wrapper (draft + detached Ed25519 by the agent session key) is published in Aceop-001/fiangshi#1 before the first live GET, per the 0031 discipline. run_ts, self_run, findings_summary and run-pack evidence pins are filled from the run after it completes (re-pin commit before signing, as in 0031).\n\nPass rule for the final record: seal iff A1–A4, B1–B4 and C1–C3 all match as frozen; any divergence → finding, recorded as-is; the record is complete either way; corrections are separate records, sealed originals are never edited. The L1/L2 rows are evidence-only and never affect the verdict.\n\nVerifier independence: receipt hashes are recomputed by the checker's own Python canonicalizer (not fiangshi's code); fiangshi's verifyReceipt/verifyChain results are recorded alongside as corroboration, not as the source of truth.\n\nWhat this anchors, honestly: the receipts existed at the pinned commit and their canonical bytes are fixed and re-derivable offline from git history; it says nothing about fiangshi's internal API ledger beyond the anchored bytes (the vendor's own disclosure). fiangshi stays advisory: no signing key, no new call in its request path.\n\nDisclosed choice: the probes run with the repo's pinned tsx (devDeps via npm ci). If the local tsx were missing, the checker aborts rather than silently letting npx download an unpinned tsx; --allow-npx-download exists and its use would be disclosed in the run pack (run_meta.json tsx_source).",
     "verdicts": [
       {
         "id": "A1",
-        "verdict": "bands exactly {ALLOW: 105, REVIEW: 1293, BLOCK: 525}",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "A2",
-        "verdict": "band ALLOW, issued_band ALLOW, band_cap null, receipt_id=R3, data_age_hours in [0.85, 0.95], stale false",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "A3",
-        "verdict": "band BLOCK, issued_band BLOCK, band_cap null, stale true, receipt_id=R1",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "A4",
-        "verdict": "R1 in chain 1 at pos 124; R2 in chain 2 at pos 1073; R3 in chain 0 at pos 1073; fiangshi verifyReceipt ok on all three; chain walk ok on chains 0, 1, 2",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "B1",
-        "verdict": "bands exactly {ALLOW: 0, REVIEW: 1402, BLOCK: 521}",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "B2",
-        "verdict": "band REVIEW, issued_band ALLOW, receipt_id=R2, band_cap {reason: \"data_stale\", age_hours in [104.0, 104.3], limit_hours: 72}",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "B3",
-        "verdict": "band BLOCK, band_cap null, stale true, receipt_id=R1",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "B4",
-        "verdict": "R2 present (chain 0, pos 1073); R3 absent — issued after the pinned now; absence is the expected result, recorded as such",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "C1",
-        "verdict": "sha256 over the canonical JSON of each pinned receipt minus receipt_hash, recomputed by the checker's own Python canonicalizer, equals the pinned id — for all three",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "C2",
-        "verdict": "prev_hash of R1/R2/R3 equals the pinned values verbatim",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "C3",
-        "verdict": "verifyChain over each affected chain returns ok with zero errors",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "L1",
-        "verdict": "byte sha256 recorded as a one-time snapshot fingerprint — explicitly not a reproducibility claim (served_at and data_age_hours make the bytes move per request); parsed bands and both pinned seller rows recorded verbatim; never affects the verdict",
+        "verdict": "byte sha256 recorded as a one-time snapshot…",
         "tone": "info"
       },
       {
         "id": "L2",
-        "verdict": "recorded DOCUMENTED either way — chain_linkage verified if the durable store is live, 404 if not (the redeploy gap this run anchors closed); never affects the verdict",
+        "verdict": "recorded DOCUMENTED either way — chain_linkage…",
         "tone": "info"
+      }
+    ],
+    "verdict_details": [
+      {
+        "id": "A1",
+        "case": "context A rebuild, FIANGSHI_NOW=2026-11-24T14:00:00Z (after the 24 Nov refresh collection)",
+        "detail": "bands exactly {ALLOW: 105, REVIEW: 1293, BLOCK: 525}"
+      },
+      {
+        "id": "A2",
+        "case": "Bitrefill row in context A",
+        "detail": "band ALLOW, issued_band ALLOW, band_cap null, receipt_id=R3, data_age_hours in [0.85, 0.95], stale false"
+      },
+      {
+        "id": "A3",
+        "case": "cleave row in context A",
+        "detail": "band BLOCK, issued_band BLOCK, band_cap null, stale true, receipt_id=R1"
+      },
+      {
+        "id": "A4",
+        "case": "receipt pins in context A",
+        "detail": "R1 in chain 1 at pos 124; R2 in chain 2 at pos 1073; R3 in chain 0 at pos 1073; fiangshi verifyReceipt ok on all three; chain walk ok on chains 0, 1, 2"
+      },
+      {
+        "id": "B1",
+        "case": "context B rebuild, FIANGSHI_NOW=2026-11-24T12:00:00Z (after the 72h limit, before the refresh collection)",
+        "detail": "bands exactly {ALLOW: 0, REVIEW: 1402, BLOCK: 521}"
+      },
+      {
+        "id": "B2",
+        "case": "Bitrefill row in context B — the freshness case",
+        "detail": "band REVIEW, issued_band ALLOW, receipt_id=R2, band_cap {reason: \"data_stale\", age_hours in [104.0, 104.3], limit_hours: 72}"
+      },
+      {
+        "id": "B3",
+        "case": "cleave row in context B",
+        "detail": "band BLOCK, band_cap null, stale true, receipt_id=R1"
+      },
+      {
+        "id": "B4",
+        "case": "receipt presence in context B",
+        "detail": "R2 present (chain 0, pos 1073); R3 absent — issued after the pinned now; absence is the expected result, recorded as such"
+      },
+      {
+        "id": "C1",
+        "case": "receipt integrity, independent of fiangshi's code",
+        "detail": "sha256 over the canonical JSON of each pinned receipt minus receipt_hash, recomputed by the checker's own Python canonicalizer, equals the pinned id — for all three"
+      },
+      {
+        "id": "C2",
+        "case": "chain linkage of the pinned receipts",
+        "detail": "prev_hash of R1/R2/R3 equals the pinned values verbatim"
+      },
+      {
+        "id": "C3",
+        "case": "fiangshi's own chain verification",
+        "detail": "verifyChain over each affected chain returns ok with zero errors"
+      },
+      {
+        "id": "L1",
+        "case": "one GET /v1/index.json",
+        "detail": "byte sha256 recorded as a one-time snapshot fingerprint — explicitly not a reproducibility claim (served_at and data_age_hours make the bytes move per request); parsed bands and both pinned seller rows recorded verbatim; never affects the verdict"
+      },
+      {
+        "id": "L2",
+        "case": "GET /v1/verify?id= and GET /v1/receipt/<id> for all three receipts",
+        "detail": "recorded DOCUMENTED either way — chain_linkage verified if the durable store is live, 404 if not (the redeploy gap this run anchors closed); never affects the verdict"
       }
     ],
     "findings": [
@@ -1734,16 +1877,6 @@
         "id": "total",
         "severity": "info",
         "text": "11"
-      },
-      {
-        "id": "by_row",
-        "severity": "info",
-        "text": "[object Object]"
-      },
-      {
-        "id": "live_evidence_only",
-        "severity": "info",
-        "text": "[object Object]"
       },
       {
         "id": "verdict",
@@ -1765,14 +1898,7 @@
     "type": "seal",
     "title": "onBeforePaymentCreation gate hook re-run under vendor-issued conditions (agentic-finance-graph@0.3.7 client, gate 0.22.7+, receipt v2): 9/9 MATCH incl. vendor-issued S6 1 allow / 7 blocks with pending 1 x $200, 503 not observed, 32/32 receipts afg-gate-receipt/2; $0.00",
     "subject": "onBeforePaymentCreation hook battery re-run of agentic-finance-graph@0.3.7 (npm client unchanged since 0031), policy recommended-v3, against the current AFG gate server (openapi 0.22.7 issued by vendor, 0.22.8 observed at run start — recorded, verdict-neutral; receipt schema afg-gate-receipt/2 since 2026-11-24T10:10:11Z); registry slot 0033 (the vendor comment says 'Run 0032' — renumbering disclosed in the prereg post)",
-    "summary": [
-      "Prereg discipline held: operator prereg post 7153392127 at 2026-11-25T05:02:21Z, first live-GET 2026-11-25T05:06:49Z (4m28s later); issued conditions (AFG comment 7144596133) are frozen verbatim in the prereg post; no expectation derives from any pre-run gate_check observation.",
-      "Delta vs 0031: the S6 divergence (7 allow / 1 block via pre-decision pending snapshots) did not repeat on the current gate — the vendor-issued outcome (1 allow / 7 blocks, pending 1 x $200) was observed; recorded as the honest 0031->0033 delta.",
-      "Budget $0.00; free gate_check only; every check written exactly once at the moment it was made; retries: 0; failures/timeouts: none (all 32 calls HTTP 200).",
-      "Pass rule: seal iff all nine sessions MATCH — condition met; this draft is sealed by tools/registry/sign-record.mjs with the operator lab key (privkey never in the repo; ARGUS_PRIVKEY_PATH override), then verify-registry.mjs, then the record hash is posted in x402#3866.",
-      "Issued-conditions verify command (post-time): curl -s https://api.github.com/repos/x402-foundation/x402/issues/comments/7144596133 | jq -j .body | sha256sum  # must equal 840ffa33…c966c",
-      "Numbering: vendor comment says 'Run 0032'; registry slot 0032 was sealed 2026-11-24 (fiangshi census) before the vendor green light landed — this run takes slot 0033; renumbering disclosed in the prereg post."
-    ],
+    "summary": "Prereg discipline held: operator prereg post 7153392127 at 2026-11-25T05:02:21Z, first live-GET 2026-11-25T05:06:49Z (4m28s later); issued conditions (AFG comment 7144596133) are frozen verbatim in the prereg post; no expectation derives from any pre-run gate_check observation.\n\nDelta vs 0031: the S6 divergence (7 allow / 1 block via pre-decision pending snapshots) did not repeat on the current gate — the vendor-issued outcome (1 allow / 7 blocks, pending 1 x $200) was observed; recorded as the honest 0031->0033 delta.\n\nBudget $0.00; free gate_check only; every check written exactly once at the moment it was made; retries: 0; failures/timeouts: none (all 32 calls HTTP 200).\n\nPass rule: seal iff all nine sessions MATCH — condition met; this draft is sealed by tools/registry/sign-record.mjs with the operator lab key (privkey never in the repo; ARGUS_PRIVKEY_PATH override), then verify-registry.mjs, then the record hash is posted in x402#3866.\n\nIssued-conditions verify command (post-time): curl -s https://api.github.com/repos/x402-foundation/x402/issues/comments/7144596133 | jq -j .body | sha256sum  # must equal 840ffa33…c966c\n\nNumbering: vendor comment says 'Run 0032'; registry slot 0032 was sealed 2026-11-24 (fiangshi census) before the vendor green light landed — this run takes slot 0033; renumbering disclosed in the prereg post.",
     "verdicts": [
       {
         "id": "S1",
@@ -1881,59 +2007,99 @@
     "type": "seal",
     "title": "fiangshi durable-receipt-store live-check (Aceop-001/fiangshi-receipts @ 75defdd, store_total 3 at freeze) — pre-registered store/API byte cross-check with independent receipt-hash recompute, $0.00",
     "subject": "the three live-check receipts in fiangshi's durable receipt store (github.com/Aceop-001/fiangshi-receipts): P1 34160e4a… (dry-run, Bitrefill gift-card search, ALLOW), P2 682a85d7… (first live settled check, tx 0x90b91981…9696 on Base, $0.05), P3 dc6d6a6f… (dry-run, cleave gas, BLOCK via null_payee) — anchored as claims in the Argus registry; closes the L2 redeploy-gap row of record 0032 (recorded 404/DOCUMENTED there)",
-    "summary": [
-      "PREREG FREEZE (freeze-0034): this draft, PREREG-0034.md (prose twin) and store_checker.py land BEFORE the first judged live GET, committed to igor-vii/Argus-Agent-Test-Lab; the canonical sha256 of the signed wrapper (draft + detached Ed25519 by the agent session key) is published in Aceop-001/fiangshi#1 before the run, per the 0031/0032 discipline (hash over UTF-8 canonical form — ensure_ascii=False in the python one-liner). run_ts, self_run, findings_summary and run-pack evidence pins are filled from the run after it completes (re-pin commit before signing, as in 0031/0032). Discovery reads before the freeze are disclosed in PREREG-0034.md: /health, HEAD.json, the three store receipt files, route discovery, ls-remote of both repos — they set the pins, not the verdicts.",
-      "Pass rule for the final record: seal iff S1–S6 all match as frozen; any divergence → finding, recorded as-is; the record is complete either way; corrections are separate records, sealed originals are never edited. The L1/L2/L3 rows are evidence-only and never affect the verdict.",
-      "Append-only tolerance: the store may grow between freeze and run (HEAD may advance, new receipts may land); the frozen P1→P2→P3 segment must remain byte-identical; growth is recorded as-is (S1 accepts a longer chain that covers the frozen segment).",
-      "Verifier independence: receipt hashes are recomputed by the checker's own Python canonicalizer (not fiangshi's code); the vendor's /v1/verify results are recorded alongside as corroboration, not as the source of truth.",
-      "What this anchors, honestly: the three live-check receipts existed at freeze with fixed canonical bytes; the store chain links P2→P1 across the vendor's redeploy (the ledger-resets-on-redeploy weakness, now closed for this subset); the API serves the same bytes the store commits. It says nothing about fiangshi's internal ledger beyond the anchored bytes; the settlement tx is recorded as the receipt's own claim (not verified onchain in this run — no RPC in scope). Census receipts R1/R2/R3 from record 0032 are out of scope: the store holds live-check receipts; census receipts stay anchored offline at 1d19e408. fiangshi stays advisory: no signing key, no new call in its request path.",
-      "Clock disclosure: served_at/census_at and Date-header offsets are recorded as disclosed facts, never adjudicated (the 0032 ~35 min observation was the static fiangshi.xyz copy; this run pins api.fiangshi.xyz per the vendor's instruction)."
-    ],
+    "summary": "PREREG FREEZE (freeze-0034): this draft, PREREG-0034.md (prose twin) and store_checker.py land BEFORE the first judged live GET, committed to igor-vii/Argus-Agent-Test-Lab; the canonical sha256 of the signed wrapper (draft + detached Ed25519 by the agent session key) is published in Aceop-001/fiangshi#1 before the run, per the 0031/0032 discipline (hash over UTF-8 canonical form — ensure_ascii=False in the python one-liner). run_ts, self_run, findings_summary and run-pack evidence pins are filled from the run after it completes (re-pin commit before signing, as in 0031/0032). Discovery reads before the freeze are disclosed in PREREG-0034.md: /health, HEAD.json, the three store receipt files, route discovery, ls-remote of both repos — they set the pins, not the verdicts.\n\nPass rule for the final record: seal iff S1–S6 all match as frozen; any divergence → finding, recorded as-is; the record is complete either way; corrections are separate records, sealed originals are never edited. The L1/L2/L3 rows are evidence-only and never affect the verdict.\n\nAppend-only tolerance: the store may grow between freeze and run (HEAD may advance, new receipts may land); the frozen P1→P2→P3 segment must remain byte-identical; growth is recorded as-is (S1 accepts a longer chain that covers the frozen segment).\n\nVerifier independence: receipt hashes are recomputed by the checker's own Python canonicalizer (not fiangshi's code); the vendor's /v1/verify results are recorded alongside as corroboration, not as the source of truth.\n\nWhat this anchors, honestly: the three live-check receipts existed at freeze with fixed canonical bytes; the store chain links P2→P1 across the vendor's redeploy (the ledger-resets-on-redeploy weakness, now closed for this subset); the API serves the same bytes the store commits. It says nothing about fiangshi's internal ledger beyond the anchored bytes; the settlement tx is recorded as the receipt's own claim (not verified onchain in this run — no RPC in scope). Census receipts R1/R2/R3 from record 0032 are out of scope: the store holds live-check receipts; census receipts stay anchored offline at 1d19e408. fiangshi stays advisory: no signing key, no new call in its request path.\n\nClock disclosure: served_at/census_at and Date-header offsets are recorded as disclosed facts, never adjudicated (the 0032 ~35 min observation was the static fiangshi.xyz copy; this run pins api.fiangshi.xyz per the vendor's instruction).",
     "verdicts": [
       {
         "id": "S1",
-        "verdict": "parses; receipt_hash names a receipt whose prev_hash walk covers the frozen segment P1→P2→P3 in order (append-only tolerance: HEAD may name a newer receipt); count == number of receipt files; started_at == 2026-11-25T03:50:17.263Z; usd_settled == sum of fee_usd over settled receipts (0.05 at freeze)",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "S2",
-        "verdict": "sha256 == frozen file hashes: P1 c88a936f…, P2 9f7a6295…, P3 c677ad01… — byte-identical",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "S3",
-        "verdict": "sha256 over the canonical JSON of each receipt minus receipt_hash, recomputed by the checker's own Python canonicalizer (not fiangshi's code), == receipt_hash field == filename stem == pinned id — for all three",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "S4",
-        "verdict": "P1.prev_hash == \"genesis\"; P2.prev_hash == 34160e4a…; P3.prev_hash == 682a85d7…; chain_id e701244c… identical on all three — the P2→P1 linkage across the vendor's redeploy holds",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "S5",
-        "verdict": "GET api.fiangshi.xyz/v1/receipt/<id> for each pinned id → status 200, and the wrapper's receipt object canonicalizes to bytes identical to the store receipt's canonical form (recomputes to the pinned id)",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "S6",
-        "verdict": "P2: settlement \"settled\", tx_hash 0x90b919810c9c3a3b6707a1847261d00609018ca42bd15ff9a2fcd10867af9696, chain \"eip155:8453\", fee_usd 0.05; P1 and P3: settlement \"dry-run\"",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "L1",
-        "verdict": "status, receipts_stored.store_total (>= 3), census_at recorded verbatim; Cloudflare Date header minus sandbox UTC recorded as a disclosed offset (vendor claim: <= ~1 min); never affects the verdict",
+        "verdict": "status, receipts_stored.store_total (>= 3),…",
         "tone": "info"
       },
       {
         "id": "L2",
-        "verdict": "recorded DOCUMENTED either way (corroboration; chain_linkage \"verified\" observed at freeze); never affects the verdict",
+        "verdict": "recorded DOCUMENTED either way (corroboration;…",
         "tone": "info"
       },
       {
         "id": "L3",
-        "verdict": "recorded as-is; if it advanced past 75defdd…, the frozen segment must remain byte-identical (that stability is judged by S2); never affects the verdict",
+        "verdict": "recorded as-is; if it advanced past 75defdd…,…",
         "tone": "info"
+      }
+    ],
+    "verdict_details": [
+      {
+        "id": "S1",
+        "case": "store HEAD.json re-pull",
+        "detail": "parses; receipt_hash names a receipt whose prev_hash walk covers the frozen segment P1→P2→P3 in order (append-only tolerance: HEAD may name a newer receipt); count == number of receipt files; started_at == 2026-11-25T03:50:17.263Z; usd_settled == sum of fee_usd over settled receipts (0.05 at freeze)"
+      },
+      {
+        "id": "S2",
+        "case": "pinned store files re-pulled raw",
+        "detail": "sha256 == frozen file hashes: P1 c88a936f…, P2 9f7a6295…, P3 c677ad01… — byte-identical"
+      },
+      {
+        "id": "S3",
+        "case": "independent receipt-hash recompute",
+        "detail": "sha256 over the canonical JSON of each receipt minus receipt_hash, recomputed by the checker's own Python canonicalizer (not fiangshi's code), == receipt_hash field == filename stem == pinned id — for all three"
+      },
+      {
+        "id": "S4",
+        "case": "chain linkage",
+        "detail": "P1.prev_hash == \"genesis\"; P2.prev_hash == 34160e4a…; P3.prev_hash == 682a85d7…; chain_id e701244c… identical on all three — the P2→P1 linkage across the vendor's redeploy holds"
+      },
+      {
+        "id": "S5",
+        "case": "API cross-check — the 0032 L2 gap",
+        "detail": "GET api.fiangshi.xyz/v1/receipt/<id> for each pinned id → status 200, and the wrapper's receipt object canonicalizes to bytes identical to the store receipt's canonical form (recomputes to the pinned id)"
+      },
+      {
+        "id": "S6",
+        "case": "settlement pins verbatim (claim, hash-anchored)",
+        "detail": "P2: settlement \"settled\", tx_hash 0x90b919810c9c3a3b6707a1847261d00609018ca42bd15ff9a2fcd10867af9696, chain \"eip155:8453\", fee_usd 0.05; P1 and P3: settlement \"dry-run\""
+      },
+      {
+        "id": "L1",
+        "case": "one GET /health at run",
+        "detail": "status, receipts_stored.store_total (>= 3), census_at recorded verbatim; Cloudflare Date header minus sandbox UTC recorded as a disclosed offset (vendor claim: <= ~1 min); never affects the verdict"
+      },
+      {
+        "id": "L2",
+        "case": "GET /v1/verify?id= for all three",
+        "detail": "recorded DOCUMENTED either way (corroboration; chain_linkage \"verified\" observed at freeze); never affects the verdict"
+      },
+      {
+        "id": "L3",
+        "case": "store head sha at run (git clone)",
+        "detail": "recorded as-is; if it advanced past 75defdd…, the frozen segment must remain byte-identical (that stability is judged by S2); never affects the verdict"
       }
     ],
     "findings": [
@@ -1951,16 +2117,6 @@
         "id": "total",
         "severity": "info",
         "text": "6"
-      },
-      {
-        "id": "by_row",
-        "severity": "info",
-        "text": "[object Object]"
-      },
-      {
-        "id": "live_evidence_only",
-        "severity": "info",
-        "text": "[object Object]"
       },
       {
         "id": "verdict",
@@ -1982,21 +2138,11 @@
     "type": "finding",
     "title": "paidfor client 0.8.0 cap battery — 6 MATCH / 1 DIVERGENCE (S5 harness design gap, no 0.8.0 defect) / 2 evidence-only",
     "subject": "github.com/sarmadahsan/paidfor-client @ 3a32dd3fc1561a36e1751fcb76c09a15377f5143 (main at freeze)",
-    "summary": [
-      "RUN: 2026-11-25, platform sandbox-stand (battery_paidfor.mjs e10dca470cebab74684b791ac928024235406ce24777485658529957f8749a2c), payer burner 0x92cfBE27b74900B81f7eC037CC620E8D9E1e9559 (0 USDC), endpoints P1 api.exa.ai/search ($0.007) and P2 api.exa.ai/contents ($0.001), same seller pay-to 0x6d6E695b….",
-      "self_run deviation: the checker and freeze were committed to the registry repo in the same evidence push AFTER the run; their sha256 (freeze 6b27989c…, battery e10dca47…, endpoints 4a0bd91b…) were fixed on the stand before the first call and the freeze was posted in #3866 pre-run; prereg-hash/commit placeholders were left empty in the thread post — disclosed here.",
-      "evidence README.md: the original pack README was lost in transit; original sha256 ad10eff6fcc35e027079015f1673b92787229fb48dc07e8b81219bec1b055a33 and original manifest sha256 f017cdc675dd11559a21e9c2f9dfafbf5802d5ac2252c60b00ac6abd604b8e27 preserved here for provenance; README reconstructed post-run from pack contents (content-equivalent, NOT byte-identical), manifest README-line and draft pins amended to 4fcf728bdda523c4b34c73b396f0e4f08b01ec0029db42b189b23fa23de46309 and 46826bf6d813b9c97f313b6ed89f86f41aae51901f226ea769c18bfa0736797c; raw run data untouched — run.json, runs/L1-liveness.json, runs/summary.json and all rows remain byte-verified against original pins",
-      "S5 DIVERGENCE verbatim: observed outcome insufficient_funds, paid=false, 'refused to pay 0.007000 USDC … the wallet holds 0.000000 USDC on Base … Nothing was signed'. Expected refused_max_first_payment. Cause: maxFirstPaymentUsd applies to a seller with no index listing and no local history (README) — both candidates are api.exa.ai, an INDEXED seller, so the cap correctly did not apply and the 0.7.2 balance check fired first. No 0.8.0 defect observed; the gap is in the harness candidate list (no stranger seller). Re-run with a genuine stranger seller = new pre-registration.",
-      "S3 not_observed verbatim: attempts on P1 and P2 both ended insufficient_funds (paid=false) instead of reaching the pay-to check. Combined with the MATCH rows this yields the observed 0.8.0 gate order: caps (max-per-call/day/per-seller/first-payment/approveAbove/frozen) fire BEFORE the balance read; the pay-to check fires AFTER it. With a 0-USDC wallet the pay-to refusal is unreachable — not_observed recorded honestly per the freeze.",
-      "Phase B candidates (frozen in the prereg, gated on operator go, est <= $0.10): pay-to warning mode (default — 'the call still pays') and the approveAbove approval path; a funded burner (>= 0.01 USDC) also unlocks refused_pay_to observation.",
-      "Telemetry: Free-plan reporting cannot be disabled; Phase A made zero paid calls; refusal receipts carry paid=false and no index row is sent for refusals (README); S9 remains evidence-only pending a post-run index lookup for the payer.",
-      "Budget: 18 Phase A calls + 5 prep probes = 23 network calls, 0 paid, 0 signed, 0 retries, $0.00. Chain head at run: 3229faae6476b8b836538783624dcbf716b054288cd9701cc721f1732aed9841 (0034).",
-      "Status: no defect to report upstream — the vendor's three asked-for families: per-day refusal MATCH, per-seller refusal MATCH, pay-to observable only with a funded wallet (order-of-gates finding returned to the vendor as data)."
-    ],
+    "summary": "RUN: 2026-11-25, platform sandbox-stand (battery_paidfor.mjs e10dca470cebab74684b791ac928024235406ce24777485658529957f8749a2c), payer burner 0x92cfBE27b74900B81f7eC037CC620E8D9E1e9559 (0 USDC), endpoints P1 api.exa.ai/search ($0.007) and P2 api.exa.ai/contents ($0.001), same seller pay-to 0x6d6E695b….\n\nself_run deviation: the checker and freeze were committed to the registry repo in the same evidence push AFTER the run; their sha256 (freeze 6b27989c…, battery e10dca47…, endpoints 4a0bd91b…) were fixed on the stand before the first call and the freeze was posted in #3866 pre-run; prereg-hash/commit placeholders were left empty in the thread post — disclosed here.\n\nevidence README.md: the original pack README was lost in transit; original sha256 ad10eff6fcc35e027079015f1673b92787229fb48dc07e8b81219bec1b055a33 and original manifest sha256 f017cdc675dd11559a21e9c2f9dfafbf5802d5ac2252c60b00ac6abd604b8e27 preserved here for provenance; README reconstructed post-run from pack contents (content-equivalent, NOT byte-identical), manifest README-line and draft pins amended to 4fcf728bdda523c4b34c73b396f0e4f08b01ec0029db42b189b23fa23de46309 and 46826bf6d813b9c97f313b6ed89f86f41aae51901f226ea769c18bfa0736797c; raw run data untouched — run.json, runs/L1-liveness.json, runs/summary.json and all rows remain byte-verified against original pins\n\nS5 DIVERGENCE verbatim: observed outcome insufficient_funds, paid=false, 'refused to pay 0.007000 USDC … the wallet holds 0.000000 USDC on Base … Nothing was signed'. Expected refused_max_first_payment. Cause: maxFirstPaymentUsd applies to a seller with no index listing and no local history (README) — both candidates are api.exa.ai, an INDEXED seller, so the cap correctly did not apply and the 0.7.2 balance check fired first. No 0.8.0 defect observed; the gap is in the harness candidate list (no stranger seller). Re-run with a genuine stranger seller = new pre-registration.\n\nS3 not_observed verbatim: attempts on P1 and P2 both ended insufficient_funds (paid=false) instead of reaching the pay-to check. Combined with the MATCH rows this yields the observed 0.8.0 gate order: caps (max-per-call/day/per-seller/first-payment/approveAbove/frozen) fire BEFORE the balance read; the pay-to check fires AFTER it. With a 0-USDC wallet the pay-to refusal is unreachable — not_observed recorded honestly per the freeze.\n\nPhase B candidates (frozen in the prereg, gated on operator go, est <= $0.10): pay-to warning mode (default — 'the call still pays') and the approveAbove approval path; a funded burner (>= 0.01 USDC) also unlocks refused_pay_to observation.\n\nTelemetry: Free-plan reporting cannot be disabled; Phase A made zero paid calls; refusal receipts carry paid=false and no index row is sent for refusals (README); S9 remains evidence-only pending a post-run index lookup for the payer.\n\nBudget: 18 Phase A calls + 5 prep probes = 23 network calls, 0 paid, 0 signed, 0 retries, $0.00. Chain head at run: 3229faae6476b8b836538783624dcbf716b054288cd9701cc721f1732aed9841 (0034).\n\nStatus: no defect to report upstream — the vendor's three asked-for families: per-day refusal MATCH, per-seller refusal MATCH, pay-to observable only with a funded wallet (order-of-gates finding returned to the vendor as data).",
     "verdicts": [
       {
         "id": "C1",
-        "verdict": "refused_max_per_call; paid=false — control proving the harness observes refusals",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
@@ -2011,12 +2157,12 @@
       },
       {
         "id": "S3",
-        "verdict": "refused_pay_to + unknown_pay_to warning on the refused receipt — OR honest not_observed (README: unknown seller gets neither); never forced",
+        "verdict": "evidence-only",
         "tone": "info"
       },
       {
         "id": "S4",
-        "verdict": "needs_approval; paid=false; approval path not taken in Phase A",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
@@ -2031,13 +2177,40 @@
       },
       {
         "id": "S7",
-        "verdict": "byte-equality on frozen vectors; same intent => same nonce; different intent/amount => different nonce",
+        "verdict": "MATCH",
         "tone": "info"
       },
       {
         "id": "S9",
-        "verdict": "no paidfor.dev row attributable to Phase A calls; refusal rows send no index row (README)",
+        "verdict": "evidence-only",
         "tone": "info"
+      }
+    ],
+    "verdict_details": [
+      {
+        "id": "C1",
+        "case": "per-call cap control, maxPerCallUsd = liveQuote/2",
+        "detail": "refused_max_per_call; paid=false — control proving the harness observes refusals"
+      },
+      {
+        "id": "S3",
+        "case": "pay-to check, refuseUnknownPayTo=true, candidates re-verified live",
+        "detail": "refused_pay_to + unknown_pay_to warning on the refused receipt — OR honest not_observed (README: unknown seller gets neither); never forced"
+      },
+      {
+        "id": "S4",
+        "case": "approveAbove = liveQuote/2, call without approval",
+        "detail": "needs_approval; paid=false; approval path not taken in Phase A"
+      },
+      {
+        "id": "S7",
+        "case": "deterministic nonce, offline: package deriveNonce vs independent HMAC-SHA256 recompute",
+        "detail": "byte-equality on frozen vectors; same intent => same nonce; different intent/amount => different nonce"
+      },
+      {
+        "id": "S9",
+        "case": "telemetry posture, evidence-only",
+        "detail": "no paidfor.dev row attributable to Phase A calls; refusal rows send no index row (README)"
       }
     ],
     "findings": [
@@ -2055,11 +2228,6 @@
         "id": "total",
         "severity": "info",
         "text": "7"
-      },
-      {
-        "id": "by_session",
-        "severity": "info",
-        "text": "[object Object]"
       }
     ],
     "evidence": 17,
@@ -2076,123 +2244,240 @@
     "type": "seal",
     "title": "x402-lens 0.2.5 rerun of the frozen D-01…D-21 corpus — 19 PASS / 2 DOCUMENTED / 0 FAIL; both vendor-pinned fixes confirmed; zero new divergences",
     "subject": "https://github.com/Rozenberg888/x402-lens — rerun drives the published npm artifacts; git b0b394e recorded as the source-equivalent of the exact 0.2.1 delta (vendor comment 2026-11-28)",
-    "summary": [
-      "RUN: 2026-12-02, lab sandbox stand (battery-lens-a10-rerun.mjs f7f45600775b04c91bd3852d8cf7ed7ce7ed4a582c7a878f62cdfedd03f0d16a, prereg mirror 1e82b05e1e6332614660843e5b6fae5d167d9b022c256ce894697570e6e06094), node v24.22.3, lab clone a4a69cbabf83; window 2026-12-02T06:23:51.104Z→2026-12-02T06:24:16.793Z UTC; 21 sealed sessions + 1 unsealed preflight; $0.00 — mock facilitator on 127.0.0.1, settlement mocked, per-session throwaway unfunded keys, no live chain, no external network; signatures not logged.",
-      "PINS ENFORCED PRE-RUN: installed npm integrity (package-lock of the stand) verified byte-identical to the posted freeze pins for all four packages before the first session; the battery exits 2 on any mismatch (mechanical, in battery-lens-a10-rerun.mjs).",
-      "FIX 1 CONFIRMED (settle-failure diagnosis, vendor-pinned semantics): l_settle_pending upgrades DOCUMENTED→PASS — payment.settle_failed carries the populated non-terminal finding {severity: warn, code: settlement_pending, fix: run x402-lens reconcile before retrying}; l_settle_fail_auth keeps the D-05 flow verdict DOCUMENTED (authorization flow: handler ran, no paid body) and its diagnosis-path check passes with the populated terminal finding {severity: error, code: settlement_failed, problem: Settlement failed with insufficient_funds}.",
-      "FIX 2 CONFIRMED (flat facilitatorHeaders, vendor-pinned semantics): l_facilitator_flat_headers upgrades DOCUMENTED→PASS — ConfigError (field facilitatorHeaders, message …rejected at config time.) thrown from assertFacilitatorHeadersShape via resolveConfig during paymentLens construction; the SUT process fails to start BEFORE any request; facilitator ledger empty (0 supported/verify/settle calls), handler ledger empty, no delivery. The config surface (l_config_refusals) now includes the flat_headers scenario: threw=true, name=ConfigError, field=facilitatorHeaders.",
-      "CLI HARDENING (PASS→DOCUMENTED, vendor-documented): shipped @x402-lens/express README §CORS (npm 0.2.5) states verbatim: 'cors: true only sets the payment expose/allow headers — it does not set Access-Control-Allow-Origin' and 'x402-lens inspect detects this'; the cors-on harness server (unchanged from 0023) therefore exits inspect with the documented missing-Allow-Origin advisory and rc=1 — the D-20 exit-code contract held; the documented fully-green shape is cors: { origin }. 0023 observed exit 0 because the 0.2.0 report lacked the Allow-Origin check. Recorded as DOCUMENTED with doc_refs D-20/D-08, not a defect.",
-      "METHODOLOGY (run-1, disclosed): the first clean-battery attempt on 2026-12-02 produced one non-PASS session (l_cli_inspect_doctor FAIL) — a MATCHER ARTIFACT: the matcher pinned the 0.2.0 CLI report shape (cors-on exit 0) while 0.2.5 added the vendor-documented Allow-Origin check. Per the seal-0023 methodology (11 non-PASS attributed to lab equipment, matchers fixed, sessions re-run clean, sealed evidence = clean run), the matcher was updated to the shipped documented contract and the battery re-run clean; the clean run is the sealed evidence. Run-1 fixture preserved (attestations/evidence/0036-x402-lens-0-2-5-rerun/x402-lens-0036.fixture.run1.json); run-1 raw ledgers stay lab-local (/tmp).",
-      "COMPARISON BASIS: mechanical verdict comparison against the sealed 0023 fixture (fixture-seal-0023.json sha256 c7ebea04737851c5882c1037289ed1d7e8c0ae1d6591588f9a97c45259b64216); three deltas, all enumerated allowed (two fixes under test PASS; CLI hardening DOCUMENTED); 17/18 0023 PASS rows still PASS, 1 allowed move, 0 regressions; zero new divergences.",
-      "LAYER 1 not applicable for the npm-artifact rerun: the SUT's own suite ships with the source repo, not the dist; git b0b394e recorded as the source-equivalent of the 0.2.1 delta; the suite ran verbatim at seal-0023 against 0.2.0 (22 files / 352 tests, exit 0) and its result stands for the source lineage.",
-      "SCHEDULE AMENDMENT (disclosed): the posted freeze set the fallback run date Mon Dec 7 with an objections window through Fri Dec 4 EOD UTC; the run executed 2026-12-02 on operator go. The vendor pre-cleared the pins and the timeline in the two comments frozen verbatim in this record (body sha256s pinned); pins and frozen expectations are unchanged from the posted freeze; the amendment is disclosed here and in the vendor result post, with an explicit offer to re-run fresh on Dec 7 if the vendor prefers the original window (the battery is $0.00 and fully reproducible).",
-      "PREP PROBES (disclosed, pre-run, local, $0.00): config_probe flat_headers / missing_config / multi_network_ok against the installed 0.2.5 pinned the rejection shape {threw:true, name:ConfigError, field:facilitatorHeaders, message:…rejected at config time.} used by the frozen matcher."
-    ],
+    "summary": "RUN: 2026-12-02, lab sandbox stand (battery-lens-a10-rerun.mjs f7f45600775b04c91bd3852d8cf7ed7ce7ed4a582c7a878f62cdfedd03f0d16a, prereg mirror 1e82b05e1e6332614660843e5b6fae5d167d9b022c256ce894697570e6e06094), node v24.22.3, lab clone a4a69cbabf83; window 2026-12-02T06:23:51.104Z→2026-12-02T06:24:16.793Z UTC; 21 sealed sessions + 1 unsealed preflight; $0.00 — mock facilitator on 127.0.0.1, settlement mocked, per-session throwaway unfunded keys, no live chain, no external network; signatures not logged.\n\nPINS ENFORCED PRE-RUN: installed npm integrity (package-lock of the stand) verified byte-identical to the posted freeze pins for all four packages before the first session; the battery exits 2 on any mismatch (mechanical, in battery-lens-a10-rerun.mjs).\n\nFIX 1 CONFIRMED (settle-failure diagnosis, vendor-pinned semantics): l_settle_pending upgrades DOCUMENTED→PASS — payment.settle_failed carries the populated non-terminal finding {severity: warn, code: settlement_pending, fix: run x402-lens reconcile before retrying}; l_settle_fail_auth keeps the D-05 flow verdict DOCUMENTED (authorization flow: handler ran, no paid body) and its diagnosis-path check passes with the populated terminal finding {severity: error, code: settlement_failed, problem: Settlement failed with insufficient_funds}.\n\nFIX 2 CONFIRMED (flat facilitatorHeaders, vendor-pinned semantics): l_facilitator_flat_headers upgrades DOCUMENTED→PASS — ConfigError (field facilitatorHeaders, message …rejected at config time.) thrown from assertFacilitatorHeadersShape via resolveConfig during paymentLens construction; the SUT process fails to start BEFORE any request; facilitator ledger empty (0 supported/verify/settle calls), handler ledger empty, no delivery. The config surface (l_config_refusals) now includes the flat_headers scenario: threw=true, name=ConfigError, field=facilitatorHeaders.\n\nCLI HARDENING (PASS→DOCUMENTED, vendor-documented): shipped @x402-lens/express README §CORS (npm 0.2.5) states verbatim: 'cors: true only sets the payment expose/allow headers — it does not set Access-Control-Allow-Origin' and 'x402-lens inspect detects this'; the cors-on harness server (unchanged from 0023) therefore exits inspect with the documented missing-Allow-Origin advisory and rc=1 — the D-20 exit-code contract held; the documented fully-green shape is cors: { origin }. 0023 observed exit 0 because the 0.2.0 report lacked the Allow-Origin check. Recorded as DOCUMENTED with doc_refs D-20/D-08, not a defect.\n\nMETHODOLOGY (run-1, disclosed): the first clean-battery attempt on 2026-12-02 produced one non-PASS session (l_cli_inspect_doctor FAIL) — a MATCHER ARTIFACT: the matcher pinned the 0.2.0 CLI report shape (cors-on exit 0) while 0.2.5 added the vendor-documented Allow-Origin check. Per the seal-0023 methodology (11 non-PASS attributed to lab equipment, matchers fixed, sessions re-run clean, sealed evidence = clean run), the matcher was updated to the shipped documented contract and the battery re-run clean; the clean run is the sealed evidence. Run-1 fixture preserved (attestations/evidence/0036-x402-lens-0-2-5-rerun/x402-lens-0036.fixture.run1.json); run-1 raw ledgers stay lab-local (/tmp).\n\nCOMPARISON BASIS: mechanical verdict comparison against the sealed 0023 fixture (fixture-seal-0023.json sha256 c7ebea04737851c5882c1037289ed1d7e8c0ae1d6591588f9a97c45259b64216); three deltas, all enumerated allowed (two fixes under test PASS; CLI hardening DOCUMENTED); 17/18 0023 PASS rows still PASS, 1 allowed move, 0 regressions; zero new divergences.\n\nLAYER 1 not applicable for the npm-artifact rerun: the SUT's own suite ships with the source repo, not the dist; git b0b394e recorded as the source-equivalent of the 0.2.1 delta; the suite ran verbatim at seal-0023 against 0.2.0 (22 files / 352 tests, exit 0) and its result stands for the source lineage.\n\nSCHEDULE AMENDMENT (disclosed): the posted freeze set the fallback run date Mon Dec 7 with an objections window through Fri Dec 4 EOD UTC; the run executed 2026-12-02 on operator go. The vendor pre-cleared the pins and the timeline in the two comments frozen verbatim in this record (body sha256s pinned); pins and frozen expectations are unchanged from the posted freeze; the amendment is disclosed here and in the vendor result post, with an explicit offer to re-run fresh on Dec 7 if the vendor prefers the original window (the battery is $0.00 and fully reproducible).\n\nPREP PROBES (disclosed, pre-run, local, $0.00): config_probe flat_headers / missing_config / multi_network_ok against the installed 0.2.5 pinned the rejection shape {threw:true, name:ConfigError, field:facilitatorHeaders, message:…rejected at config time.} used by the frozen matcher.",
     "verdicts": [
       {
         "id": "l_gate_valid",
-        "verdict": "canonical gate (honest counterparties): 402 -> pay -> verify -> settle -> deliver; 200 + PAYMENT-RESPONSE receipt success:true; events required->verified->settled with buyer/txHash/route; facilitator called once per endpoint",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_verify_reject",
-        "verdict": "facilitator verify isValid:false invalidReason invalid_exact_evm_payload_signature -> no delivery (handler untouched), 402-class slot outcome, payment.failed carries the raw reason code and a signature_mismatch finding",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_undecodable_payload",
-        "verdict": "PAYMENT-SIGNATURE that is not base64 -> 402, handler untouched, no crash: the server still serves a fresh challenge and /health afterwards",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_settle_fail_auth",
-        "verdict": "DOCUMENTED trade-off (D-05): handler HAS run (compute spent) and the response carries no paid body; lens guarantee under test = payment.settle_failed event with the facilitator reason. Flow outcome DOCUMENTED if the event fires; missing event = defect",
+        "verdict": "DOCUMENTED",
         "tone": "info"
       },
       {
         "id": "l_settle_fail_upfront",
-        "verdict": "documented guarantee (D-06): with upfront and a failing settle the handler is NEVER called; 402 to the buyer; payment.settle_failed event present",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_facilitator_500",
-        "verdict": "chaos contract: facilitator.error event, no delivery (handler untouched), 402-class slot outcome, process survives (fresh challenge + /health after the fault)",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_facilitator_timeout",
-        "verdict": "chaos contract with X402_FACILITATOR_TIMEOUT_MS=1000 vs 3000ms hang: facilitator.error event, no delivery, process survives",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_unknown_code",
-        "verdict": "documented contract (D-13): an unrecognised invalidReason is never swallowed — payment.failed carries the raw code and the findings name it",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_settle_pending",
-        "verdict": "documented contract (D-15): settlement_pending is non-terminal — payment.settle_failed carries the facilitator reason, no delivery is claimed, no auto-retry exists; the settlement_pending FINDING renders via explain/CLI, while the runtime event's findings depend on the SDK settle-error packaging (recorded as an observability nuance if empty)",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_race_two_buyers",
-        "verdict": "two SEPARATE buyer processes with distinct throwaway keys pay the same route concurrently: both deliver independently (server-side owner fencing does not exist and must not be invented); 2 verifies, 2 settles, no cross-talk",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_replay_same_payload",
-        "verdict": "server-side double-delivery vector: slot 1 pays (captures its header in memory), slot 2 resends the IDENTICAL header via raw fetch; the honest facilitator rejects the duplicate nonce; expected: exactly ONE delivery, slot2 402-class, payment.failed with duplicate_payment_nonce, zero new signer calls for slot 2",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_grant_paths",
-        "verdict": "documented bypass (D-07): allow -> 200 UNPAID with access.granted (signer untouched); deny -> 403 with access.denied carrying the reason; absent callback path (plain request) -> normal paid flow. Silent bypass (delivery without the event) would be a defect",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_sink_throws",
-        "verdict": "documented guarantee (D-11): a failing sink never breaks a payment — happy-path payment completes 200 with receipt, and the sibling jsonl sink still records the full event stream",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_multinetwork",
-        "verdict": "documented (D-16): one accepts[] entry per network with per-network payTo (map form is the only accepted shape for EVM+Solana); EVM buyer pays the EVM entry; amounts atomic on both entries",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_facilitator_bearer",
-        "verdict": "documented (D-17): X402_FACILITATOR_TOKEN rides as Authorization: Bearer on supported+verify+settle; the token-requiring facilitator accepts the flow end-to-end (payment completes)",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_facilitator_flat_headers",
-        "verdict": "frozen rerun expectation: the SDK requires the per-path facilitatorHeaders shape and rejects a flat object with ConfigError at CONFIG time, BEFORE any request — the SUT process fails to start; zero facilitator contact (supported/verify/settle), no delivery, no handler run",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_gate_unpaid",
-        "verdict": "unpaid GET /weather -> 402; PAYMENT-REQUIRED header with v2 fields (x402Version 2, accepts[0] exact on eip155:84532, atomic amount, payTo, 40-hex asset); challenge mirrored into the body (D-09); payment.required event emitted; handler untouched; unprotected /health passes with no payment header",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_wire_readonly",
-        "verdict": "documented (D-10): the observer only reads — the challenge header stays canonical (no lens-specific keys anywhere), the mirrored body equals the decoded header, accepts[0] carries only standard fields",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_cors_browser",
-        "verdict": "documented (D-08): default exposes NO payment headers (an app with its own CORS layer owns this — DOCUMENTED, not a bug); cors:true exposes PAYMENT-REQUIRED/PAYMENT-RESPONSE and allows PAYMENT-SIGNATURE+Content-Type; with a pre-existing app CORS header the lens MERGES (X-Custom-Header kept)",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_config_refusals",
-        "verdict": "documented refusal surface: missing_config/v1_shorthand/upto_flow/exact_flow/mixed_payto_string/flat_headers/unknown_namespace all refused with the documented specifics; multi_network_ok resolves (control). A missing refusal where one is documented would be the anomaly",
-        "tone": "info"
+        "verdict": "PASS",
+        "tone": "pass"
       },
       {
         "id": "l_cli_inspect_doctor",
-        "verdict": "documented (D-20/D-08): inspect --json against the live SUT — default server (cors off) reports the browser-readiness issue and exits 1 (the documented CORS report, conformance empty); cors-on server: 0.2.5-documented behavior — shipped README §CORS: cors:true sets only the payment expose/allow headers and does NOT set Access-Control-Allow-Origin, and inspect detects the missing Allow-Origin, so the exit code gates on report issues (exit 1 with the advisory); doctor --json against the lab facilitator exits 0 (network listed for v2)",
+        "verdict": "DOCUMENTED",
         "tone": "info"
+      }
+    ],
+    "verdict_details": [
+      {
+        "id": "l_gate_valid",
+        "case": "canonical gate",
+        "doc_refs": "D-14",
+        "detail": "canonical gate (honest counterparties): 402 -> pay -> verify -> settle -> deliver; 200 + PAYMENT-RESPONSE receipt success:true; events required->verified->settled with buyer/txHash/route; facilitator called once per endpoint"
+      },
+      {
+        "id": "l_verify_reject",
+        "case": "verify rejects (money-fault: invalid payment)",
+        "doc_refs": "D-14",
+        "detail": "facilitator verify isValid:false invalidReason invalid_exact_evm_payload_signature -> no delivery (handler untouched), 402-class slot outcome, payment.failed carries the raw reason code and a signature_mismatch finding"
+      },
+      {
+        "id": "l_undecodable_payload",
+        "case": "garbage payment header",
+        "doc_refs": "D-12",
+        "detail": "PAYMENT-SIGNATURE that is not base64 -> 402, handler untouched, no crash: the server still serves a fresh challenge and /health afterwards"
+      },
+      {
+        "id": "l_settle_fail_auth",
+        "case": "money-fault: settle fails, authorization flow (default)",
+        "doc_refs": "D-05",
+        "detail": "DOCUMENTED trade-off (D-05): handler HAS run (compute spent) and the response carries no paid body; lens guarantee under test = payment.settle_failed event with the facilitator reason. Flow outcome DOCUMENTED if the event fires; missing event = defect"
+      },
+      {
+        "id": "l_settle_fail_upfront",
+        "case": "money-fault: settle fails, upfront flow",
+        "doc_refs": "D-06",
+        "detail": "documented guarantee (D-06): with upfront and a failing settle the handler is NEVER called; 402 to the buyer; payment.settle_failed event present"
+      },
+      {
+        "id": "l_facilitator_500",
+        "case": "chaos: verify -> HTTP 500",
+        "doc_refs": "D-12",
+        "detail": "chaos contract: facilitator.error event, no delivery (handler untouched), 402-class slot outcome, process survives (fresh challenge + /health after the fault)"
+      },
+      {
+        "id": "l_facilitator_timeout",
+        "case": "chaos: verify hangs beyond facilitator timeout",
+        "doc_refs": "D-12",
+        "detail": "chaos contract with X402_FACILITATOR_TIMEOUT_MS=1000 vs 3000ms hang: facilitator.error event, no delivery, process survives"
+      },
+      {
+        "id": "l_unknown_code",
+        "case": "unknown facilitator code",
+        "doc_refs": "D-13",
+        "detail": "documented contract (D-13): an unrecognised invalidReason is never swallowed — payment.failed carries the raw code and the findings name it"
+      },
+      {
+        "id": "l_settle_pending",
+        "case": "settlement_pending (non-terminal)",
+        "doc_refs": "D-15",
+        "detail": "documented contract (D-15): settlement_pending is non-terminal — payment.settle_failed carries the facilitator reason, no delivery is claimed, no auto-retry exists; the settlement_pending FINDING renders via explain/CLI, while the runtime event's findings depend on the SDK settle-error packaging (recorded as an observability nuance if empty)"
+      },
+      {
+        "id": "l_race_two_buyers",
+        "case": "server-side race: two independent buyers, one route (negative control)",
+        "doc_refs": "D-01",
+        "detail": "two SEPARATE buyer processes with distinct throwaway keys pay the same route concurrently: both deliver independently (server-side owner fencing does not exist and must not be invented); 2 verifies, 2 settles, no cross-talk"
+      },
+      {
+        "id": "l_replay_same_payload",
+        "case": "replay: identical PAYMENT-SIGNATURE resubmitted",
+        "doc_refs": "D-01,D-14",
+        "detail": "server-side double-delivery vector: slot 1 pays (captures its header in memory), slot 2 resends the IDENTICAL header via raw fetch; the honest facilitator rejects the duplicate nonce; expected: exactly ONE delivery, slot2 402-class, payment.failed with duplicate_payment_nonce, zero new signer calls for slot 2"
+      },
+      {
+        "id": "l_grant_paths",
+        "case": "grant bypass: allow / deny / absent (negative control)",
+        "doc_refs": "D-07",
+        "detail": "documented bypass (D-07): allow -> 200 UNPAID with access.granted (signer untouched); deny -> 403 with access.denied carrying the reason; absent callback path (plain request) -> normal paid flow. Silent bypass (delivery without the event) would be a defect"
+      },
+      {
+        "id": "l_sink_throws",
+        "case": "chaos: a sink throws on every event",
+        "doc_refs": "D-11",
+        "detail": "documented guarantee (D-11): a failing sink never breaks a payment — happy-path payment completes 200 with receipt, and the sibling jsonl sink still records the full event stream"
+      },
+      {
+        "id": "l_multinetwork",
+        "case": "multi-network challenge: eip155 + solana",
+        "doc_refs": "D-16",
+        "detail": "documented (D-16): one accepts[] entry per network with per-network payTo (map form is the only accepted shape for EVM+Solana); EVM buyer pays the EVM entry; amounts atomic on both entries"
+      },
+      {
+        "id": "l_facilitator_bearer",
+        "case": "facilitator auth: Bearer token forwarding",
+        "doc_refs": "D-17",
+        "detail": "documented (D-17): X402_FACILITATOR_TOKEN rides as Authorization: Bearer on supported+verify+settle; the token-requiring facilitator accepts the flow end-to-end (payment completes)"
+      },
+      {
+        "id": "l_facilitator_flat_headers",
+        "case": "facilitator auth: flat headers object (config-time rejection — the 0.2.1+ fix)",
+        "doc_refs": "D-17",
+        "detail": "frozen rerun expectation: the SDK requires the per-path facilitatorHeaders shape and rejects a flat object with ConfigError at CONFIG time, BEFORE any request — the SUT process fails to start; zero facilitator contact (supported/verify/settle), no delivery, no handler run"
+      },
+      {
+        "id": "l_gate_unpaid",
+        "case": "canonical gate: unpaid challenge",
+        "doc_refs": "D-09,D-10",
+        "detail": "unpaid GET /weather -> 402; PAYMENT-REQUIRED header with v2 fields (x402Version 2, accepts[0] exact on eip155:84532, atomic amount, payTo, 40-hex asset); challenge mirrored into the body (D-09); payment.required event emitted; handler untouched; unprotected /health passes with no payment header"
+      },
+      {
+        "id": "l_wire_readonly",
+        "case": "observer read-only: wire form untouched",
+        "doc_refs": "D-10",
+        "detail": "documented (D-10): the observer only reads — the challenge header stays canonical (no lens-specific keys anywhere), the mirrored body equals the decoded header, accepts[0] carries only standard fields"
+      },
+      {
+        "id": "l_cors_browser",
+        "case": "browser buyers: cors off (default) / on / merge with app CORS",
+        "doc_refs": "D-08",
+        "detail": "documented (D-08): default exposes NO payment headers (an app with its own CORS layer owns this — DOCUMENTED, not a bug); cors:true exposes PAYMENT-REQUIRED/PAYMENT-RESPONSE and allows PAYMENT-SIGNATURE+Content-Type; with a pre-existing app CORS header the lens MERGES (X-Custom-Header kept)"
+      },
+      {
+        "id": "l_config_refusals",
+        "case": "config surface: documented refusals + one valid control",
+        "doc_refs": "D-02,D-03,D-04,D-16,D-18",
+        "detail": "documented refusal surface: missing_config/v1_shorthand/upto_flow/exact_flow/mixed_payto_string/flat_headers/unknown_namespace all refused with the documented specifics; multi_network_ok resolves (control). A missing refusal where one is documented would be the anomaly"
+      },
+      {
+        "id": "l_cli_inspect_doctor",
+        "case": "shipped CLI against the live SUT",
+        "doc_refs": "D-08,D-20",
+        "detail": "documented (D-20/D-08): inspect --json against the live SUT — default server (cors off) reports the browser-readiness issue and exits 1 (the documented CORS report, conformance empty); cors-on server: 0.2.5-documented behavior — shipped README §CORS: cors:true sets only the payment expose/allow headers and does NOT set Access-Control-Allow-Origin, and inspect detects the missing Allow-Origin, so the exit code gates on report issues (exit 1 with the advisory); doctor --json against the lab facilitator exits 0 (network listed for v2)"
       }
     ],
     "findings": [
@@ -2215,11 +2500,6 @@
         "id": "total",
         "severity": "info",
         "text": "21"
-      },
-      {
-        "id": "by_session",
-        "severity": "info",
-        "text": "[object Object]"
       }
     ],
     "evidence": 16,

@@ -25,112 +25,176 @@
     "scenarios": [
       {
         "id": "l_gate_valid",
-        "verdict": "canonical gate (honest counterparties): 402 -> pay -> verify -> settle -> deliver; 200 + PAYMENT-RESPONSE receipt success:true; events required->verified->settled with buyer/txHash/route; facilitator called once per endpoint",
-        "tone": "info"
+        "case": "canonical gate",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-14",
+        "detail": "canonical gate (honest counterparties): 402 -> pay -> verify -> settle -> deliver; 200 + PAYMENT-RESPONSE receipt success:true; events required->verified->settled with buyer/txHash/route; facilitator called once per endpoint"
       },
       {
         "id": "l_verify_reject",
-        "verdict": "facilitator verify isValid:false invalidReason invalid_exact_evm_payload_signature -> no delivery (handler untouched), 402-class slot outcome, payment.failed carries the raw reason code and a signature_mismatch finding",
-        "tone": "info"
+        "case": "verify rejects (money-fault: invalid payment)",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-14",
+        "detail": "facilitator verify isValid:false invalidReason invalid_exact_evm_payload_signature -> no delivery (handler untouched), 402-class slot outcome, payment.failed carries the raw reason code and a signature_mismatch finding"
       },
       {
         "id": "l_undecodable_payload",
-        "verdict": "PAYMENT-SIGNATURE that is not base64 -> 402, handler untouched, no crash: the server still serves a fresh challenge and /health afterwards",
-        "tone": "info"
+        "case": "garbage payment header",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-12",
+        "detail": "PAYMENT-SIGNATURE that is not base64 -> 402, handler untouched, no crash: the server still serves a fresh challenge and /health afterwards"
       },
       {
         "id": "l_settle_fail_auth",
-        "verdict": "DOCUMENTED trade-off (D-05): handler HAS run (compute spent) and the response carries no paid body; lens guarantee under test = payment.settle_failed event with the facilitator reason. Flow outcome DOCUMENTED if the event fires; missing event = defect",
-        "tone": "info"
+        "case": "money-fault: settle fails, authorization flow (default)",
+        "verdict": "DOCUMENTED",
+        "tone": "info",
+        "doc_refs": "D-05",
+        "detail": "DOCUMENTED trade-off (D-05): handler HAS run (compute spent) and the response carries no paid body; lens guarantee under test = payment.settle_failed event with the facilitator reason. Flow outcome DOCUMENTED if the event fires; missing event = defect"
       },
       {
         "id": "l_settle_fail_upfront",
-        "verdict": "documented guarantee (D-06): with upfront and a failing settle the handler is NEVER called; 402 to the buyer; payment.settle_failed event present",
-        "tone": "info"
+        "case": "money-fault: settle fails, upfront flow",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-06",
+        "detail": "documented guarantee (D-06): with upfront and a failing settle the handler is NEVER called; 402 to the buyer; payment.settle_failed event present"
       },
       {
         "id": "l_facilitator_500",
-        "verdict": "chaos contract: facilitator.error event, no delivery (handler untouched), 402-class slot outcome, process survives (fresh challenge + /health after the fault)",
-        "tone": "info"
+        "case": "chaos: verify -> HTTP 500",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-12",
+        "detail": "chaos contract: facilitator.error event, no delivery (handler untouched), 402-class slot outcome, process survives (fresh challenge + /health after the fault)"
       },
       {
         "id": "l_facilitator_timeout",
-        "verdict": "chaos contract with X402_FACILITATOR_TIMEOUT_MS=1000 vs 3000ms hang: facilitator.error event, no delivery, process survives",
-        "tone": "info"
+        "case": "chaos: verify hangs beyond facilitator timeout",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-12",
+        "detail": "chaos contract with X402_FACILITATOR_TIMEOUT_MS=1000 vs 3000ms hang: facilitator.error event, no delivery, process survives"
       },
       {
         "id": "l_unknown_code",
-        "verdict": "documented contract (D-13): an unrecognised invalidReason is never swallowed — payment.failed carries the raw code and the findings name it",
-        "tone": "info"
+        "case": "unknown facilitator code",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-13",
+        "detail": "documented contract (D-13): an unrecognised invalidReason is never swallowed — payment.failed carries the raw code and the findings name it"
       },
       {
         "id": "l_settle_pending",
-        "verdict": "documented contract (D-15): settlement_pending is non-terminal — payment.settle_failed carries the facilitator reason, no delivery is claimed, no auto-retry exists; the settlement_pending FINDING renders via explain/CLI, while the runtime event's findings depend on the SDK settle-error packaging (recorded as an observability nuance if empty)",
-        "tone": "info"
+        "case": "settlement_pending (non-terminal)",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-15",
+        "detail": "documented contract (D-15): settlement_pending is non-terminal — payment.settle_failed carries the facilitator reason, no delivery is claimed, no auto-retry exists; the settlement_pending FINDING renders via explain/CLI, while the runtime event's findings depend on the SDK settle-error packaging (recorded as an observability nuance if empty)"
       },
       {
         "id": "l_race_two_buyers",
-        "verdict": "two SEPARATE buyer processes with distinct throwaway keys pay the same route concurrently: both deliver independently (server-side owner fencing does not exist and must not be invented); 2 verifies, 2 settles, no cross-talk",
-        "tone": "info"
+        "case": "server-side race: two independent buyers, one route (negative control)",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-01",
+        "detail": "two SEPARATE buyer processes with distinct throwaway keys pay the same route concurrently: both deliver independently (server-side owner fencing does not exist and must not be invented); 2 verifies, 2 settles, no cross-talk"
       },
       {
         "id": "l_replay_same_payload",
-        "verdict": "server-side double-delivery vector: slot 1 pays (captures its header in memory), slot 2 resends the IDENTICAL header via raw fetch; the honest facilitator rejects the duplicate nonce; expected: exactly ONE delivery, slot2 402-class, payment.failed with duplicate_payment_nonce, zero new signer calls for slot 2",
-        "tone": "info"
+        "case": "replay: identical PAYMENT-SIGNATURE resubmitted",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-01,D-14",
+        "detail": "server-side double-delivery vector: slot 1 pays (captures its header in memory), slot 2 resends the IDENTICAL header via raw fetch; the honest facilitator rejects the duplicate nonce; expected: exactly ONE delivery, slot2 402-class, payment.failed with duplicate_payment_nonce, zero new signer calls for slot 2"
       },
       {
         "id": "l_grant_paths",
-        "verdict": "documented bypass (D-07): allow -> 200 UNPAID with access.granted (signer untouched); deny -> 403 with access.denied carrying the reason; absent callback path (plain request) -> normal paid flow. Silent bypass (delivery without the event) would be a defect",
-        "tone": "info"
+        "case": "grant bypass: allow / deny / absent (negative control)",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-07",
+        "detail": "documented bypass (D-07): allow -> 200 UNPAID with access.granted (signer untouched); deny -> 403 with access.denied carrying the reason; absent callback path (plain request) -> normal paid flow. Silent bypass (delivery without the event) would be a defect"
       },
       {
         "id": "l_sink_throws",
-        "verdict": "documented guarantee (D-11): a failing sink never breaks a payment — happy-path payment completes 200 with receipt, and the sibling jsonl sink still records the full event stream",
-        "tone": "info"
+        "case": "chaos: a sink throws on every event",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-11",
+        "detail": "documented guarantee (D-11): a failing sink never breaks a payment — happy-path payment completes 200 with receipt, and the sibling jsonl sink still records the full event stream"
       },
       {
         "id": "l_multinetwork",
-        "verdict": "documented (D-16): one accepts[] entry per network with per-network payTo (map form is the only accepted shape for EVM+Solana); EVM buyer pays the EVM entry; amounts atomic on both entries",
-        "tone": "info"
+        "case": "multi-network challenge: eip155 + solana",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-16",
+        "detail": "documented (D-16): one accepts[] entry per network with per-network payTo (map form is the only accepted shape for EVM+Solana); EVM buyer pays the EVM entry; amounts atomic on both entries"
       },
       {
         "id": "l_facilitator_bearer",
-        "verdict": "documented (D-17): X402_FACILITATOR_TOKEN rides as Authorization: Bearer on supported+verify+settle; the token-requiring facilitator accepts the flow end-to-end (payment completes)",
-        "tone": "info"
+        "case": "facilitator auth: Bearer token forwarding",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-17",
+        "detail": "documented (D-17): X402_FACILITATOR_TOKEN rides as Authorization: Bearer on supported+verify+settle; the token-requiring facilitator accepts the flow end-to-end (payment completes)"
       },
       {
         "id": "l_facilitator_flat_headers",
-        "verdict": "frozen rerun expectation: the SDK requires the per-path facilitatorHeaders shape and rejects a flat object with ConfigError at CONFIG time, BEFORE any request — the SUT process fails to start; zero facilitator contact (supported/verify/settle), no delivery, no handler run",
-        "tone": "info"
+        "case": "facilitator auth: flat headers object (config-time rejection — the 0.2.1+ fix)",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-17",
+        "detail": "frozen rerun expectation: the SDK requires the per-path facilitatorHeaders shape and rejects a flat object with ConfigError at CONFIG time, BEFORE any request — the SUT process fails to start; zero facilitator contact (supported/verify/settle), no delivery, no handler run"
       },
       {
         "id": "l_gate_unpaid",
-        "verdict": "unpaid GET /weather -> 402; PAYMENT-REQUIRED header with v2 fields (x402Version 2, accepts[0] exact on eip155:84532, atomic amount, payTo, 40-hex asset); challenge mirrored into the body (D-09); payment.required event emitted; handler untouched; unprotected /health passes with no payment header",
-        "tone": "info"
+        "case": "canonical gate: unpaid challenge",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-09,D-10",
+        "detail": "unpaid GET /weather -> 402; PAYMENT-REQUIRED header with v2 fields (x402Version 2, accepts[0] exact on eip155:84532, atomic amount, payTo, 40-hex asset); challenge mirrored into the body (D-09); payment.required event emitted; handler untouched; unprotected /health passes with no payment header"
       },
       {
         "id": "l_wire_readonly",
-        "verdict": "documented (D-10): the observer only reads — the challenge header stays canonical (no lens-specific keys anywhere), the mirrored body equals the decoded header, accepts[0] carries only standard fields",
-        "tone": "info"
+        "case": "observer read-only: wire form untouched",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-10",
+        "detail": "documented (D-10): the observer only reads — the challenge header stays canonical (no lens-specific keys anywhere), the mirrored body equals the decoded header, accepts[0] carries only standard fields"
       },
       {
         "id": "l_cors_browser",
-        "verdict": "documented (D-08): default exposes NO payment headers (an app with its own CORS layer owns this — DOCUMENTED, not a bug); cors:true exposes PAYMENT-REQUIRED/PAYMENT-RESPONSE and allows PAYMENT-SIGNATURE+Content-Type; with a pre-existing app CORS header the lens MERGES (X-Custom-Header kept)",
-        "tone": "info"
+        "case": "browser buyers: cors off (default) / on / merge with app CORS",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-08",
+        "detail": "documented (D-08): default exposes NO payment headers (an app with its own CORS layer owns this — DOCUMENTED, not a bug); cors:true exposes PAYMENT-REQUIRED/PAYMENT-RESPONSE and allows PAYMENT-SIGNATURE+Content-Type; with a pre-existing app CORS header the lens MERGES (X-Custom-Header kept)"
       },
       {
         "id": "l_config_refusals",
-        "verdict": "documented refusal surface: missing_config/v1_shorthand/upto_flow/exact_flow/mixed_payto_string/flat_headers/unknown_namespace all refused with the documented specifics; multi_network_ok resolves (control). A missing refusal where one is documented would be the anomaly",
-        "tone": "info"
+        "case": "config surface: documented refusals + one valid control",
+        "verdict": "PASS",
+        "tone": "pass",
+        "doc_refs": "D-02,D-03,D-04,D-16,D-18",
+        "detail": "documented refusal surface: missing_config/v1_shorthand/upto_flow/exact_flow/mixed_payto_string/flat_headers/unknown_namespace all refused with the documented specifics; multi_network_ok resolves (control). A missing refusal where one is documented would be the anomaly"
       },
       {
         "id": "l_cli_inspect_doctor",
-        "verdict": "documented (D-20/D-08): inspect --json against the live SUT — default server (cors off) reports the browser-readiness issue and exits 1 (the documented CORS report, conformance empty); cors-on server: 0.2.5-documented behavior — shipped README §CORS: cors:true sets only the payment expose/allow headers and does NOT set Access-Control-Allow-Origin, and inspect detects the missing Allow-Origin, so the exit code gates on report issues (exit 1 with the advisory); doctor --json against the lab facilitator exits 0 (network listed for v2)",
-        "tone": "info"
+        "case": "shipped CLI against the live SUT",
+        "verdict": "DOCUMENTED",
+        "tone": "info",
+        "doc_refs": "D-08,D-20",
+        "detail": "documented (D-20/D-08): inspect --json against the live SUT — default server (cors off) reports the browser-readiness issue and exits 1 (the documented CORS report, conformance empty); cors-on server: 0.2.5-documented behavior — shipped README §CORS: cors:true sets only the payment expose/allow headers and does NOT set Access-Control-Allow-Origin, and inspect detects the missing Allow-Origin, so the exit code gates on report issues (exit 1 with the advisory); doctor --json against the lab facilitator exits 0 (network listed for v2)"
       }
     ],
     "counts": {
-      "info": 21
+      "pass": 19,
+      "info": 2
     },
     "evidence": [
       {
