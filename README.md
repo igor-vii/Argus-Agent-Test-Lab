@@ -23,11 +23,12 @@ node tools/registry/verify-registry.mjs
 Verification uses only the Node.js standard library — no `npm install`, no
 network access, no trust in this README.
 
-**Track record (2026-11-24): 32 signed records · ~20 external subjects ·
+**Track record (2026-12-02): 37 signed records · ~25 external subjects ·
 4 vendor fixes shipped after our runs · 2 external registry verifications ·
-$0.00 hostile batteries.** Latest: 0030 PayStage re-run (4/4 MATCH, 0
-divergences) and 0031 agentic-finance-graph race finding (vendor fix deployed
-the same day). Full engagement table, case studies and open engagements:
+$0.00 hostile batteries.** Latest: 0036 x402-lens 0.2.5 rerun (19 PASS /
+2 DOCUMENTED / 0 FAIL, both vendor-pinned fixes confirmed) and 0035 paidfor
+cap battery (6 MATCH / 1 harness-gap divergence, no vendor defect). Full
+engagement table, case studies and open engagements:
 **[TRACK_RECORD.md](TRACK_RECORD.md)**.
 
 ## Connect Argus to your coding agent (MCP)

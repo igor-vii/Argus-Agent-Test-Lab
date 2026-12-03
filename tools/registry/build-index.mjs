@@ -50,12 +50,29 @@ const corrections = records.filter((r) => r.type === 'correction');
 
 const row = (r) => {
   const subject = r.type === 'seal'
-    ? `${r.subject?.repo ?? ''}${r.subject?.commit ? '@' + r.subject.commit.slice(0, 8) : ''}`
+    ? `${r.subject?.repo ?? ''}${r.subject?.commit ? '@' + r.subject.commit.slice(0, 8) : ''}` || r.subject?.component || '—'
     : `${r.subject?.component ?? r.subject?.repo ?? ''} ${r.subject?.version ?? ''}`;
   const status = r.type === 'seal'
-    ? r.scenarios?.map((s) => `${s.id} ${s.verdict} ${s.checks ?? ''}`).join(', ')
+    ? sealVerdictCell(r)
     : `${r.status?.state ?? '?'}${r.status?.note ? ' — ' + r.status.note : ''}`;
   return `| #${r.seq} | \`${r.record_id}\` | ${subject} | ${r.title} | ${status} | ${(r.issued_at ?? '').slice(0, 10)} |`;
+};
+
+// Verdict cell for seals. Older record shapes differ:
+// - scenarios[] with a verdict field (rows carry results) — render those;
+// - verdicts[] (id/verdict pairs) — render those;
+// - scenarios[] as prereg rows without results (expectations only; the run
+//   outcome lives in the title / findings_summary) or no rows at all — dash,
+//   never the literal "undefined".
+const sealVerdictCell = (r) => {
+  const sc = Array.isArray(r.scenarios) ? r.scenarios : [];
+  if (sc.length && sc.every((s) => s.verdict !== undefined)) {
+    return sc.map((s) => `${s.id} ${s.verdict} ${s.checks ?? ''}`).join(', ');
+  }
+  if (Array.isArray(r.verdicts) && r.verdicts.length) {
+    return r.verdicts.map((v) => `${v.id} ${v.verdict}`).join(', ');
+  }
+  return '—';
 };
 
 const rowCorr = (r) =>
