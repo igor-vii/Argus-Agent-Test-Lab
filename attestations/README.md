@@ -54,6 +54,13 @@ green verdict. The lab sells runs, not verdicts.
   public tracker before any record is issued; the record cites the venue.
 - Finding records state facts and statuses neutrally; vendor responses and
   disputes are recorded as amendments.
+- Pre-registration is announced, not merely committed: the frozen draft is
+  pushed to this public repository before the first run artifact (self-runs
+  may set the wait window to 0; third-party-facing runs wait 48 hours unless
+  the pre-registration declares otherwise). Records from #0037 on carry a
+  structured `prereg` reference (draft id, draft SHA-256, freeze commit,
+  pushed_at, wait window); the field is covered by the record signature like
+  any other. Details: `docs/RUNBOOK.ru.md` section 11.
 - Self-runs are labeled `self_run: true`.
 - Key rotation: new key gets a new `key_id` and a chain-linked amendment;
   old records stay valid under their original key. Lost-key procedure: publish

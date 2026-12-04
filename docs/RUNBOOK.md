@@ -1,10 +1,10 @@
 # RUNBOOK — Run and Registry Procedure (EN)
 
-**Version:** 1.1 · **Date:** 2026-11-22 · **Status:** internal lab procedure
+**Version:** 1.2 · **Date:** 2026-12-05 · **Status:** internal lab procedure
 **English:** [docs/RUNBOOK.md](./RUNBOOK.md) · Russian original: [docs/RUNBOOK.ru.md](./RUNBOOK.ru.md)
 **Versioning rule:** the document changes only via a new version; retroactive edits are forbidden; history lives in git.
 
-**Changelog.** v1.1 — repository map aligned with the actual layout; the fixed "stand repo" concept removed (the run platform is recorded per run, see 1.2); signing described as Ed25519 + allowlist (actual tools; the v1.0 GPG model dropped); a Definitions section added. v1.0 — first edition.
+**Changelog.** v1.2 — the "guarantee contour": pre-registration announcement (push the draft to the public repo before the first run artifact, wait window), event-based record validity (no calendar expiry), the "fresh eyes" rule (an independent pre-registration review before the run), a structured `prereg` field in drafts/records — mandatory from record 0037; new section 11 — the contour model "as simple as a scooter". v1.1 — repository map aligned with the actual layout; the fixed "stand repo" concept removed (the run platform is recorded per run, see 1.2); signing described as Ed25519 + allowlist (actual tools; the v1.0 GPG model dropped); a Definitions section added. v1.0 — first edition.
 
 ---
 
@@ -51,7 +51,7 @@ A single stand repository **does not exist and must not exist**. The stand is ra
 | Phase | What happens | Gate (what must exist) |
 |---|---|---|
 | **P0. Scoping** | What we test; record type (`seal` / `finding` / `correction`); questions to counterparties — **before** the freeze | `tools/registry/drafts/NNNN-<slug>.<type>.draft.json` |
-| **P1. Pre-registration** | Matrix rows (id, scenario, preconditions, expected, **row unit**, pass rule), boundary declarations, pins (SUT, scenarios, engine). Freeze before the first run artifact | Draft with pins filled, committed before the run |
+| **P1. Pre-registration** | Matrix rows (id, scenario, preconditions, expected, **row unit**, pass rule), boundary declarations, pins (SUT, scenarios, engine). Freeze before the first run artifact | Draft with pins filled, **pushed to the public repo before the first run artifact** (announcement, wait window — section 11.1) |
 | **P2. Platform** | Raise/select the platform (1.2), record composition in run.json; clean tree, SUT at its pin | Run directory with run.json |
 | **P3. Run** | Scripts write only into a fresh run directory; raw outputs untouched; normalized rows + claim digests | `raw/`, rows, claims |
 | **P4. Verification** | Recompute all pins; `node tools/registry/verify-registry.mjs` (and `--registry=agent` when writing the agent chain); build the manifest | manifest + green verify |
@@ -76,6 +76,16 @@ A single stand repository **does not exist and must not exist**. The stand is ra
 ### 3.2. Draft record (P0–P1)
 
 A draft carries no `seq`, `record_id`, `prev_record_hash`, `signature` — the signer assigns them. Key fields of the target record: `type`, `title`, `subject` (repo/component/commit), `run_ts`, `scenarios`, `evidence` (entries of kind `file` pin the SHA-256 of artifacts — editing an artifact breaks the seal), `findings_summary`, `notes`, `self_run`.
+
+Starting with record **0037**, the draft and the final record additionally carry a structured `prereg` field — the record's link to its own pre-registration:
+
+```json
+{ "prereg": { "draft_id": "NNNN-<slug>.<type>.draft.json", "draft_sha256": "<64 hex>",
+              "freeze_commit": "<full SHA of the freeze commit>", "pushed_at": "<ISO Z>",
+              "wait_window_hours": 0 } }
+```
+
+Do not confuse it with the `prereg` field in `run.json` (3.3): there it is the draft id and hash for assembling the run; in the record it adds `freeze_commit`, `pushed_at`, `wait_window_hours`. For records before 0037 the field is optional (the pre-registration link lives in `notes` and `run.json`, precedent #0029). The signature covers the field like any other; verify does not require it — the pre-sign checklist does (5.3, item 3a).
 
 ### 3.3. run.json (run directory)
 
@@ -164,6 +174,7 @@ Strict order **N → N+1 → N+2** without reshuffles: each next signature chain
 1. `git pull --ff-only`; clean tree.
 2. `verify-registry.mjs` — both chains green; head in records **full** (64 hex; the truncated `chain_head` in INDEX is the known index defect, see lesson 1).
 3. The draft carries no `seq`/`prev_record_hash`/`signature`; `type` fields correct.
+3a. The `prereg` field is filled in the draft (from record 0037); the announcement is pushed before the first run artifact and the wait window has elapsed (11.1).
 4. Every draft pin recomputed and matched by full hash (artifacts, manifest, evidence).
 5. Status notes closed: no open "edit" marks, no unfilled fields.
 6. Strict signing order; verify immediately after each signature.
@@ -211,7 +222,7 @@ Editing a pack after its pin; local SUT modifications before a run (pins only); 
 
 ## 7. Checklists
 
-**Pre-run.** Freeze committed before the run · pins full (64 hex) · platform recorded (kind + composition) · SUT at its pin · counterpart questions closed · fresh run directory.
+**Pre-run.** Freeze committed before the run · pins full (64 hex) · platform recorded (kind + composition) · SUT at its pin · counterpart questions closed · fresh run directory · announcement (pre-registration push) precedes the first artifact, window held (11.1) · fresh pre-registration review recorded (11.3).
 **Post-run.** raw/ untouched · rows parse as line-delimited JSON · `unit` matches the pre-registration · manifest built last · second clone green.
 **Pre-sign** — section 5.3.
 **Push.** verify green on both chains · INDEX rebuilt by the tool · head recorded in the post · draft files consolidated.
@@ -260,6 +271,10 @@ Editing a pack after its pin; local SUT modifications before a run (pins only); 
 | **Z suffix** | The UTC+0 designator in ISO-8601 ("Zulu"): `2026-11-22T08:00:39Z` = 08:00:39 UTC. Not an invention of this runbook — the international standard for timestamps in strings |
 | **ERRATA.md** | The journal of wording clarifications outside the chain; does not touch `records/`, `keys/`, `evidence/` or the head |
 | **Offline-first** | Every step verifiable without network; network only for pull/push, the thread post, and live SUT probes |
+| **Announcement** | The pre-registration push to the public repository before the first run artifact; the wait window — 11.1 |
+| **Event-based validity** | A record stays valid while its pins match the target's state; there are no calendar expiry dates — 11.2 |
+| **Fresh eyes** | A pre-registration review by a reviewer who has not seen the run results; a gate before P3 — 11.3 |
+| **`prereg` (record field)** | A structured record link to its pre-registration: draft_id, draft_sha256, freeze_commit, pushed_at, wait_window_hours; mandatory from record 0037 |
 
 ---
 
@@ -276,3 +291,38 @@ Editing a pack after its pin; local SUT modifications before a run (pins only); 
 **A run died mid-session?** The directory stays; the repeat goes to a new directory; the canonical run is fixed by a record.
 
 **The layout does not match section 1?** Historical paths are not renamed; the difference is recorded in a new RUNBOOK version.
+
+**How long between the announcement and the run?** 0 for self-runs, 48 hours for runs touching external parties; the value is declared in `prereg.wait_window_hours` (11.1).
+
+**Do records expire?** No. Validity is event-based: pins diverge — a new freeze and a new run; the record is never touched (11.2).
+
+**Who is our "second engineer"?** Nobody: independence comes from the fresh pre-registration review and mechanical witnesses (second-clone test 6.2, verify, CI) — 11.3.
+
+**What changes when signing the next record (0037)?** The signing commands, the key and the N→N+1 order stay the same; what is new is the filled `prereg` field in the draft and the announcement before the run (3.2, 11.1). After that it is routine.
+
+---
+
+## 11. The guarantee contour: announcement, validity, fresh eyes (v1.2)
+
+The contour model — "as simple as a scooter": **Freeze → Announce → Run → Seal → Publish** (P1 → draft push → P3 → P5 → P6). Steps go strictly in order; a later step never alters an earlier one; nothing can be replayed retroactively — only a new pre-registration or a correction.
+
+### 11.1. Announcement (public pre-registration)
+
+- The announcement = pushing the committed pre-registration draft to the public repository **before the first run artifact**. No separate site is needed: a public commit is the announcement (date, content, hash). "Freeze" and "announce" are one action, not two: froze → pushed → run.
+- Wait window between the announcement and the first artifact: self-runs and internal runs — 0 hours; runs touching external parties (vendor, external thread, paid cycle) — 48 hours unless the pre-registration declares otherwise. The value lives in `prereg.wait_window_hours`.
+- The window exists so interested parties can object BEFORE the run. An objection before the run = a new pre-registration; an objection after = findings/correction. The window is not a probation period — it is a door for objections.
+
+### 11.2. Record validity: event-based, not calendar-based
+
+- A record has no expiry date: it fixes the fact "the run happened" at such-and-such pins. Calendar limits (e.g. "90 days") are not introduced: convenient for large vendors, an artificial death sentence for short campaigns.
+- A record loses currency only through an event: any pre-registration pin changed (SUT commit, scenario versions, platform composition, pass rule) → new freeze + new run + new record. The old one is never rewritten and never "rots" — it stays an honest fixation of the past.
+- Practice: before relying on a record, recheck its pins against the target's current state. Divergent pins are a reason for a new run, not for editing the record.
+
+### 11.3. Fresh eyes without a second engineer
+
+The lab has no second human on staff, and an external independent engineer is unavailable. Independence comes from two mechanisms:
+
+1. **Fresh pre-registration review.** Before the first run artifact, the pre-registration is read by a reviewer who has not seen the results and did not write it (in the current setup — a separate session with a clean context). The reviewer checks: every matrix row has an expectation and a pass rule; pins are full and correct; status notes are closed; lens records carry no "ready answers". The output — a review checklist appended to the draft notes before the freeze. The reviewer is not the signer: the signer answers for the order and the keys (section 5).
+2. **Mechanical witnesses.** The second-clone test (6.2), `verify-registry.mjs` on both chains, CI catalog regeneration — machine checks that cannot be "talked into" existence by prose.
+
+Rule: a run without a recorded fresh pre-registration review does not start.
