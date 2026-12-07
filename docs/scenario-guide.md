@@ -14,7 +14,7 @@ Illustrative sequence:
 3. Argus observes what the client signs, what it sends, and what the server accepts.
 4. The report distinguishes a rejected request from a request that crossed the signing or execution boundary.
 
-Relevant public work: [registry finding 0000](../attestations/records/0000-x402-reference-client-signs-any-server-declared-402-amo.finding.json) and the related x402 discussion in [track record](../TRACK_RECORD.md).
+Relevant public work: [registry finding 0000](../attestations/records/0000-x402-reference-client-signs-any-server-declared-402-amount-o.finding.json) and the related x402 discussion in [track record](../TRACK_RECORD.md).
 
 ## 2. Duplicate and concurrent retries
 
