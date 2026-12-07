@@ -185,6 +185,7 @@ The product is independent of Zeus Secretariat. Secretariat may be one external 
 - Want to understand test cases? Read the [scenario guide](docs/scenario-guide.md).
 - Want to inspect evidence and verdicts? Read [evidence and verdicts](docs/evidence-and-verdicts.md).
 - Have a practical question? Read the [Argus FAQ](docs/faq.md).
+- Want to understand the pre-run freeze and the evidence package delivered with a report? Read [pre-run freeze and evidence package](docs/pre-run-freeze-and-evidence-package.md).
 - Want to run tests yourself? Open the [Console](https://console.argus-lab.tech) or the [GitHub Action](https://github.com/igor-vii/argus-action).
 
 ---
