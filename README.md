@@ -101,7 +101,7 @@ See the [Argus Action README](https://github.com/igor-vii/argus-action#readme) f
 
 - **Black-box boundary.** Argus interacts with the SUT through agreed external interfaces and observable behavior. It does not need the SUT's private source code to run a black-box engagement.
 - **Opposite-side testing.** Where applicable, Argus exercises the SUT from the counterparty role: buyer/client behavior is tested from the seller/resource-server side, and seller/resource-server behavior from the buyer/client side.
-- **Readiness before fault injection.** A normal-path baseline establishes that the target can perform the agreed basic operation. If the required baseline is not met, adversarial results are not presented as meaningful evidence about failure behavior.
+- **Readiness before fault injection.** A normal-path baseline establishes that the target can perform the agreed basic operation. A confirmed baseline FAIL stops the relevant battery before adversarial probes; HOLD, OBSERVED, or diagnostic classifications may be handled according to the runner's declared policy and must remain visible rather than being relabelled as PASS.
 - **Pre-defined expectations.** Scope, scenarios, and assertions are selected before execution. Findings are evaluated against explicit expectations, not invented after seeing the result.
 - **Evidence before conclusions.** Logs, protocol exchanges, state transitions, timestamps, hashes, and other permitted observations support each conclusion.
 - **Unknown remains unknown.** Missing confirmation is not proof of failure; a payment event is not proof of delivery. Ambiguous outcomes are held for reconciliation rather than silently converted into a pass or a fail.
