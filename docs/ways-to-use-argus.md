@@ -87,6 +87,36 @@ The following is a shape example. Replace the start command, port, and readiness
 
 The SUT must be safe to run in the CI environment. Do not put production private keys, live customer data, or unrestricted payment credentials into a test runner.
 
+### Illustrative workflow
+
+The following example runs the Action on pull requests and manual dispatch. The exact action inputs and supported contract fields are maintained in the [Action README](https://github.com/igor-vii/argus-action#readme).
+
+```yaml
+name: Argus battery
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  argus:
+    runs-on: ubuntu-latest
+    permissions:
+      checks: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: igor-vii/argus-action@v2
+        with:
+          console-url: https://console.argus-lab.tech
+          console-api-key: ${{ secrets.ARGUS_API_KEY }}
+          public-run: true
+          comment: false
+```
+
+Pin a specific Action release (for example, a tested `v2.x.y` tag) when your release policy requires reproducible CI dependencies. Check the Action README for the current release tag and all available inputs.
+
 ## The public GitHub repository: verify evidence, not your application
 
 The public [Argus-Agent-Test-Lab repository](https://github.com/igor-vii/Argus-Agent-Test-Lab) contains selected signed records and a verifier.
