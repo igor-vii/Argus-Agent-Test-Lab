@@ -182,7 +182,7 @@ The product is independent of Zeus Secretariat. Secretariat may be one external 
 
 - Want an independent assessment? Read [ways to work with Argus](docs/ways-to-use-argus.md).
 - Preparing a pre-seed/seed round or technical due diligence? Read [who should use Argus](docs/who-should-use-argus.md).
-- Want to understand test cases? Read the [scenario guide](docs/scenario-guide.md).
+- Want to understand test cases? Read the [scenario guide](docs/scenario-guide.md) and the [scenario taxonomy](docs/scenario-taxonomy.md) (semantic categories vs Argus's internal topology/execution blocks).
 - Want to inspect evidence and verdicts? Read [evidence and verdicts](docs/evidence-and-verdicts.md).
 - Have a practical question? Read the [Argus FAQ](docs/faq.md).
 - Want to understand the pre-run freeze and the evidence package delivered with a report? Read [pre-run freeze and evidence package](docs/pre-run-freeze-and-evidence-package.md).
