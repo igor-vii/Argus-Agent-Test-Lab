@@ -1,279 +1,191 @@
-# Argus Agent Test Lab — public proof layer
+# Argus Agent Test Lab
 
-[![latest-seal](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml/badge.svg)](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml) [![site-build](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml/badge.svg?job=site-build)](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/igor-vii/Argus-Agent-Test-Lab/badge)](https://scorecard.dev/viewer/?uri=github.com/igor-vii/Argus-Agent-Test-Lab)
+[![Registry verification](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml/badge.svg)](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/igor-vii/Argus-Agent-Test-Lab/badge)](https://scorecard.dev/viewer/?uri=github.com/igor-vii/Argus-Agent-Test-Lab)
 
-**Adversarial testing for AI agents that move money** · [argus-lab.tech](https://argus-lab.tech)
+**Independent black-box failure-behavior testing for AI agents and payment-enabled systems.**
 
-The lab breaks AI agents that spend, receive and settle money — buyer and
-merchant agents, and the SDKs, protocols and rails that sign and settle on
-their behalf — then seals every verdict in a public, hash-chained registry.
+[Website](https://argus-lab.tech) · [Self-service console](https://console.argus-lab.tech) · [Public evidence registry](attestations/INDEX.md) · [Track record](TRACK_RECORD.md)
 
-This repository is the **public proof layer** of Argus: the sealed, hash-chained
-evidence registry, the verification tooling, and the source of
-[argus-lab.tech](https://argus-lab.tech). It exists so that every public claim
-the lab makes can be checked by anyone, without trusting anyone:
+Argus tests what happens when an external system has to do real work and the world stops behaving normally: a response is lost, a retry arrives twice, a process crashes after payment, delivery becomes uncertain, or two participants disagree about what happened.
+
+We test observable behavior across the lifecycle:
+
+**Payment → Execution → Delivery → Recovery**
+
+Argus runs controlled adversarial scenarios against a system under test (SUT), captures evidence at observable boundaries, evaluates pre-defined assertions, and reports what the evidence does — and does not — establish.
+
+> **Paid ≠ Delivered. UNKNOWN is a state, not a failure.**
+>
+> A payment event alone does not prove execution or delivery. An outcome that cannot yet be confirmed must not be silently treated as success or failure.
+
+## Who Argus is for
+
+Argus is useful when an AI agent, API, payment-enabled application, or automated workflow can create an economic obligation or perform an action that matters outside a test process.
+
+- **Founders preparing for a pilot, launch, or fundraising.** Find failure modes before customers, partners, or investors find them.
+- **Pre-seed and seed teams.** Bring independent, reproducible evidence to technical due diligence — not just a polished demo, a slide deck, or an internally written test summary.
+- **Investors and technical diligence teams.** Inspect a scoped test report, the exact system/build tested, scenario coverage, evidence references, unresolved outcomes, and any verified re-run after remediation.
+- **AI-agent and automation builders.** Test agents that purchase services, call paid APIs, move funds, or trigger real-world actions.
+- **Payment providers, gateways, facilitators, marketplaces, and API platforms.** Examine how client and server implementations behave under retries, ambiguous outcomes, malformed requests, and participant faults.
+- **Engineering, security, and integration teams.** Add black-box behavioral testing alongside unit tests, protocol conformance, code review, and conventional security assessments.
+
+See [Who should use Argus](docs/who-should-use-argus.md), including the pre-seed and investor-readiness use case.
+
+## What Argus tests
+
+The exact battery depends on the system, its observable interface, its role, and the agreed scope. Scenario families can include:
+
+| Failure or adversarial condition | Question Argus asks |
+|---|---|
+| Lost response after payment or execution | Can the system distinguish an unknown outcome from a confirmed failure before retrying? |
+| Duplicate or concurrent retry | Can one logical purchase trigger multiple signatures, settlements, or deliveries? |
+| Amount or quote mutation | Does the system enforce the amount and terms the user actually approved? |
+| Recipient / pay-to mismatch | Does value go only to the intended recipient? |
+| Timeout, crash, or restart | Does the system recover without losing state or repeating an economic action? |
+| Payment succeeds but delivery is delayed or absent | Does the system keep payment evidence separate from delivery evidence? |
+| Budget, cap, or policy boundary | Can parallel requests or altered inputs bypass a declared limit? |
+| Adversarial buyer or seller behavior | Does the opposite participant role expose unsafe assumptions in the SUT? |
+
+These are scenario families, not a promise that every probe is available for every target. The test plan identifies the applicable cases before execution. See the [scenario guide](docs/scenario-guide.md).
+
+## Three ways to work with Argus
+
+### 1. Independent, scoped engagement
+
+Best for a first assessment, a pre-launch review, a partner integration, or investor-facing technical evidence.
+
+1. Agree the SUT, owner authorization, role, interface, test environment, permitted actions, data boundaries, and budget.
+2. Establish a normal-path readiness baseline before adversarial probes.
+3. Freeze the scope, scenarios, and expected invariants before the run.
+4. Execute controlled tests against the agreed target.
+5. Deliver an evidence-backed report with findings, limitations, and unresolved questions.
+6. Where appropriate, re-test a vendor-pinned fix or a new build.
+
+The engagement can be limited to a narrow question — for example, duplicate payment prevention — or cover a broader payment-to-delivery lifecycle. Argus reports findings; remediation remains the system owner's responsibility unless separately agreed.
+
+### 2. Self-service through the Argus Console
+
+Best for teams that want to register and test their own systems without arranging a fully managed engagement.
+
+Start at [console.argus-lab.tech](https://console.argus-lab.tech):
+
+1. Create an account and register the system you own or are authorized to test.
+2. Complete the console's endpoint ownership verification.
+3. Select an available battery and execution mode.
+4. Review the run report and evidence returned by the console.
+
+The console distinguishes a **MOCK simulation** from a **real ENGINE run**. A mock simulation is useful for learning the workflow; it does not test your live system. A real engine run is performed only against the registered, verified target and the selected battery's supported scope.
+
+The console exposes run history and downloadable reports. Console self-service reports are **not automatically added to the public signed registry**.
+
+The console's current access, available batteries, limits, and pricing are shown in the console itself. See [Engagement and self-service modes](docs/ways-to-use-argus.md).
+
+### 3. Continuous testing through GitHub Actions
+
+Best for teams that want to repeat a battery against their own SUT as part of development or release checks.
+
+The [Argus GitHub Action](https://github.com/igor-vii/argus-action) runs the engine in the GitHub Actions runner against a SUT started in that runner. It verifies the signed engine bundle before execution, runs the configured battery, and publishes a check result and evidence artifacts.
+
+Typical flow:
+
+1. Add an `argus.sut.json` contract describing how CI starts your SUT and checks readiness.
+2. Create an Argus API key in the console and store it as the `ARGUS_API_KEY` repository secret.
+3. Add the Action to your workflow and choose when it runs — for example, on pull requests, releases, or a scheduled drift check.
+4. Inspect the check run, report URL, and evidence artifact.
+
+See the [Argus Action README](https://github.com/igor-vii/argus-action#readme) for the current inputs, contract, version pinning, and billing semantics.
+
+**Important distinction:** cloning this public repository and running the registry verifier checks the integrity of Argus's published evidence. It does not execute a test against your application. For self-testing, use the Console or the GitHub Action.
+
+## Principles of operation
+
+- **Black-box boundary.** Argus interacts with the SUT through agreed external interfaces and observable behavior. It does not need the SUT's private source code to run a black-box engagement.
+- **Opposite-side testing.** Where applicable, Argus exercises the SUT from the counterparty role: buyer/client behavior is tested from the seller/resource-server side, and seller/resource-server behavior from the buyer/client side.
+- **Readiness before fault injection.** A normal-path baseline establishes that the target can perform the agreed basic operation. If the required baseline is not met, adversarial results are not presented as meaningful evidence about failure behavior.
+- **Pre-defined expectations.** Scope, scenarios, and assertions are selected before execution. Findings are evaluated against explicit expectations, not invented after seeing the result.
+- **Evidence before conclusions.** Logs, protocol exchanges, state transitions, timestamps, hashes, and other permitted observations support each conclusion.
+- **Unknown remains unknown.** Missing confirmation is not proof of failure; a payment event is not proof of delivery. Ambiguous outcomes are held for reconciliation rather than silently converted into a pass or a fail.
+- **Reproducibility and accountability.** Where a public seal is issued, the record pins the tested subject, scenario references, verdicts, and evidence hashes. Corrections are appended rather than silently rewriting sealed history.
+
+More detail: [Evidence, verdicts, and limitations](docs/evidence-and-verdicts.md).
+
+## What the results mean
+
+Different Argus interfaces use their own result vocabulary. The report for a run is authoritative for that interface.
+
+| Console report | Meaning |
+|---|---|
+| `PASS` | The tested invariant held under the selected conditions, supported by captured evidence. |
+| `FAIL` | The tested invariant was violated; the report identifies the evidence and scope. |
+| `HOLD` | The result is unresolved within the observation window; missing evidence is not proof of failure. |
+| `OBSERVED` | Behavior was recorded, but no verdict-bearing invariant was assigned to it. |
+| `DX` | Diagnostic or environment issue; not automatically a defect in the SUT. |
+
+The GitHub Action has a separate workflow-level vocabulary, documented in its [README](https://github.com/igor-vii/argus-action#verdict-semantics). Do not treat an infrastructure/setup error as a failure of the agent: if the target was not measured, the result must say so.
+
+## Evidence you can inspect
+
+The public repository is Argus's **proof layer**, not the private product engine. It contains selected public records, evidence references, verification tooling, and the source of the public website.
+
+- [Track record and case history](TRACK_RECORD.md) — dated engagements, outcomes, and vendor re-runs.
+- [Signed registry index](attestations/INDEX.md) — records and current chain head.
+- [Registry trust model](attestations/README.md) — what a seal means, key handling, and verification.
+- [Registry verifier](tools/registry/verify-registry.mjs) — verifies the published chain and evidence hashes.
+
+Verify the public registry locally:
 
 ```bash
 git clone https://github.com/igor-vii/Argus-Agent-Test-Lab
 cd Argus-Agent-Test-Lab
 node tools/registry/verify-registry.mjs
-# → registry intact: N records, chain head …
 ```
 
-Verification uses only the Node.js standard library — no `npm install`, no
-network access, no trust in this README.
+The verifier uses the Node.js standard library; no dependency installation or network access is required.
 
-**Track record (2026-12-02): 37 signed records · ~25 external subjects ·
-4 vendor fixes shipped after our runs · 2 external registry verifications ·
-$0.00 hostile batteries.** Latest: 0036 x402-lens 0.2.5 rerun (19 PASS /
-2 DOCUMENTED / 0 FAIL, both vendor-pinned fixes confirmed) and 0035 paidfor
-cap battery (6 MATCH / 1 harness-gap divergence, no vendor defect). Full
-engagement table, case studies and open engagements:
-**[TRACK_RECORD.md](TRACK_RECORD.md)**.
+A public seal attests that a run was validly recorded and that its findings/evidence references are complete under the registry rules. **It does not certify that a system is bug-free, secure in every respect, or safe in every future environment.** Only selected engagements are publicly sealed; private client work is not automatically disclosed.
 
-## Connect Argus to your coding agent (MCP)
+## Illustrative failure sequence
 
-The hosted Argus Console speaks MCP (Model Context Protocol) over Streamable
-HTTP — nothing to install or run. Get your personal connector key in
-**Argus Console → Agents → cheat sheet → MCP**, then connect your client.
+Consider an AI agent that requests a paid service:
 
-Claude Code — one command:
+1. The buyer receives a quote for a small amount and signs a payment.
+2. The payment is accepted, but the response is lost.
+3. The agent retries because it cannot see the first response.
+4. The service receives another request for the same logical purchase.
 
-```bash
-claude mcp add --transport http argus https://console.argus-lab.tech/mcp \
-  --header "Authorization: Bearer argmcp_yourkey"
-```
+A happy-path test may show only that one payment succeeds. A failure-behavior test asks whether the system can identify the same purchase, prevent a second economic action, reconcile the first attempt, and establish whether the service was actually delivered.
 
-Project-wide for your whole team (commit `.mcp.json` to the repo; each
-developer uses their own key):
+This is an illustrative scenario, not a claim that every target has this defect. Public examples of real test outcomes are linked in the [track record](TRACK_RECORD.md) and signed registry.
 
-```json
-{
-  "mcpServers": {
-    "argus": {
-      "type": "http",
-      "url": "https://console.argus-lab.tech/mcp",
-      "headers": { "Authorization": "Bearer argmcp_yourkey" }
-    }
-  }
-}
-```
+## What Argus is not
 
-Cursor: Settings → MCP → add the same URL with the same header.
-Codex CLI and Claude Desktop: use the stdio bridge below.
+Argus is not:
 
-### Stdio bridge (zero-dependency fallback)
+- a source-code audit or a replacement for smart-contract audits;
+- a general-purpose vulnerability scanner;
+- a guarantee that a product is bug-free or will never lose funds;
+- a payment processor, escrow, insurance product, or remediation service;
+- a protocol-conformance validator alone — correct protocol syntax does not prove safe behavior during failures.
 
-This repository also ships a working MCP server: `mcp-server.mjs` is a stdio
-bridge (JSON-RPC 2.0 over stdin/stdout) for MCP clients without HTTP
-transport — Claude Desktop, Codex CLI. Pure Node.js 18+ stdlib, no
-`npm install`, no build step.
+Argus can complement those disciplines by testing the external behavior they may not exercise. The scope and limitations of each engagement are stated in its report.
 
-```bash
-ARGUS_MCP_KEY=argmcp_yourkey node mcp-server.mjs
-```
+## Repository boundary
 
-`ARGUS_MCP_URL` overrides the remote endpoint (default is the hosted console).
-`initialize` and `tools/list` work without a key (per the MCP spec — clients
-can inspect the server before signing up); `tools/call` requires your personal
-connector key.
+- **This public repository:** selected signed evidence, hash-chained registry, verifier, public documentation, and website source.
+- **Private product repository:** Argus engine, scenario library, SUT adapters, and product-side test implementation.
+- **Argus Console:** customer-facing registration, self-service runs, reports, and account functions.
+- **Argus Action:** CI integration for running a configured battery against a SUT in a GitHub Actions runner.
 
-Claude Desktop:
+The product is independent of Zeus Secretariat. Secretariat may be one external system under test, but it does not define Argus's architecture or product boundary.
 
-```json
-{
-  "mcpServers": {
-    "argus": {
-      "command": "node",
-      "args": ["/absolute/path/to/mcp-server.mjs"],
-      "env": { "ARGUS_MCP_KEY": "argmcp_yourkey" }
-    }
-  }
-}
-```
+## Start here
 
-Tools: `argus_verify_agent`, `argus_list_agents`, `argus_run_simulation`
-(free simulation stand — nothing touches your agent), `argus_run_engine`
-(live battery against your agent's public URL, money-guard gate + fault
-probes, x402-ready), `argus_get_run_report` (sealed PASS / FAIL / HOLD /
-OBSERVED / DX verdicts with evidence).
+- Want an independent assessment? Read [ways to work with Argus](docs/ways-to-use-argus.md).
+- Preparing a pre-seed/seed round or technical due diligence? Read [who should use Argus](docs/who-should-use-argus.md).
+- Want to understand test cases? Read the [scenario guide](docs/scenario-guide.md).
+- Want to inspect evidence and verdicts? Read [evidence and verdicts](docs/evidence-and-verdicts.md).
+- Want to run tests yourself? Open the [Console](https://console.argus-lab.tech) or the [GitHub Action](https://github.com/igor-vii/argus-action).
 
-The testing engine itself runs server-side at console.argus-lab.tech; the
-bridge is the protocol layer that speaks MCP on its behalf.
+---
 
-## The canonical gate is free (real engine runs)
-
-The hosted console (console.argus-lab.tech) is in open beta — and while the
-beta window lasts, it is free: **checkout is switched off, so nothing can be
-charged; 33 live engine runs per account (3 welcome + 30 beta pack), no
-card**. When the beta period closes, paid tiers go live first — nothing is
-billed before that. Every run starts with the
-canonical payment gate — an honest 402 → pay → verify → settle → deliver pass
-with a well-behaved counterparty:
-
-- **Gate failed** → the battery never starts and the run is refunded in full
-  (net cost 0). Fix your agent and run again — until the gate passes, you pay
-  nothing.
-- **Gate passed** → the adversarial battery rides against the live endpoint
-  under money-guard (delivery uncertainty, over-budget policy probes; the full
-  Block B money-fault family — overcharge ×50, price swap after 402,
-  duplicates, vendor crash — in lab-assisted rounds).
-
-What this buys you for free: you learn whether your agent completes payments
-cleanly with a well-behaved counterparty — or its payment layer stalls even
-against a perfectly honest opponent. A green unit-test bench never shows that:
-tests pass, the payflow dies in battle.
-
-## Run the battery in your CI (GitHub Action)
-
-The `Argus battery` GitHub Action runs the canonical battery against the
-commit your job checked out and reports the verdict (PASS / FAIL / UNKNOWN)
-as a check run on the pull request. The Action is listed on the GitHub
-Marketplace: [Argus battery](https://github.com/marketplace/actions/argus-battery)
-— same code lives in the mirror repo
-[`igor-vii/argus-action`](https://github.com/igor-vii/argus-action) and in
-[`action/`](action/) here (both `uses:` paths work). Issue an api-key in
-**Argus Console → Settings → API keys**, store it as the `ARGUS_API_KEY`
-repository secret, then add a workflow:
-
-```yaml
-name: argus-battery
-
-on:
-  pull_request:
-    branches: [main]
-
-jobs:
-  argus:
-    runs-on: ubuntu-latest
-    permissions:
-      checks: write
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: igor-vii/argus-action@v1
-        with:
-          api-key: ${{ secrets.ARGUS_API_KEY }}
-```
-
-Inputs: `api-key` (required), `battery-id` (default `x402-core`), `console-url`
-(default `https://console.argus-lab.tech`). Every run is a real engine flight
-and debits one credit from the account behind the key (debit-before-run,
-[`docs/ci/api-contract-v0.md`](docs/ci/api-contract-v0.md)): rerunning the same
-commit + battery replays for free — a rerun of a failed job never
-double-charges — and a rig that cannot take the run (unavailable engine,
-unknown battery, bad key) answers `503`/`400`/`401` **before any debit**.
-Billing edge cases (overdraft floor, `INFRA_FAILED` retries) are specified in
-the same contract.
-
-### Trigger strategies
-
-The quick start above is the cheapest useful shape — only pull requests are
-measured. Common alternatives:
-
-**Merge-gate + main** — every commit that lands on `main` is re-measured too
-(drift protection for the branch you ship):
-
-```yaml
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-```
-
-**Weekly drift detection** — PR gate plus a scheduled run against the latest
-`main`:
-
-```yaml
-on:
-  schedule:
-    - cron: "0 9 * * 1" # Mondays at 9:00 UTC
-  pull_request:
-    branches: [main]
-```
-
-**Conditional (skip feature-branch pushes without removing the trigger):**
-
-```yaml
-jobs:
-  argus:
-    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    # ...
-```
-
-## What is sealed here
-
-Records in `attestations/records/` are Ed25519-signed and hash-chained
-(`prev_record_hash` → chain head). Each record pins the sha256 of its evidence
-files. A seal attests run validity and findings completeness — never
-bug-freeness.
-
-- [`attestations/INDEX.md`](attestations/INDEX.md) — human-readable index
-- [`attestations/records/`](attestations/records) — the signed records
-- [`attestations/keys/`](attestations/keys) — public key `argus-lab-2026q4r2`
-- CI (`.github/workflows/latest-seal.yml`) re-verifies the whole registry on
-  every push; a tampered or broken seal turns the build red, publicly.
-
-## Repository boundary (record 0013)
-
-As of sealed record **#0013**, the **product layer** — the testing engine,
-scenario library, SUT harnesses, rail adapters and engagement archives — is
-developed in a private repository. The public repository retains the proof
-layer only. The exact moment of the split and the last public snapshot are
-themselves sealed and hash-pinned:
-
-- Record: `argus-seal-0013` (see [`attestations/records/`](attestations/records))
-- Manifest: [`attestations/evidence/0013-boundary/product-layer-manifest.json`](attestations/evidence/0013-boundary/product-layer-manifest.json)
-  — sha256 of every file that moved, pinned at the last public snapshot
-  `efbf51ef8604040c74aa1d40593af9a08fa553de`
-
-The split is forward-only: no history rewrite, no force-push. Versions up to
-the snapshot commit remain public history, and everything referenced from
-public threads (e.g. `docs/block-b/fixtures/S-BS-06/` on branch
-`block-b/v1-scenarios`, referenced from x402 issue #3866) stays public and
-byte-identical. Sealed evidence paths pinned by records #0000–#0012 are
-permanent and were retained.
-
-## Repository layout
-
-```
-attestations/        signed, hash-chained records + public key + index
-tools/registry/      sign / verify tooling (node stdlib only)
-mcp-server.mjs       runnable MCP server: stdio bridge to the hosted console (Node 18+ stdlib only)
-package.json         manifest for the MCP bridge (bin: argus-mcp)
-tools/paypal-adapter/evidence/   sealed live-run evidence (records 0001–0002)
-site/                argus-lab.tech source (Next.js; prebuild re-verifies the registry)
-docs/block-b/        sealed fixtures and evidence (S-BS series, records 0003+)
-docs/inngest-battery/  sealed evidence + repro harness (record 0005)
-docs/t1-mcp-tool-idempotency/  sealed external verification (record 0009)
-sut-x402-pr3920/     sealed SUT evidence, x402 PR #3920 cycles (records 0008, 0012)
-sut-x402-lens/       SUT stand: doc-registry, RUN-REPORT, reusable server-side battery kit (record 0023 draft)
-src/tests/blockb/SBS19_BlockRunNano.test.ts   sealed evidence (record 0006)
-.github/             CI: verify registry → OG cover → IndexNow → Vercel deploy
-```
-
-## About Argus
-
-Argus is an independent black-box testing laboratory for AI agents and
-agent-based payment systems. It runs controlled failure scenarios against
-observable systems under test (SUTs), captures evidence at protocol
-boundaries, evaluates explicit assertions, and produces evidence-backed
-verdicts — the public ones are the sealed records above.
-
-**Agent → Scenario → SUT → Evidence → Verdict**
-
-- Sealed case work: x402 (#3866, PR #3920), Inngest (#5091), BlockRun
-  (blockrun-nano-client #18), Nevermined, mcp-tool-idempotency
-- Commercial engagements (scenario conformance runs, release verification):
-  [argus-lab.tech](https://argus-lab.tech)
-
-Argus lives in a repository separate from the systems it tests and interacts
-with SUTs through defined external interfaces and observable behavior only.
-
-## Status
-
-Public case studies and production-capability claims are added only when
-supported by verified run evidence — the registry is the source of truth, not
-this README.
+**Argus Agent Test Lab — test the behavior, inspect the evidence, understand the limits.**
