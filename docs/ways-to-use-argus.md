@@ -9,7 +9,7 @@ There are three practical ways to use Argus. Choose based on how much independen
 ### Typical process
 
 1. **Scope and authorization** — identify the system owner, target endpoints, environment, participant role, permitted operations, data boundaries, and test budget.
-2. **Readiness check** — confirm that the target can complete the agreed normal-path interaction. If the prerequisite does not hold, stop or re-scope before interpreting adversarial results.
+2. **Readiness check** — confirm that the target can complete the agreed normal-path interaction. A confirmed baseline FAIL stops the relevant battery before adversarial probes; HOLD, OBSERVED, or diagnostic classifications are handled according to the runner's declared policy and remain visible rather than being relabelled as PASS.
 3. **Pre-registration** — freeze the applicable scenarios, expected invariants, and observation boundaries before the run.
 4. **Controlled execution** — run the agreed failure scenarios against the external SUT.
 5. **Evidence review** — correlate permitted protocol exchanges, state observations, logs, and timestamps.
