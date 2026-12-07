@@ -76,7 +76,7 @@ Start at [console.argus-lab.tech](https://console.argus-lab.tech):
 
 The console distinguishes a **MOCK simulation** from a **real ENGINE run**. A mock simulation is useful for learning the workflow; it does not test your live system. A real engine run is performed only against the registered, verified target and the selected battery's supported scope.
 
-The console exposes run history and downloadable reports. Console self-service reports are **not automatically added to the public signed registry**.
+The console exposes run history and downloadable reports. It also provides an MCP connection for compatible coding agents. Console self-service reports are **not automatically added to the public signed registry**.
 
 The console's current access, available batteries, limits, and pricing are shown in the console itself. See [Engagement and self-service modes](docs/ways-to-use-argus.md).
 
@@ -184,6 +184,7 @@ The product is independent of Zeus Secretariat. Secretariat may be one external 
 - Preparing a pre-seed/seed round or technical due diligence? Read [who should use Argus](docs/who-should-use-argus.md).
 - Want to understand test cases? Read the [scenario guide](docs/scenario-guide.md).
 - Want to inspect evidence and verdicts? Read [evidence and verdicts](docs/evidence-and-verdicts.md).
+- Have a practical question? Read the [Argus FAQ](docs/faq.md).
 - Want to run tests yourself? Open the [Console](https://console.argus-lab.tech) or the [GitHub Action](https://github.com/igor-vii/argus-action).
 
 ---
