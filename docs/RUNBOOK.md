@@ -1,10 +1,10 @@
 # RUNBOOK — Run and Registry Procedure (EN)
 
-**Version:** 1.2 · **Date:** 2026-12-05 · **Status:** internal lab procedure
+**Version:** 1.3 · **Date:** 2026-12-08 · **Status:** internal lab procedure
 **English:** [docs/RUNBOOK.md](./RUNBOOK.md) · Russian original: [docs/RUNBOOK.ru.md](./RUNBOOK.ru.md)
 **Versioning rule:** the document changes only via a new version; retroactive edits are forbidden; history lives in git.
 
-**Changelog.** v1.2 — the "guarantee contour": pre-registration announcement (push the draft to the public repo before the first run artifact, wait window), event-based record validity (no calendar expiry), the "fresh eyes" rule (an independent pre-registration review before the run), a structured `prereg` field in drafts/records — mandatory from record 0037; new section 11 — the contour model "as simple as a scooter". v1.1 — repository map aligned with the actual layout; the fixed "stand repo" concept removed (the run platform is recorded per run, see 1.2); signing described as Ed25519 + allowlist (actual tools; the v1.0 GPG model dropped); a Definitions section added. v1.0 — first edition.
+**Changelog.** v1.3 — repository map: the product layer repository **Argus-Agent-Test-Lab-product** added (boundary = public record 0013; engine + scenario library incl. the Block P and PSD families; its own chain continuation from seq 0013); new §1.3 — pointers to the product-side freeze/reporting documentation set and the canonical report template + schema (docs PR #3, merged 2026-12-08) and the public reader-facing docs (PR #72). v1.2 — the "guarantee contour": pre-registration announcement (push the draft to the public repo before the first run artifact, wait window), event-based record validity (no calendar expiry), the "fresh eyes" rule (an independent pre-registration review before the run), a structured `prereg` field in drafts/records — mandatory from record 0037; new section 11 — the contour model "as simple as a scooter". v1.1 — repository map aligned with the actual layout; the fixed "stand repo" concept removed (the run platform is recorded per run, see 1.2); signing described as Ed25519 + allowlist (actual tools; the v1.0 GPG model dropped); a Definitions section added. v1.0 — first edition.
 
 ---
 
@@ -25,6 +25,7 @@ This runbook defines how to format runs (batteries, lenses, probes), what artifa
 | Repository | Access | Role | Contents |
 |---|---|---|---|
 | **Argus-Agent-Test-Lab** | public | **Registry** | `attestations/` (records, keys, agent, evidence, INDEX), `tools/registry/` (verify, build-index, sign-record, offline-sign, keygen, agent-*), `tools/registry/drafts/`, `sut-*/` (per-SUT stands), `action/`, `site/`, `docs/`, `mcp-server.mjs` |
+| **Argus-Agent-Test-Lab-product** | private | **Product layer** (boundary = public record 0013) | engine + scenario library (`src/blockb` — Block P families S-BC/S-BS; `src/psd` — PSD family), SUT stands, product docs (`docs/guide`, `docs/block-b`, `docs/scenarios/b4-*`, `docs/operations`, `docs/reporting`), canonical report template + `schemas/argus-technical-report-v1.schema.json`; registry: carries the chain through record 0012, product-side records continue from seq 0013 |
 | **argus-lab** | private | Workshop (Cantina NDA) | `engine/` (engine, `batteries/x402-core` — scenarios), `demo-sut/`, `demo-buyer/` (raisable stand), `ci/` (bundle pipeline), `00-REGISTRY/SCENARIO-REGISTRY.md`, `05-OPERATOR-RUNBOOK/` (fork-PoC — a **different** procedure), `06-RUNLOGS/`. `CONFIDENTIALITY.md` rules are binding: nothing about bounty materials leaves the private repo |
 | **argus-console** | private | Console | Engine + scenarios in a preserved form; more stable than the sandbox, but not dogma |
 | **argus-action** | public | CI path | GitHub Action (`action/action.yml`, `action/run.mjs`): the same matrix on a client machine; dogfood repos (`argus-action-dogfood`, `argus-ci-dogfood`) — self-checks |
@@ -43,6 +44,15 @@ A single stand repository **does not exist and must not exist**. The stand is ra
 | `ci-action` | The Action (`argus-action`): the same matrix at a client | Client machine; composition fixed by the workflow |
 
 **Platform rule:** the system and protocols change, scenarios change with them — therefore the platform composition is fixed **per run** in the pre-registration (engine version/digest, scenario set, SUT target) and repeated in `run.json` (section 3.3). A scenario or protocol change = a new pre-registration, never an edit of the old one.
+
+### 1.3. Related documentation (v1.3)
+
+The freeze/report layer and the canonical report package are documented outside this runbook; they complement (not replace) the P0–P6 procedure and the registry rules:
+
+- **Argus-Agent-Test-Lab-product** (private): `docs/operations/TEST-PLAN-FREEZE.md` — the engagement freeze/pre-registration procedure; `docs/operations/RUN-ARTIFACTS-AND-REPORTING.md` — the machine-readable run package contract; `docs/reporting/ARGUS-TECHNICAL-ASSESSMENT-REPORT.md` + `schemas/argus-technical-report-v1.schema.json` — the canonical technical assessment report template and its schema v1.
+- **Argus-Agent-Test-Lab** (public, reader-facing): `docs/pre-run-freeze-and-evidence-package.md`, `docs/evidence-and-verdicts.md`, `docs/scenario-taxonomy.md`.
+
+These documents do not amend the P0–P6 procedure, verdict semantics, or registry rules; on any conflict the procedure and registry rules govern, and a discrepancy is recorded in a new RUNBOOK version.
 
 ---
 
