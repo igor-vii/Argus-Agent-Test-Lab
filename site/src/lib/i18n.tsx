@@ -12,7 +12,7 @@ import { createContext, useContext, useSyncExternalStore, useEffect, type ReactN
 export type Lang = "en" | "ru";
 
 const en = {
-  nav: { registry: "Registry", method: "Method", cases: "Cases", engage: "Engage", console: "Console" },
+  nav: { registry: "Registry", method: "Method", cases: "Cases", pricing: "Pricing", engage: "Engage", console: "Console" },
   hero: {
     kicker: "adversarial testing lab — AI agents that move money, and the rails they settle on",
     titleA: "We break AI agents that move money.",
@@ -123,6 +123,10 @@ const en = {
     cta: "Migrate to Starter — console",
   },
   announce: {
+    /* mobile one-liner — the full text below expands behind the details toggle;
+     * the first screen (H1 + CTA) must stay above the 844px fold on phones */
+    short: "Open beta — free until the beta window closes. No card, nothing to pay.",
+    detailsLabel: "full beta terms",
     text: "Open beta — free until the beta window closes: checkout is switched off, no card, nothing to pay. Real-engine allowance: 3 welcome + 30 beta-pack runs per account; simulation stand 25 runs / 24 h. Simulation replays x402 scenario variants per the protocol spec without executing your agent: the same agent can produce different results across runs — by design, each run samples the scenario space. For deterministic real-money testing, book a $990 round. Every engine run starts with the canonical payment gate: fail it and the run is refunded (net 0) — you learn for free whether your payment layer stalls even against a well-behaved counterparty.",
   },
   footer: {
@@ -136,6 +140,8 @@ const en = {
       cases: "Cases",
       console: "Console — self-service",
       onePager: "One-pager (PDF)",
+      verdicts: "How to read a verdict",
+      pricing: "Pricing",
       sealProves: "What a seal proves",
       verifyChain: "Verify the chain",
       consent: "Consent & opt-out",
@@ -157,7 +163,7 @@ const en = {
 export type Dict = typeof en;
 
 const ru: Dict = {
-  nav: { registry: "Реестр", method: "Метод", cases: "Кейсы", engage: "Заказать", console: "Консоль" },
+  nav: { registry: "Реестр", method: "Метод", cases: "Кейсы", pricing: "Прайс", engage: "Заказать", console: "Консоль" },
   hero: {
     kicker: "адверсариальная лаборатория — ИИ-агенты, которые двигают деньги, и рельсы, по которым они платят",
     titleA: "Мы ломаем ИИ-агентов, которые двигают деньги.",
@@ -268,6 +274,8 @@ const ru: Dict = {
     cta: "Мигрировать на Starter — консоль",
   },
   announce: {
+    short: "Открытая бета — бесплатно, пока бета-окно открыто. Без карты и платежей.",
+    detailsLabel: "полные условия беты",
     text: "Открытая бета — бесплатно, пока бета-окно не закроют: checkout выключен, карты нет, платить нечем. На аккаунте: 3 приветственных + 30 бета-пак прогонов реального движка; симулятор — 25 прогонов / 24 ч. Симуляция проигрывает варианты x402-сценариев по спецификации протокола и не запускает вашего агента: один и тот же агент может давать разные результаты от прогона к прогону — так задумано, каждый прогон сэмплирует пространство сценариев. Для детерминированной проверки с реальными деньгами — раунд за $990. Каждый прогон движка начинается с канонического платёжного гейта: не прошёл — прогон возвращается (net 0), бесплатно узнаёшь, хандрит ли платёжный слой даже с порядочным контрагентом.",
   },
   footer: {
@@ -281,6 +289,8 @@ const ru: Dict = {
       cases: "Кейсы",
       console: "Консоль — самостоятельный прогон",
       onePager: "Один-пейджер (PDF)",
+      verdicts: "Как читать вердикт",
+      pricing: "Прайс",
       sealProves: "Что подтверждает печать",
       verifyChain: "Проверить цепь",
       consent: "Согласие и opt-out",

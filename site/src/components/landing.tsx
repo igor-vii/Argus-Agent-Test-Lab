@@ -9,13 +9,15 @@ import {
   ONE_PAGER_PATH,
   CHAIN_HEAD,
   SEAL_COUNT,
+  RECORD_COUNT,
+  SEALS,
   SITE_URL,
   CASES,
   TAXONOMY,
   CONSOLE_URL,
 } from "@/lib/lab-data";
-import { GitBranch, FileCheck2, FileDown, ExternalLink, Terminal, Mail, LayoutDashboard } from "lucide-react";
-import type { ReactNode } from "react";
+import { GitBranch, FileCheck2, FileDown, ExternalLink, Terminal, Mail, LayoutDashboard, Menu, X, ChevronDown } from "lucide-react";
+import { useState, type ReactNode } from "react";
 
 /* ---------------------------------- brand marks ---------------------------------- */
 
@@ -75,6 +77,15 @@ function HeroMark({ className = "w-[240px]" }: { className?: string }) {
 
 function TopBar() {
   const { t, lang, setLang } = useLang();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navLinks = [
+    { href: "#registry", label: t.nav.registry },
+    { href: "/method", label: t.nav.method },
+    { href: "#cases", label: t.nav.cases },
+    { href: "/pricing", label: t.nav.pricing },
+    { href: "#engage", label: t.nav.engage },
+    { href: CONSOLE_URL, label: t.nav.console },
+  ];
   return (
     <header className="sticky top-0 z-50 border-b border-al-line bg-al-bg/85 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -85,16 +96,16 @@ function TopBar() {
           </span>
         </a>
         <nav className="hidden items-center gap-6 md:flex" aria-label="Sections">
-          <a href="#registry" className="text-sm text-al-muted transition-colors hover:text-al-text">{t.nav.registry}</a>
-          <a href="#method" className="text-sm text-al-muted transition-colors hover:text-al-text">{t.nav.method}</a>
-          <a href="#cases" className="text-sm text-al-muted transition-colors hover:text-al-text">{t.nav.cases}</a>
-          <a href="#engage" className="text-sm text-al-muted transition-colors hover:text-al-text">{t.nav.engage}</a>
-          <a href={CONSOLE_URL} className="text-sm text-al-muted transition-colors hover:text-al-text">{t.nav.console}</a>
+          {navLinks.map((l) => (
+            <a key={l.label} href={l.href} className="text-sm text-al-muted transition-colors hover:text-al-text">
+              {l.label}
+            </a>
+          ))}
         </nav>
         <div className="flex items-center gap-2">
           <a
             href={CONSOLE_URL}
-            className="flex items-center gap-1.5 rounded-md border border-al-accent/40 bg-al-accent/10 px-3 py-1.5 font-mono text-xs font-semibold text-al-accent transition-colors hover:bg-al-accent/20"
+            className="hidden items-center gap-1.5 rounded-md border border-al-accent/40 bg-al-accent/10 px-3 py-1.5 font-mono text-xs font-semibold text-al-accent transition-colors hover:bg-al-accent/20 sm:flex"
           >
             <LayoutDashboard className="h-3.5 w-3.5" aria-hidden />
             {t.nav.console}
@@ -132,13 +143,55 @@ function TopBar() {
             href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 rounded-md border border-al-line px-3 py-1.5 font-mono text-xs text-al-text transition-colors hover:border-al-muted"
+            className="hidden items-center gap-1.5 rounded-md border border-al-line px-3 py-1.5 font-mono text-xs text-al-text transition-colors hover:border-al-muted sm:flex"
           >
             <GitBranch className="h-3.5 w-3.5" aria-hidden />
             repo
           </a>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-al-line text-al-text transition-colors hover:border-al-muted md:hidden"
+          >
+            {menuOpen ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
+          </button>
         </div>
       </div>
+      {menuOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label="Sections"
+          className="border-t border-al-line bg-al-bg/95 backdrop-blur md:hidden"
+        >
+          <ul className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+            {navLinks.map((l) => (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded-md px-2 py-2.5 text-sm text-al-muted transition-colors hover:bg-al-panel2 hover:text-al-text"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={ONE_PAGER_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="block rounded-md px-2 py-2.5 text-sm text-al-muted transition-colors hover:bg-al-panel2 hover:text-al-text"
+              >
+                One-pager (PDF)
+              </a>
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
@@ -162,32 +215,55 @@ function Hero() {
           backgroundSize: "56px 56px",
         }}
       />
-      <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pb-24 sm:pt-24">
-        {/* sign to the right of the heading on md+, centered brand block on mobile */}
+      <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pb-24 sm:pt-24">
+        {/* sign to the right of the heading on md+; on mobile the fold carries
+         * H1 → CTAs, the sign yields to the product card below the fold */}
         <div className="items-center gap-12 md:flex">
           <div className="min-w-0 flex-1">
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-al-muted">
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-al-muted sm:mb-4">
               {t.hero.kicker}
             </p>
-            <h1 className="max-w-4xl text-4xl font-bold leading-tight tracking-tight text-al-text sm:text-6xl">
+            <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight text-al-text sm:text-6xl">
               {t.hero.titleA}
               <br />
               {t.hero.titleB}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-al-muted">{t.hero.text}</p>
+            {/* mobile CTAs — directly under the H1, inside the 844px fold */}
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 md:hidden">
+              <a
+                href="#registry"
+                className="rounded-lg bg-al-ink px-4 py-2 text-sm font-semibold text-[#0B100D] transition-colors hover:bg-white"
+              >
+                {t.hero.ctaPrimary}
+              </a>
+              <a
+                href="#engage"
+                className="rounded-lg border border-al-line px-4 py-2 text-sm font-semibold text-al-text transition-colors hover:border-al-muted"
+              >
+                {t.hero.ctaSecondary}
+              </a>
+              <a
+                href={CONSOLE_URL}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-al-accent/50 px-4 py-2 text-sm font-semibold text-al-accent transition-colors hover:bg-al-accent/10"
+              >
+                <LayoutDashboard className="h-4 w-4" aria-hidden />
+                {t.hero.ctaConsole}
+              </a>
+            </div>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-al-muted sm:mt-6 sm:text-lg">{t.hero.text}</p>
           </div>
-          <div className="mt-10 flex shrink-0 justify-center md:mt-0 md:justify-end">
+          <div className="hidden shrink-0 justify-center md:mt-0 md:flex md:justify-end">
             <div className="relative">
               <div
                 aria-hidden
                 className="absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-al-accent/10 blur-2xl"
               />
-              <HeroMark className="relative w-[160px] md:w-[220px] xl:w-[260px]" />
+              <HeroMark className="relative w-[220px] xl:w-[260px]" />
             </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-8 hidden flex-wrap items-center gap-3 md:flex">
           <a
             href="#registry"
             className="rounded-lg bg-al-ink px-5 py-2.5 text-sm font-semibold text-[#0B100D] transition-colors hover:bg-white"
@@ -209,7 +285,12 @@ function Hero() {
           </a>
         </div>
 
-        <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-al-line bg-al-line sm:grid-cols-4">
+        {/* product visual — newest sealed record as a mini-explorer card */}
+        <div className="mt-8 md:mt-10">
+          <HeroProductCard />
+        </div>
+
+        <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-al-line bg-al-line sm:mt-14 sm:grid-cols-4">
           {t.hero.stats.map((s, i) => (
             <div key={s.v} className="bg-al-panel px-5 py-4">
               <dt className="sr-only">{s.v}</dt>
@@ -223,6 +304,57 @@ function Hero() {
   );
 }
 
+/* --------------------------------- product card --------------------------------- */
+
+/** Product visual for the first screen: the newest sealed record as a mini
+ * explorer card. Same generated SEALS catalog the chain explorer below reads,
+ * so it can never drift from the registry. */
+function HeroProductCard() {
+  const latest = SEALS[SEALS.length - 1]!;
+  const shown = latest.verdicts.slice(0, 5);
+  const rest = latest.verdicts.length - shown.length;
+  return (
+    <div className="max-w-3xl rounded-2xl border border-al-line bg-al-panel">
+      <div className="flex items-center justify-between gap-3 border-b border-al-line px-4 py-2.5 sm:px-5">
+        <span className="font-mono text-[11px] text-al-muted">attestations/records</span>
+        <span className="font-mono text-[11px] text-al-muted">
+          head <span className="text-al-accent">{CHAIN_HEAD.slice(0, 8)}…</span> · {RECORD_COUNT} records
+        </span>
+      </div>
+      <div className="px-4 py-4 sm:px-5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="font-mono text-xs text-al-text">
+            argus-{latest.type}-{latest.seq}
+          </span>
+          <span className="font-mono text-[11px] text-al-muted">{latest.date}</span>
+          <span className="hidden max-w-[28rem] truncate font-mono text-[11px] text-al-muted sm:inline">
+            {latest.subject}
+          </span>
+        </div>
+        <p className="mt-2 line-clamp-2 text-sm leading-snug text-al-muted">{latest.title}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          {shown.map((v) => (
+            <VerdictBadge key={v.id} label={`${v.id}: ${v.verdict}`} tone={v.tone} />
+          ))}
+          {rest > 0 && <span className="font-mono text-[11px] text-al-muted">+{rest}</span>}
+        </div>
+        <p className="mt-3 font-mono text-[11px] leading-relaxed text-al-muted">
+          <span className="text-al-muted">$</span> node tools/registry/verify-registry.mjs{" "}
+          <span className="text-al-muted">→</span>{" "}
+          <span className="text-al-accent">registry intact: {RECORD_COUNT} records</span>
+          {" · "}
+          <a
+            href={`/seal/${latest.seq}`}
+            className="text-al-text underline decoration-al-muted/40 underline-offset-4 transition-colors hover:decoration-al-text"
+          >
+            open record ↗
+          </a>
+        </p>
+      </div>
+    </div>
+  );
+}
+
 /* --------------------------------- console strip --------------------------------- */
 
 /** Slim announcement band between the top bar and the hero — scrolls away with the page. */
@@ -230,7 +362,31 @@ function ConsoleAnnounce() {
   const { t } = useLang();
   return (
     <div className="border-b border-al-line bg-al-panel" role="note" aria-label="Console announcement">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center sm:px-6">
+      {/* mobile — one compact line + expandable full terms (the long strip pushed
+       * the H1 to ~499px and the first CTA to ~1198px on an 844px phone fold) */}
+      <div className="sm:hidden">
+        <details className="group">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-2 font-mono text-[11px] leading-snug text-al-muted">
+              <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-al-accent" aria-hidden />
+              {t.announce.short}
+            </span>
+            <ChevronDown
+              className="h-3.5 w-3.5 shrink-0 text-al-muted transition-transform group-open:rotate-180"
+              aria-hidden
+            />
+          </summary>
+          <p className="px-4 pb-2 font-mono text-[11px] leading-relaxed text-al-muted">{t.announce.text}</p>
+        </details>
+        <a
+          href={CONSOLE_URL}
+          className="inline-flex items-center gap-1.5 px-4 pb-2 font-mono text-[11px] font-semibold text-al-accent underline decoration-al-accent/40 underline-offset-4 transition-colors hover:decoration-al-accent"
+        >
+          {t.hero.ctaConsole} <ExternalLink className="h-3 w-3" aria-hidden />
+        </a>
+      </div>
+      {/* sm+ — the full announcement strip, unchanged */}
+      <div className="mx-auto hidden max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center sm:flex sm:px-6">
         <p className="font-mono text-xs leading-relaxed text-al-muted">
           <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-al-accent align-middle" aria-hidden />
           {t.announce.text}
@@ -557,14 +713,16 @@ function Footer() {
         <div className="grid gap-8 sm:grid-cols-3">
           <FooterCol title={t.footer.cols.product}>
             <FooterLink href="#registry">{t.footer.links.registry}</FooterLink>
-            <FooterLink href="#method">{t.footer.links.method}</FooterLink>
+            <FooterLink href="/method">{t.footer.links.method}</FooterLink>
             <FooterLink href="#cases">{t.footer.links.cases}</FooterLink>
+            <FooterLink href="/pricing">{t.footer.links.pricing}</FooterLink>
             <FooterLink href={CONSOLE_URL}>{t.footer.links.console}</FooterLink>
             <FooterLink href={ONE_PAGER_PATH}>{t.footer.links.onePager}</FooterLink>
             <li className="pt-1 font-mono text-[11px] text-al-muted">{t.footer.notes.mcp}</li>
           </FooterCol>
           <FooterCol title={t.footer.cols.trust}>
             <FooterLink href="#method">{t.footer.links.sealProves}</FooterLink>
+            <FooterLink href="/verdicts">{t.footer.links.verdicts}</FooterLink>
             <FooterLink href={REPO_URL} external>{t.footer.links.verifyChain}</FooterLink>
             <FooterLink href="/terms#consent">{t.footer.links.consent}</FooterLink>
             <FooterLink href="https://sealkeeper.run" external>{t.footer.links.listingSealkeeper}</FooterLink>

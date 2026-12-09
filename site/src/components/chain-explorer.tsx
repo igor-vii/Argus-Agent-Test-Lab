@@ -93,6 +93,13 @@ export function ChainExplorer() {
           </span>
           <span className="font-mono text-[11px] text-al-muted">{selected.date}</span>
           <span className="truncate font-mono text-[11px] text-al-muted">{selected.subject}</span>
+          <a
+            href={`/seal/${selected.seq}`}
+            title={`Permalink to seal #${selected.seq}`}
+            className="ml-auto inline-flex items-center gap-1 rounded border border-al-line px-2 py-0.5 font-mono text-[11px] text-al-muted transition-colors hover:border-al-muted hover:text-al-text"
+          >
+            permalink
+          </a>
         </div>
 
         <h3 className="mb-2 text-lg font-semibold text-al-text">{selected.title}</h3>

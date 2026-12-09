@@ -60,6 +60,13 @@ export function LatestSealBlock() {
             {subjectHead}
             {subjectText !== subjectHead ? " — …" : ""}
           </span>
+          <a
+            href={`/seal/${rec.seq}`}
+            title={`Permalink to seal #${rec.seq}`}
+            className="ml-auto inline-flex items-center gap-1 rounded border border-al-line px-2 py-0.5 font-mono text-[11px] text-al-muted transition-colors hover:border-al-muted hover:text-al-text"
+          >
+            permalink
+          </a>
         </div>
 
         <h3 className="mb-4 max-w-4xl text-lg font-semibold leading-snug text-al-text">
