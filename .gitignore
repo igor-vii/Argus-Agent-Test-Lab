@@ -28,6 +28,11 @@ node_modules/
 # drop of attestations/evidence/0019-gist-a10/layer1-verbatim-run.log).
 !attestations/evidence/**/*.log
 
+# Exception: SUT run logs are sealed proof artifacts too — same silent-drop
+# class as 0019; it hit 0037 (battery.log of the canonical run never reached
+# the repo, seal failed verify on "evidence missing").
+!sut-*/run-*/raw/*.log
+
 # Secrets: never commit
 privkey.json
 signed-*.json

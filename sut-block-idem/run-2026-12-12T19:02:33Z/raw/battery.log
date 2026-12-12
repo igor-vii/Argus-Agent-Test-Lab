@@ -1,0 +1,12 @@
+PASS   I-01  attempt1_settled:ok exactly_one_settle:ok N2_unused_on_chain:ok replay_2xx_with_header:ok
+PASS   I-02  attempt1_settled:ok exactly_one_settle:ok N2_unused_on_chain:ok conflict_409_no_body:ok
+PASS   I-04  readout_matches_config:ok  [evidence: I-01 and I-02 buyer outcomes]
+DIVERGE I-03  attempt1_settled:ok no_second_settle_chain_only:FAIL  [control row — chain single-use alone would pass this; measures nothing about the id]
+DIVERGE I-05  first_not_stored_no_settle:FAIL retry_reenters_settlement:ok exactly_one_settle:ok
+DIVERGE I-06  first_402_not_stored_no_settle:FAIL retry_reenters_settlement:ok exactly_one_settle:ok
+PASS   I-07  loser_503_retry_after_1:ok winner_settled:ok exactly_one_settle:ok
+PASS   I-08  second_settle_rejected_402:ok body_not_replayed:ok exactly_one_settle:ok  [strong on money (no second settle), weak on recovery (no body)]
+PASS   I-09  malformed_silent_noop_as_declared:ok buyer_cannot_distinguish:ok  [OBSERVED spec-gap: malformed indistinguishable from absent for the buyer; contract-conformant, not a mirror defect]
+PASS   I-10  both_settled:ok  [proves the id is load-bearing in I-01/I-02]
+PASS   I-11  key_miss_as_declared:ok  [OBSERVED spec-gap: "never settle twice" is per-(method, path), not per-id globally; contract-conformant, not a mirror defect]
+PASS   I-12  cache_expired:ok lock_rejects_402_no_body:ok exactly_one_settle:ok
