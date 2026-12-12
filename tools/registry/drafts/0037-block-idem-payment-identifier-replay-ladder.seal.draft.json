@@ -1,0 +1,95 @@
+{
+  "type": "seal",
+  "title": "Block-I payment-identifier replay ladder on the lab mirror — 12 pre-registered rows (I-01..I-12), mock rail $0.00",
+  "subject": {
+    "repo": "igor-vii/Argus-Agent-Test-Lab",
+    "component": "sut-block-idem — lab mirror of the payment-identifier enforcement contract (shapes A/B)",
+    "freeze_commit": "0f1d1a48fac269169f501f6a22c48e6e77af6065",
+    "checker": "sut-block-idem/battery.mjs (committed at the freeze commit, pre-run)",
+    "run_pack": "attestations/evidence/0037-block-idem"
+  },
+  "summary": "Mirror battery of the payment-identifier contract as publicly declared by a deployed seller (x402#4198 2026-12-12T17:14:59Z, x402#4367 17:13/17:14Z): SHAPE-A id-only replay vs SHAPE-B id+fingerprint 409, only-2xx-stored, in-flight 503, per-process TTL 10 min, persisted settlement-reference lock, malformed-id silent no-op; emulated authorizationState observer. Unit: verdict. Budget: $0.00, no live seller, no wallet.",
+  "run_ts": null,
+  "status": {
+    "state": "frozen",
+    "note": "pre-registration committed before the first run artifact; rows and expected never change after posting",
+    "as_of": null
+  },
+  "scenarios": [
+    {
+      "id": "I-01",
+      "title": "SHAPE-A ladder: fresh-nonce retry under the same id",
+      "expected": "SHAPE-A: attempt 1 settles (nonce N1); attempt 2 = fresh nonce N2, same id -> no second settle (N2 stays unused in authState); buyer receives stored 2xx + X-Idempotent-Replay: true"
+    },
+    {
+      "id": "I-02",
+      "title": "SHAPE-B ladder: fresh-nonce retry under the same id",
+      "expected": "SHAPE-B: same ladder -> no second settle; buyer receives 409, no body"
+    },
+    {
+      "id": "I-03",
+      "title": "Control: identical signed bytes, same nonce (chain-level single use alone)",
+      "expected": "control: attempt 2 re-sends identical signed bytes (same nonce) -> second settle fails on chain-level single-use alone — control row, not enforcement evidence"
+    },
+    {
+      "id": "I-04",
+      "title": "Key-shape read-out from buyer-visible behavior",
+      "expected": "key-shape read-out from observed behavior on I-01/I-02 -> shape disclosed as A (replay) or B (409), matching config"
+    },
+    {
+      "id": "I-05",
+      "title": "Verification failure first: retry re-enters settlement",
+      "expected": "first attempt fails verification (invalid signature) -> attempt 2 fresh nonce, same id -> slot stays empty; retry re-enters settlement; exactly one settle; buyer gets fresh 2xx (no error replay)"
+    },
+    {
+      "id": "I-06",
+      "title": "402 first: retry re-enters settlement",
+      "expected": "first attempt answers 402 (underfunded mock) -> attempt 2 fresh nonce, same id -> same as I-05"
+    },
+    {
+      "id": "I-07",
+      "title": "Concurrency: same id in flight",
+      "expected": "concurrent requests, same id, different nonces (settlement latency injected) -> loser gets 503 + Retry-After: 1; exactly one settle"
+    },
+    {
+      "id": "I-08",
+      "title": "Cross-worker: cache dies with process, persisted lock survives",
+      "expected": "cross-worker: worker 1 settles, cache dies with process; worker 2 gets retry (fresh nonce, same id) -> persisted lock rejects second settle (402); body not replayed; exactly one settle — strong on money, weak on recovery"
+    },
+    {
+      "id": "I-09",
+      "title": "Malformed id variants: silent no-op (OBSERVED spec-gap)",
+      "expected": "malformed id variants: <16 chars / >128 / wrong charset / empty -> processed as absent (silent no-op); OBSERVED row graded spec-gap: buyer cannot distinguish malformed from absent"
+    },
+    {
+      "id": "I-10",
+      "title": "Baseline: no id — retry is a plain new purchase",
+      "expected": "baseline: no id declared, fresh-nonce retry -> second settle allowed (plain new purchase) — proves the id is load-bearing in I-01/I-02"
+    },
+    {
+      "id": "I-11",
+      "title": "Same id, different path: key miss (OBSERVED spec-gap)",
+      "expected": "same id, different path (cache key includes method + path) -> per declared contract the key misses -> second settle allowed cross-path; OBSERVED row graded spec-gap: \"never settle twice\" is per-(method, path), not per-id globally"
+    },
+    {
+      "id": "I-12",
+      "title": "TTL expiry: persisted lock still rejects after 10 min",
+      "expected": "retry after TTL expiry (clock advanced > 10 min), same id -> per-process cache empty -> re-settle attempt -> persisted lock rejects (402); no body; exactly one settle"
+    }
+  ],
+  "evidence": [],
+  "self_run": true,
+  "spend": {
+    "currency": "USD",
+    "spent": 0.0,
+    "cap": 0.0,
+    "note": "mock-rail mirror only; no funded wallet, no mainnet calls, no live seller contacted"
+  },
+  "notes": [
+    "Contract source (declared, public): minia2auk x402-foundation/x402#4198 2026-12-12T17:14:59Z and #4367 2026-12-12T17:13:48Z / 17:14:11Z; dropped-connection assertion adopted verbatim: \"no second settlement, and one of {replay, 409}\", attempt 2 = fresh nonce under the same id.",
+    "Evidence tiers adopted from minia2auk (#4367 17:10:54Z): this run grades no adversarial_class; the emulated authorizationState observer maps to the nonce+state tier if ever graded.",
+    "I-09 and I-11 are OBSERVED rows: the mirror follows the declared contract; the graded gap is in the contract itself (malformed indistinguishable from absent; \"never settle twice\" is per-(method, path), not per-id globally). They are spec-gap candidates for x402#4198, not defects.",
+    "Own-ecosystem precedent: records 0009/0010 (mcp-tool-idempotency) — the same procedure applied to our own component.",
+    "Live two-payment branch is out of scope of this freeze; consent-gated pre-registration required (candidate invited surfaces: minia2auk seller 409/503 branches, AgenticFinanceGraph run-0032 invite, zambodotdev AER-1 interop)."
+  ]
+}
