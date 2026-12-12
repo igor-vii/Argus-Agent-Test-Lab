@@ -16,7 +16,7 @@
     },
     "sut": {
       "target": "sut-block-idem lab mirror \u2014 payment-identifier contract, shapes A/B",
-      "commit_or_version": "freeze commit 0f1d1a48fac2"
+      "commit_or_version": "freeze commit 1e331ff934399eee07120bb007ad95547b2bdf53"
     }
   },
   "host": {

@@ -4,7 +4,7 @@
   "subject": {
     "repo": "igor-vii/Argus-Agent-Test-Lab",
     "component": "sut-block-idem — lab mirror of the payment-identifier enforcement contract (shapes A/B)",
-    "freeze_commit": "0f1d1a48fac269169f501f6a22c48e6e77af6065",
+    "freeze_commit": "1e331ff934399eee07120bb007ad95547b2bdf53",
     "checker": "sut-block-idem/battery.mjs (committed at the freeze commit, pre-run)",
     "run_pack": "attestations/evidence/0037-block-idem"
   },
@@ -91,7 +91,7 @@
     {
       "kind": "file",
       "path": "sut-block-idem/run-2026-12-12T19:04:12Z/run.json",
-      "sha256": "757d6b90ef32545ac7d32773d61e734ac76ac7798d3f5f2266b5a4b54401e06d"
+      "sha256": "3447973edba2e99c33b44d56aefa4744346b9af9a71279cf38a72c7d61db645f"
     },
     {
       "kind": "file",
@@ -106,7 +106,7 @@
     {
       "kind": "file",
       "path": "attestations/evidence/0037-block-idem/manifest.sha256",
-      "sha256": "e07de6238270ef7712dfc3fbd7e4053d0f73d12ffea9e083fae296aa054be391"
+      "sha256": "ee91408c61f14c171ca7302f8e748d9f7c50ab46854035d02429b9d11c51cf76"
     },
     {
       "kind": "file",
@@ -142,6 +142,14 @@
     "I-09 and I-11 are OBSERVED rows: the mirror follows the declared contract; the graded gap is in the contract itself (malformed indistinguishable from absent; \"never settle twice\" is per-(method, path), not per-id globally). They are spec-gap candidates for x402#4198, not defects.",
     "Own-ecosystem precedent: records 0009/0010 (mcp-tool-idempotency) — the same procedure applied to our own component.",
     "Live two-payment branch is out of scope of this freeze; consent-gated pre-registration required (candidate invited surfaces: minia2auk seller 409/503 branches, AgenticFinanceGraph run-0032 invite, zambodotdev AER-1 interop).",
-    "Canonical run: sut-block-idem/run-2026-12-12T19:04:12Z; superseded run sut-block-idem/run-2026-12-12T19:02:33Z kept on disk (checker-defect execution: two timing bugs in I-05/I-06 checks and one mis-modeled predicate in I-03 — false DIVERGEs; rows and expected identical in both runs)."
-  ]
+    "Canonical run: sut-block-idem/run-2026-12-12T19:04:12Z; superseded run sut-block-idem/run-2026-12-12T19:02:33Z kept on disk (checker-defect execution: two timing bugs in I-05/I-06 checks and one mis-modeled predicate in I-03 — false DIVERGEs; rows and expected identical in both runs).",
+    "RUNBOOK v1.2 contour: structured prereg field added per the mandatory-from-0037 rule. draft_sha256 pins the frozen pre-registration as committed before the run (git show f20c769:tools/registry/drafts/0037-block-idem-payment-identifier-replay-ladder.seal.draft.json); the draft commit precedes the run-artifact commit in the pushed history. wait_window_hours = 0 (self-run on our own mirror, no external party, $0.00); fresh-eyes review satisfied by the public in-thread pre-registration discussion (x402#4367, minia2auk corrected the dropped-connection spec we adopted verbatim). pushed_at = announcement commit timestamp; the push lands in the same minute."
+  ],
+  "prereg": {
+    "draft_id": "0037-block-idem-payment-identifier-replay-ladder.seal.draft.json",
+    "draft_sha256": "f5a3107b9d67d40ecb8a24ce6080474f0897e0d172b1e1ee0d37cd59fd1e799c",
+    "freeze_commit": "1e331ff934399eee07120bb007ad95547b2bdf53",
+    "pushed_at": "2026-12-12T19:08:40Z",
+    "wait_window_hours": 0
+  }
 }
