@@ -1,0 +1,41 @@
+{
+  "record_id": "0037",
+  "prereg": {
+    "id": "tools/registry/drafts/0037-block-idem-payment-identifier-replay-ladder.seal.draft.json",
+    "sha256": "f5a3107b9d67d40ecb8a24ce6080474f0897e0d172b1e1ee0d37cd59fd1e799c"
+  },
+  "platform": {
+    "kind": "sandbox-stand",
+    "engine": {
+      "name": "block-idem mirror battery (self-contained Node, zero deps)",
+      "version_or_digest": "4a34df86574c7a3fe1666f8afa00c14eb54baf15c3f86430a4cd4acee8a957e6"
+    },
+    "scenarios": {
+      "source": "tools/registry/drafts/0037-block-idem-payment-identifier-replay-ladder.seal.draft.json#scenarios[].expected",
+      "digest": "f5a3107b9d67d40ecb8a24ce6080474f0897e0d172b1e1ee0d37cd59fd1e799c"
+    },
+    "sut": {
+      "target": "sut-block-idem lab mirror \u2014 payment-identifier contract, shapes A/B",
+      "commit_or_version": "freeze commit 0f1d1a48fac2"
+    }
+  },
+  "host": {
+    "class": "sandbox",
+    "os": "Linux 5.10.134-013.15.kangaroo.al8.x86_64",
+    "runtime": {
+      "node": "v24.23.0"
+    },
+    "tz": "UTC"
+  },
+  "window": {
+    "start_utc": "2026-12-12T19:04:12Z",
+    "end_utc": "2026-12-12T19:04:12Z"
+  },
+  "runs": [
+    {
+      "argv": "node sut-block-idem/battery.mjs sut-block-idem/run-2026-12-12T19:04:12Z",
+      "exit": 0,
+      "log": "sut-block-idem/run-2026-12-12T19:04:12Z/raw/battery.log"
+    }
+  ]
+}

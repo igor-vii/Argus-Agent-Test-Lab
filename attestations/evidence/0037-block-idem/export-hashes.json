@@ -1,0 +1,17 @@
+{
+  "canonical_run": "sut-block-idem/run-2026-12-12T19:04:12Z",
+  "superseded_run": "sut-block-idem/run-2026-12-12T19:02:33Z",
+  "superseded_reason": "checker-defect execution: three false DIVERGEs (two settle-count timing bugs I-05/I-06, one mis-modeled predicate I-03); rows and expected unchanged; canonical run fixed by record 0037",
+  "battery.jsonl": "0a99cd8516e544706545478f00ea70fcfdc099e3f6b29b2f7f44ce43eeeb2f07",
+  "battery.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "verdicts": "12 PASS / 0 DIVERGE",
+  "observed_spec_gaps": [
+    "I-09",
+    "I-11"
+  ],
+  "window": {
+    "started_utc": "2026-12-12T19:04:12Z",
+    "finished_utc": "2026-12-12T19:04:12Z"
+  },
+  "budget_usd": 0.0
+}

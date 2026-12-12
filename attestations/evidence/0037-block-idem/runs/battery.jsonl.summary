@@ -1,0 +1,16 @@
+{
+  "rows_registered": 12,
+  "rows_executed": 12,
+  "pass": 12,
+  "diverge": 0,
+  "observed_spec_gaps": [
+    "I-09",
+    "I-11"
+  ],
+  "window": {
+    "started_utc": "2026-12-12T19:04:12Z",
+    "finished_utc": "2026-12-12T19:04:12Z"
+  },
+  "unit": "verdict",
+  "budget_usd": 0
+}

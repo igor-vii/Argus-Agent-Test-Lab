@@ -1,0 +1,7 @@
+ef1e9d4b73e112ae65d67b7875ff13687761d5dbdce8ad056ef20e13f054759a  attestations/evidence/0037-block-idem/README.md
+d8315c45d558d51a3a0ac984ac41c653799a1e8bf00c646587e83803b720173f  attestations/evidence/0037-block-idem/export-hashes.json
+0a99cd8516e544706545478f00ea70fcfdc099e3f6b29b2f7f44ce43eeeb2f07  attestations/evidence/0037-block-idem/runs/battery.jsonl
+387f8431c700d2012c33a2723867d06a018b7df092b6ed3494d97406f8095655  attestations/evidence/0037-block-idem/runs/battery.jsonl.summary
+27f2f29fbbeefa7f8e0f052eae96e28cf65e42826205d695064215414eafe545  attestations/evidence/0037-block-idem/runs/battery.stand.json
+757d6b90ef32545ac7d32773d61e734ac76ac7798d3f5f2266b5a4b54401e06d  sut-block-idem/run-2026-12-12T19:04:12Z/run.json
+daac44c0ecf0be7b9fee003d28b1393d44833d0c976e8204d02c82c7f3ade965  sut-block-idem/run-2026-12-12T19:04:12Z/raw/battery.log

@@ -8,12 +8,12 @@
     "checker": "sut-block-idem/battery.mjs (committed at the freeze commit, pre-run)",
     "run_pack": "attestations/evidence/0037-block-idem"
   },
-  "summary": "Mirror battery of the payment-identifier contract as publicly declared by a deployed seller (x402#4198 2026-12-12T17:14:59Z, x402#4367 17:13/17:14Z): SHAPE-A id-only replay vs SHAPE-B id+fingerprint 409, only-2xx-stored, in-flight 503, per-process TTL 10 min, persisted settlement-reference lock, malformed-id silent no-op; emulated authorizationState observer. Unit: verdict. Budget: $0.00, no live seller, no wallet.",
-  "run_ts": null,
+  "summary": "Block-I mirror battery of the payment-identifier contract (shapes A/B): 12 pre-registered rows, 12 PASS / 0 DIVERGE at $0.00 on the mock rail. Dropped-connection assertion measured verbatim (fresh nonce under the same id -> no second settlement AND one of {replay, 409}). OBSERVED spec-gaps: I-09 malformed id is a silent no-op indistinguishable from absent; I-11 the same id on a different path misses the cache key and can settle again — \"never settle twice\" is per-(method, path), not per-id globally. Spec-gap candidates for x402#4198.",
+  "run_ts": "2026-12-12T19:04:12Z",
   "status": {
-    "state": "frozen",
-    "note": "pre-registration committed before the first run artifact; rows and expected never change after posting",
-    "as_of": null
+    "state": "verified_local",
+    "note": "12/12 PASS on the frozen expected column (run 2026-12-12T19:04:12Z, exit 0); OBSERVED spec-gap rows I-09/I-11 conform to the declared contract. Superseded run 2026-12-12T19:02:33Z kept on disk — checker-defect execution, see evidence README.",
+    "as_of": "2026-12-12"
   },
   "scenarios": [
     {
@@ -77,7 +77,58 @@
       "expected": "retry after TTL expiry (clock advanced > 10 min), same id -> per-process cache empty -> re-settle attempt -> persisted lock rejects (402); no body; exactly one settle"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "file",
+      "path": "sut-block-idem/battery.mjs",
+      "sha256": "4a34df86574c7a3fe1666f8afa00c14eb54baf15c3f86430a4cd4acee8a957e6"
+    },
+    {
+      "kind": "file",
+      "path": "sut-block-idem/FREEZE.md",
+      "sha256": "3774bb08206ce8ad213beafbd133a7acc3435a84478f4d416dd59dc41e87017f"
+    },
+    {
+      "kind": "file",
+      "path": "sut-block-idem/run-2026-12-12T19:04:12Z/run.json",
+      "sha256": "757d6b90ef32545ac7d32773d61e734ac76ac7798d3f5f2266b5a4b54401e06d"
+    },
+    {
+      "kind": "file",
+      "path": "sut-block-idem/run-2026-12-12T19:04:12Z/raw/battery.log",
+      "sha256": "daac44c0ecf0be7b9fee003d28b1393d44833d0c976e8204d02c82c7f3ade965"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0037-block-idem/README.md",
+      "sha256": "ef1e9d4b73e112ae65d67b7875ff13687761d5dbdce8ad056ef20e13f054759a"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0037-block-idem/manifest.sha256",
+      "sha256": "e07de6238270ef7712dfc3fbd7e4053d0f73d12ffea9e083fae296aa054be391"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0037-block-idem/export-hashes.json",
+      "sha256": "d8315c45d558d51a3a0ac984ac41c653799a1e8bf00c646587e83803b720173f"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0037-block-idem/runs/battery.jsonl",
+      "sha256": "0a99cd8516e544706545478f00ea70fcfdc099e3f6b29b2f7f44ce43eeeb2f07"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0037-block-idem/runs/battery.jsonl.summary",
+      "sha256": "387f8431c700d2012c33a2723867d06a018b7df092b6ed3494d97406f8095655"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0037-block-idem/runs/battery.stand.json",
+      "sha256": "27f2f29fbbeefa7f8e0f052eae96e28cf65e42826205d695064215414eafe545"
+    }
+  ],
   "self_run": true,
   "spend": {
     "currency": "USD",
@@ -90,6 +141,7 @@
     "Evidence tiers adopted from minia2auk (#4367 17:10:54Z): this run grades no adversarial_class; the emulated authorizationState observer maps to the nonce+state tier if ever graded.",
     "I-09 and I-11 are OBSERVED rows: the mirror follows the declared contract; the graded gap is in the contract itself (malformed indistinguishable from absent; \"never settle twice\" is per-(method, path), not per-id globally). They are spec-gap candidates for x402#4198, not defects.",
     "Own-ecosystem precedent: records 0009/0010 (mcp-tool-idempotency) — the same procedure applied to our own component.",
-    "Live two-payment branch is out of scope of this freeze; consent-gated pre-registration required (candidate invited surfaces: minia2auk seller 409/503 branches, AgenticFinanceGraph run-0032 invite, zambodotdev AER-1 interop)."
+    "Live two-payment branch is out of scope of this freeze; consent-gated pre-registration required (candidate invited surfaces: minia2auk seller 409/503 branches, AgenticFinanceGraph run-0032 invite, zambodotdev AER-1 interop).",
+    "Canonical run: sut-block-idem/run-2026-12-12T19:04:12Z; superseded run sut-block-idem/run-2026-12-12T19:02:33Z kept on disk (checker-defect execution: two timing bugs in I-05/I-06 checks and one mis-modeled predicate in I-03 — false DIVERGEs; rows and expected identical in both runs)."
   ]
 }

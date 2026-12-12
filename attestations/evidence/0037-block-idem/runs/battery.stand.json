@@ -1,0 +1,28 @@
+{
+  "platform": "sandbox-stand",
+  "sut": {
+    "target": "sut-block-idem lab mirror \u2014 payment-identifier contract, shapes A/B",
+    "commit_or_version": "freeze commit 0f1d1a48fac2"
+  },
+  "engine": {
+    "name": "block-idem mirror battery (self-contained Node, zero deps)",
+    "version_or_digest": "4a34df86574c7a3fe1666f8afa00c14eb54baf15c3f86430a4cd4acee8a957e6"
+  },
+  "host": {
+    "class": "sandbox",
+    "os": "Linux 5.10.134-013.15.kangaroo.al8.x86_64",
+    "runtime": {
+      "node": "v24.23.0"
+    },
+    "tz": "UTC"
+  },
+  "mirror_shapes": [
+    "A: cache key = id|method+path -> replay stored 2xx",
+    "B: id+fingerprint -> 409 on mismatch after stored success"
+  ],
+  "shared": [
+    "persistedLock Set(settlementRef)",
+    "authState Map(payer|nonce)",
+    "clock {minutes}, TTL 10 min"
+  ]
+}
