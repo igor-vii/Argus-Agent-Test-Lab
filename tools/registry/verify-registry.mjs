@@ -77,7 +77,7 @@ function verifyMain() {
     prev = record;
   }
   console.log(failures === 0
-    ? `\nregistry intact: ${entries.length} records, chain head ${sha256Hex(canonical(prev)).slice(0, 16)}...`
+    ? `\nregistry intact: ${entries.length} records, chain head ${sha256Hex(canonical(prev))}`
     : `\n${failures} record(s) FAILED verification`);
   return failures === 0 ? 0 : 1;
 }
@@ -122,7 +122,7 @@ function verifyAgent() {
     prev = record;
   }
   console.log(failures === 0
-    ? `\nagent registry intact: ${entries.length} records, chain head ${sha256Hex(canonical(prev)).slice(0, 16)}...`
+    ? `\nagent registry intact: ${entries.length} records, chain head ${sha256Hex(canonical(prev))}`
     : `\n${failures} agent record(s) FAILED verification`);
   return failures === 0 ? 0 : 1;
 }

@@ -2,7 +2,7 @@
 
 Self-reported records of autonomous agent runs, signed by per-session agent
 keys — **not** operator-signed. Verify: `node tools/registry/verify-registry.mjs --registry=agent`.
-Chain head: `20f89187bed9f673...`
+Chain head: `20f89187bed9f6732579238998067f8d36876f5a0aae720c02b927841badbe64`
 
 ## Self-tests (4)
 

@@ -8,7 +8,8 @@ import { canonical, sha256Hex, REGISTRY_DIR, listRecords, listAgentRecords, AGEN
 
 if (process.argv.includes('--registry=agent')) {
   const records = listAgentRecords().map((e) => e.record);
-  const head = records.length ? sha256Hex(canonical(records[records.length - 1])).slice(0, 16) + '...' : null;
+  // ARG-05 (runbook §10, lesson 1 "64 slip"): the head is data — full 64 hex, no truncation.
+  const head = records.length ? sha256Hex(canonical(records[records.length - 1])) : null;
   fs.mkdirSync(AGENT_DIR, { recursive: true });
   fs.writeFileSync(
     path.join(AGENT_DIR, 'INDEX.json'),
@@ -37,7 +38,8 @@ registry happens only via operator review and an operator-signed record.
 
 const entries = listRecords();
 const records = entries.map((e) => e.record);
-const head = records.length ? sha256Hex(canonical(records[records.length - 1])).slice(0, 16) + '...' : null;
+// ARG-05 (runbook §10, lesson 1 "64 slip"): the head is data — full 64 hex, no truncation.
+const head = records.length ? sha256Hex(canonical(records[records.length - 1])) : null;
 
 fs.writeFileSync(
   path.join(REGISTRY_DIR, 'INDEX.json'),
