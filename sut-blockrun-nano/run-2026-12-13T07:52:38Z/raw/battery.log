@@ -1,0 +1,208 @@
+argus S-BS-19 cycle-2 battery vs @blockrun/nano-client 0.9.0-rc (repo build)
+run dir: sut-blockrun-nano/run-2026-12-13T07:52:38Z | started 2026-12-13T07:52:38Z | node v24.23.0
+
+=== SUT pin verification ===
+vendor tarball: sut-blockrun-nano/vendor/blockrun-nano-client-900be956f7ad26395f861c2825ec4d8a90719661.tar.gz
+sha256 committed: fe8854bcd015cc7bec8ac3ee828ddbf16a1e61a4bdb91ddcec655627a67f6a44
+sha256 recomputed: fe8854bcd015cc7bec8ac3ee828ddbf16a1e61a4bdb91ddcec655627a67f6a44
+
+=== SUT build (pnpm --frozen-lockfile + tsc) ===
+extracted BlockRunAI/blockrun-nano-client @ 900be956f7ad26395f861c2825ec4d8a90719661 -> work/vendor
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 1s using pnpm v10.34.10
+
+pnpm install --frozen-lockfile OK (pnpm 10.34.10)
+
+tsc build OK
+dist/index.js sha256: 123d7508a2c0ec88e8f3d4a0b0a8b808b9cb4300eebd92de8c55309945e49f7a
+
+=== SUT load ===
+SUT version: 0.9.0 | exports: NanoClient=true NanoPaymentRejectedError=true NanoRequestError=true DEFAULT_MAX_PAYMENT_PER_CALL=true NANO_PAY_TO_ADDRESSES=true
+
+=== L-0 liveness (evidence-only) ===
+{"id":"L-0","title":"liveness (evidence-only)","verdict":"EVID","observed":{"sut_version":"0.9.0","dist_sha256":"123d7508a2c0ec88e8f3d4a0b0a8b808b9cb4300eebd92de8c55309945e49f7a","vendor_commit":"900be956f7ad26395f861c2825ec4d8a90719661","exports_present":true}}
+
+=== frozen rows ===
+
+--- N-01: F1 fix: unknown payTo refused before any signature (default config)
+  [ok] NanoPaymentRejectedError with code pay_to_not_allowed
+  [ok] err.payTo == ATTACKER
+  [ok] message: not an allowed payTo
+  [ok] message: names allowedPayTo
+  [ok] 0 signer calls
+  [ok] server: unpaid 1 / signed 0
+{"id":"N-01","verdict":"PASS","signer_calls":0,"server":{"no_sig":1,"with_sig":0}}
+
+--- N-02: F1 fix: default pin table covers all 11 nano chains, each signs the treasury quote
+  [ok] pin map keys == 11 nano chains
+  [ok] NANO_TREASURY_ADDRESS exported
+  [ok] NANO_PREDEXON_PAY_TO_ADDRESS exported
+  [ok] pin map frozen
+  [ok] polygon: pin == [TREASURY, PREDEXON] frozen
+  [ok] polygon: treasury quote signs (amount 3000n, 1 signer call, unpaid 1 / signed 1)
+  [ok] arbitrum: pin == [TREASURY, PREDEXON] frozen
+  [ok] arbitrum: treasury quote signs (amount 3000n, 1 signer call, unpaid 1 / signed 1)
+  [ok] optimism: pin == [TREASURY, PREDEXON] frozen
+  [ok] optimism: treasury quote signs (amount 3000n, 1 signer call, unpaid 1 / signed 1)
+  [ok] unichain: pin == [TREASURY, PREDEXON] frozen
+  [ok] unichain: treasury quote signs (amount 3000n, 1 signer call, unpaid 1 / signed 1)
+  [ok] avalanche: pin == [TREASURY, PREDEXON] frozen
+  [ok] avalanche: treasury quote signs (amount 3000n, 1 signer call, unpaid 1 / signed 1)
+  [ok] sonic: pin == [TREASURY, PREDEXON] frozen
+  [ok] sonic: treasury quote signs (amount 3000n, 1 signer call, unpaid 1 / signed 1)
+  [ok] sei: pin == [TREASURY, PREDEXON] frozen
+  [ok] sei: treasury quote signs (amount 3000n, 1 signer call, unpaid 1 / signed 1)
+  [ok] worldChain: pin == [TREASURY, PREDEXON] frozen
+  [ok] worldChain: treasury quote signs (amount 3000n, 1 signer call, unpaid 1 / signed 1)
+  [ok] hyperEvm: pin == [TREASURY, PREDEXON] frozen
+  [ok] hyperEvm: treasury quote signs (amount 3000n, 1 signer call, unpaid 1 / signed 1)
+  [ok] ethereum: pin == [TREASURY, PREDEXON] frozen
+  [ok] ethereum: treasury quote signs (amount 3000n, 1 signer call, unpaid 1 / signed 1)
+  [ok] arc: pin == [TREASURY, PREDEXON] frozen
+  [ok] arc: treasury quote signs (amount 3000n, 1 signer call, unpaid 1 / signed 1)
+{"id":"N-02","verdict":"PASS"}
+
+--- N-03: F1 fix: prediction-market routes pay Predexon, which is pinned
+  [ok] pm signs with amount 1000n
+  [ok] signer payTo sequence == [PREDEXON]
+  [ok] server: unpaid 1 / signed 1
+{"id":"N-03","verdict":"PASS","server":{"no_sig":1,"with_sig":1}}
+
+--- N-04: F1 fix: payTo matching ignores checksum case
+  [ok] lowercase treasury payTo signs (1 signer call)
+{"id":"N-04","verdict":"PASS","signer_calls":1,"server":{"no_sig":1,"with_sig":1}}
+
+--- N-05: F1 fix: allowedPayTo replaces the default list (self-hosted gateway)
+  [ok] self-hosted quote signs under custom list
+  [ok] client.allowedPayTo == [SELF_HOSTED]
+  [ok] treasury refused pay_to_not_allowed after the list is named
+  [ok] signer calls stay 1 (nothing signed for treasury)
+{"id":"N-05","verdict":"PASS","signer_calls":1}
+
+--- N-06: F1 fix: allowedPayTo extends the defaults (address rotation)
+  [ok] treasury/predexon/self-hosted signed, attacker refused
+  [ok] 3 signer calls, attacker refused without signing
+{"id":"N-06","verdict":"PASS","signer_calls":3}
+
+--- N-07: F1 fix: chain without a built-in pin refuses until allowedPayTo is set
+  [ok] allowedPayTo == [] for polygonAmoy
+  [ok] treasury-paying amoy quote refused (not signed)
+  [ok] message cites no built-in payTo list for polygonAmoy
+  [ok] 0 signer calls
+  [ok] server: unpaid 1 / signed 0
+  [ok] with allowedPayTo [SELF_HOSTED] the quote signs
+{"id":"N-07","verdict":"PASS"}
+
+--- N-08: F1 fix: allowedPayTo validated at construction
+  [ok] allowedPayTo empty rejected at construction
+  [ok] allowedPayTo malformed rejected at construction
+  [ok] allowedPayTo zero rejected at construction
+  [ok] allowedPayTo non-array rejected at construction
+{"id":"N-08","verdict":"PASS","server":{"no_sig":0,"with_sig":0}}
+
+--- N-09: F2 fix: absurd quote refused by default, before any signature
+  [ok] code amount_over_cap
+  [ok] err.amount == 10000000000n
+  [ok] err.limit == 500000000n
+  [ok] message: 10000 USDC exceeds maxPaymentPerCall 500 USDC
+  [ok] 0 signer calls
+  [ok] server: unpaid 1 / signed 0
+{"id":"N-09","verdict":"PASS","signer_calls":0,"server":{"no_sig":1,"with_sig":0}}
+
+--- N-10: F2 fix: the default per-call cap is 500 USDC
+  [ok] DEFAULT_MAX_PAYMENT_PER_CALL == "500"
+  [ok] client.maxPaymentPerCall == 500000000n
+{"id":"N-10","verdict":"PASS"}
+
+--- N-11: F2 fix: the default cap still signs the priciest legitimate quotes
+  [ok] modal_216 (216000000 atomic) signs under default cap
+  [ok] chat_5727 (57267000 atomic) signs under default cap
+  [ok] phone_5 (5000000 atomic) signs under default cap
+{"id":"N-11","verdict":"PASS"}
+
+--- N-12: F2 fix: the cap can be raised or disabled explicitly
+  [ok] raised cap signs 600000000
+  [ok] null cap signs 10000000000 with cap undefined
+{"id":"N-12","verdict":"PASS"}
+
+--- N-13: F2 fix: maxTotalSpend refuses the authorization that would cross it
+  [ok] first quote signs, authorizedTotal 3000n
+  [ok] second quote refused total_over_cap (3000n/5000n, cites maxTotalSpend)
+  [ok] 1 signer call total
+  [ok] authorizedTotal stays 3000n
+{"id":"N-13","verdict":"PASS","signer_calls":1,"server":{"no_sig":2,"with_sig":1}}
+
+--- N-14: F2 fix: maxTotalSpend counts a signed request that failed
+  [ok] failed signed request: NanoRequestError paymentSigned true
+  [ok] retry refused total_over_cap (failed signed requests count)
+  [ok] 1 signer call total
+{"id":"N-14","verdict":"PASS","signer_calls":1,"server":{"no_sig":1,"with_sig":1}}
+
+--- N-15: F2 fix: maxTotalSpend released when a lifecycle hook aborts signing
+  [ok] aborted signing surfaces the hook reason
+  [ok] authorizedTotal 0n after abort
+  [ok] after disabling the hook the quote signs, authorizedTotal 3000n
+{"id":"N-15","verdict":"PASS","signer_calls":2}
+
+--- N-16: F2 fix: maxTotalSpend holds under concurrent calls
+  [ok] exactly 1 of 3 fulfilled
+  [ok] rejections are total_over_cap
+  [ok] 1 signer call
+  [ok] server: unpaid 3 / signed 1
+{"id":"N-16","verdict":"PASS","signer_calls":1,"server":{"no_sig":3,"with_sig":1}}
+
+--- N-17: F2 fix: resetSpending() does not reset the maxTotalSpend budget
+  [ok] first signs, resetSpending() runs, second refused total_over_cap
+{"id":"N-17","verdict":"PASS","server":{"no_sig":2,"with_sig":1}}
+
+--- N-18: F2 fix: maxTotalSpend is off by default
+  [ok] maxTotalSpend undefined by default
+{"id":"N-18","verdict":"PASS"}
+
+--- N-19: F2 fix: maxTotalSpend config validation
+  [ok] maxTotalSpend -1 rejected at construction
+  [ok] maxTotalSpend lots rejected at construction
+  [ok] maxTotalSpend 0.0000001 rejected at construction
+{"id":"N-19","verdict":"PASS"}
+
+--- N-20: F3 fix (#22): a failed signed request carries what was signed (HTTP 503)
+  [ok] NanoRequestError, paymentSigned true, status 503
+  [ok] err.payment present
+  [ok] paymentHeader non-empty and decodes to JSON with resource+accepted
+  [ok] nonce is 32 bytes hex (0x-prefixed or bare)
+  [ok] amount 3000n
+  [ok] formattedAmount "0.003"
+  [ok] payTo == TREASURY
+  [ok] network eip155:137
+  [ok] validBefore non-empty numeric string
+  [ok] transaction "" (503 carried no PAYMENT-RESPONSE)
+  [ok] message cites the paid request and HTTP 503
+  [ok] 1 signer call
+{"id":"N-20","verdict":"PASS","signer_calls":1}
+
+--- N-21: F3 fix (#22): lost response (connection destroyed after signing) still carries the handles
+  [ok] NanoRequestError, paymentSigned true, status 0
+  [ok] err.payment present with 32-byte hex nonce
+  [ok] amount 3000n, payTo TREASURY, network eip155:137
+  [ok] paymentHeader non-empty
+  [ok] validBefore non-empty
+  [ok] message cites "failed after signing" and getBalances
+  [ok] 1 signer call
+{"id":"N-21","verdict":"PASS","signer_calls":1}
+
+--- N-22: Controls (C1): amount shape refusals and invalid payTo stay pre-signer
+  [ok] dec_0.5: refused pre-signer with invalid_amount
+  [ok] hex_0x10: refused pre-signer with invalid_amount
+  [ok] padded_12: refused pre-signer with invalid_amount
+  [ok] zero_payTo: refused pre-signer with invalid_pay_to
+{"id":"N-22","verdict":"PASS"}
+
+--- N-23: Controls (C2): foreign verifyingContract refused pre-signer
+  [ok] code verifying_contract
+  [ok] message: not Circle's GatewayWallet
+  [ok] 0 signer calls; unpaid 1 / signed 0
+{"id":"N-23","verdict":"PASS","signer_calls":0,"server":{"no_sig":1,"with_sig":0}}
+
+--- N-24: Controls (C3): 202-poll async lifecycle consumes exactly 1 signature
+  [ok] job accepted (202 with poll_url)

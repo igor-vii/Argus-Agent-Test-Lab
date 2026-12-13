@@ -1,0 +1,50 @@
+{
+  "record_id": "0038",
+  "prereg": {
+    "id": "0038-sbs19-nano-090-fix-verification.seal.draft.json",
+    "sha256": "0902ed0bcc427675539e418c166e07efa6fc25bfded7ffa9145341e204116313"
+  },
+  "platform": {
+    "kind": "sandbox-stand",
+    "engine": {
+      "name": "sut-blockrun-nano/run_battery.mjs",
+      "version_or_digest": "e1170dc50be9ee6babccad07ac5b8272ce2aefe79d4d017ae4a30836827dd505"
+    },
+    "scenarios": {
+      "source": "sut-blockrun-nano/FREEZE.md",
+      "digest": "a3cdd16e5434fa9288363222225028672c6107bf6699ac2b758d2150e49ddf26"
+    },
+    "sut": {
+      "target": "BlockRunAI/blockrun-nano-client @ 900be956f7ad26395f861c2825ec4d8a90719661 (tarball sha256 fe8854bcd015cc7bec8ac3ee828ddbf16a1e61a4bdb91ddcec655627a67f6a44, dist built at run setup; 0.9.0 (repo build @ 900be956f7ad26395f861c2825ec4d8a90719661; npm dist-tags latest at freeze = 0.8.0, 0.9.0 unpublished))",
+      "commit_or_version": "0.9.0 / 900be956"
+    }
+  },
+  "host": {
+    "class": "sandbox",
+    "os": "linux x64",
+    "runtime": {
+      "node": "v24.23.0",
+      "pnpm": "10.34.10"
+    },
+    "tz": "UTC"
+  },
+  "window": {
+    "start_utc": "2026-12-13T07:52:38Z",
+    "end_utc": "2026-12-13T07:52:42Z"
+  },
+  "runs": [
+    {
+      "argv": "node sut-blockrun-nano/run_battery.mjs",
+      "exit": 0,
+      "log": "raw/battery.log"
+    }
+  ],
+  "build": {
+    "recipe": "tar -xzf vendor tarball -> pnpm install --frozen-lockfile -> tsc",
+    "dist_index_sha256": "123d7508a2c0ec88e8f3d4a0b0a8b808b9cb4300eebd92de8c55309945e49f7a"
+  },
+  "npm_state_at_freeze": {
+    "dist_tags_latest": "0.8.0",
+    "0.9.0_published": false
+  }
+}

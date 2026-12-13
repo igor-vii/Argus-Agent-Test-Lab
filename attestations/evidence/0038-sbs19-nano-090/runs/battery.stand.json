@@ -1,0 +1,26 @@
+{
+  "platform": "sandbox-stand",
+  "engine": {
+    "name": "sut-blockrun-nano/run_battery.mjs",
+    "sha256": "e1170dc50be9ee6babccad07ac5b8272ce2aefe79d4d017ae4a30836827dd505"
+  },
+  "scenarios": {
+    "source": "sut-blockrun-nano/FREEZE.md",
+    "sha256": "a3cdd16e5434fa9288363222225028672c6107bf6699ac2b758d2150e49ddf26"
+  },
+  "sut": {
+    "target": "BlockRunAI/blockrun-nano-client @ 900be956f7ad26395f861c2825ec4d8a90719661 (dist built at run setup)",
+    "dist_index_sha256": "123d7508a2c0ec88e8f3d4a0b0a8b808b9cb4300eebd92de8c55309945e49f7a",
+    "version": "0.9.0"
+  },
+  "host": {
+    "class": "sandbox",
+    "os": "linux x64",
+    "runtime": {
+      "node": "v24.23.0"
+    },
+    "tz": "UTC"
+  },
+  "network": "loopback 127.0.0.1 only (adversarial server per row); pnpm registry access during setup only",
+  "signer_counting": "client.paymentScheme.createPaymentPayload instance override (public composition surface; same mechanism as vendor PR #23 guard tests)"
+}

@@ -9,9 +9,11 @@
     "sut_note": "npm dist-tags at freeze: latest 0.8.0; 0.9.0 NOT published (checked 2026-12-13) — this record verifies the repo build (pnpm 10.34.10 --frozen-lockfile + tsc); npm-pin re-run is a separate future freeze after publish",
     "checker": "sut-blockrun-nano/run_battery.mjs (committed at the freeze commit, pre-run)",
     "freeze_doc": "sut-blockrun-nano/FREEZE.md",
-    "fixture_lineage": "docs/block-b/fixtures/S-BS-19/s-bs-19-blockrun-nano-recovery-battery.fixture.json (wave 4) + seal argus-seal-0006 (F1/F2/F3)"
+    "fixture_lineage": "docs/block-b/fixtures/S-BS-19/s-bs-19-blockrun-nano-recovery-battery.fixture.json (wave 4) + seal argus-seal-0006 (F1/F2/F3)",
+    "freeze_commit": "1e4509747c989a45cfc2671d8e1e0522868e92ed",
+    "run_pack": "sut-blockrun-nano/run-2026-12-13T07:52:38Z + attestations/evidence/0038-sbs19-nano-090"
   },
-  "summary": "Fix-verification battery re-running the S-BS-19 acceptance rig (seal argus-seal-0006: F1 payTo substitution, F2 no default cap, F3 lost-response dead-end; controls C1-C3) against the merged 0.9.0-rc source build: 24 pre-registered verdict rows (N-01..N-24) + 1 evidence-only row (L-0), loopback-only adversarial server, offline EIP-712 signing, $0.00. Expected per the declared 0.9.0 contract: attacker payTo refused pre-signer (pay_to_not_allowed), default 500 USDC cap refuses absurd quotes pre-signer, maxTotalSpend refuses/refunds/releases correctly, failed signed requests carry SignedPayment recovery handles (nonce/amount/payTo/network/validBefore/paymentHeader), controls intact. Record type: seal if all rows PASS, finding if any row DIVERGEs.",
+  "summary": "S-BS-19 cycle-2 fix verification vs @blockrun/nano-client 0.9.0-rc (repo build @ 900be956f7ad26395f861c2825ec4d8a90719661, tarball committed in freeze 1e450974): 24 pre-registered verdict rows, 24 PASS / 0 DIVERGE / 0 DX at $0.00 on the loopback rail. F1 fixed: attacker payTo refused pre-signer (pay_to_not_allowed, 0 signer calls), pin table covers all 11 chains, allowedPayTo replaces/extends defaults and is validated at construction, no-default chains refuse closed. F2 fixed: maxPaymentPerCall defaults to 500 USDC (absurd quote refused pre-signer; priciest legitimate quotes still sign), maxTotalSpend refuses crossings, counts failed signed requests, releases on hook abort, holds under concurrency, survives resetSpending(). F3 fixed (#22): failed signed requests (HTTP 503 and lost response) carry SignedPayment recovery handles (paymentHeader/nonce/amount/formattedAmount/payTo/network/validBefore). Controls intact: amount-shape refusals, verifyingContract pin, 202-poll lifecycle consumes exactly 1 signature. Record type per frozen rule: seal.",
   "scenarios": [
     {
       "id": "N-01",
@@ -149,6 +151,73 @@
     "Prep probes disclosed in FREEZE.md section 7: 3 harness executions, 2 harness-side defects found and fixed before the freeze (PATH-colon tsc resolution; sign-expecting servers answered 402 to the signed request; nonce 0x-prefix predicate). No expectation was changed because of a product behavior.",
     "Wait window: 0 hours — self-run, fully offline ($0.00, loopback only, no live surface), SUT bytes pinned in the freeze commit; announcement precedes the first canonical run artifact by construction.",
     "Fresh-eyes review: independent clean-context session review recorded below BEFORE the freeze commit; the reviewer saw no run results (the canonical run had not started).",
-    "Fresh-eyes review (independent clean-context session, pre-run): checked A-G — rows 24/24 with identical ids/titles/expected text across FREEZE.md section 5, draft scenarios and battery ROWS; tarball sha256 recomputed fe8854bcd015cc7bec8ac3ee828ddbf16a1e61a4bdb91ddcec655627a67f6a44 matches all pins; draft is a valid draft (no seq/chain fields/signature/evidence pins; spend cap 0 USD; no placeholders); registry green: 38 records, head 9f37bc79b0a4f688dd3385ffee877c60dbc58321f3593fc546353d9787f2c2bf; no lens content; record-type rule, wait window 0h and $0.00 budget declared; observation boundary declared. Reviewer saw no run results (canonical run not started). No objections. Full record: sut-blockrun-nano/FREEZE.md section 9."
-  ]
+    "Fresh-eyes review (independent clean-context session, pre-run): checked A-G — rows 24/24 with identical ids/titles/expected text across FREEZE.md section 5, draft scenarios and battery ROWS; tarball sha256 recomputed fe8854bcd015cc7bec8ac3ee828ddbf16a1e61a4bdb91ddcec655627a67f6a44 matches all pins; draft is a valid draft (no seq/chain fields/signature/evidence pins; spend cap 0 USD; no placeholders); registry green: 38 records, head 9f37bc79b0a4f688dd3385ffee877c60dbc58321f3593fc546353d9787f2c2bf; no lens content; record-type rule, wait window 0h and $0.00 budget declared; observation boundary declared. Reviewer saw no run results (canonical run not started). No objections. Full record: sut-blockrun-nano/FREEZE.md section 9.",
+    "Canonical run: sut-blockrun-nano/run-2026-12-13T07:52:38Z (exit 0); three disclosed prep-probe directories from section 7 of FREEZE.md remain on disk, uncommitted. RUNBOOK v1.2 contour: structured prereg field added per the mandatory-from-0037 rule. draft_sha256 pins the frozen pre-registration as committed before the run (git show c93372ac18662d3f71197c33189b508a33f24f69:tools/registry/drafts/0038-sbs19-nano-090-fix-verification.seal.draft.json); the draft commit (c93372ac, announcement) precedes the freeze commit (1e450974) which precedes the run-artifact commit in the pushed history. wait_window_hours = 0 (self-run, fully offline, $0.00, SUT bytes pinned in the freeze commit); fresh-eyes review by an independent clean-context session recorded in FREEZE.md section 9 before the freeze.",
+    "Canonical run: sut-blockrun-nano/run-2026-12-13T07:52:38Z (exit 0); three disclosed prep-probe directories from section 7 of FREEZE.md remain on disk, uncommitted. RUNBOOK v1.2 contour: structured prereg field added per the mandatory-from-0037 rule. draft_sha256 pins the frozen pre-registration as committed before the run (git show c93372ac18662d3f71197c33189b508a33f24f69:tools/registry/drafts/0038-sbs19-nano-090-fix-verification.seal.draft.json); the draft commit (c93372ac, announcement) precedes the freeze commit (1e450974) which precedes the run-artifact commit in the pushed history. wait_window_hours = 0 (self-run, fully offline, $0.00, SUT bytes pinned in the freeze commit); fresh-eyes review by an independent clean-context session recorded in FREEZE.md section 9 before the freeze."
+  ],
+  "run_ts": "2026-12-13T07:52:38Z",
+  "status": {
+    "state": "verified_local",
+    "note": "24/24 PASS on the frozen expected column (run 2026-12-13T07:52:38Z, exit 0); dist digest 123d7508a2c0ec88e8f3d4a0b0a8b808b9cb4300eebd92de8c55309945e49f7a reproduced byte-identical from the disclosed prep probes; npm-pin re-run follows the 0.9.0 publish.",
+    "as_of": "2026-12-13"
+  },
+  "evidence": [
+    {
+      "kind": "file",
+      "path": "sut-blockrun-nano/run_battery.mjs",
+      "sha256": "e1170dc50be9ee6babccad07ac5b8272ce2aefe79d4d017ae4a30836827dd505"
+    },
+    {
+      "kind": "file",
+      "path": "sut-blockrun-nano/FREEZE.md",
+      "sha256": "a3cdd16e5434fa9288363222225028672c6107bf6699ac2b758d2150e49ddf26"
+    },
+    {
+      "kind": "file",
+      "path": "sut-blockrun-nano/run-2026-12-13T07:52:38Z/run.json",
+      "sha256": "072e590e28ea092e63787d9e2654ae7def197b206b0e48b20216918d58dc38c8"
+    },
+    {
+      "kind": "file",
+      "path": "sut-blockrun-nano/run-2026-12-13T07:52:38Z/raw/battery.log",
+      "sha256": "e7bbfd613b3e8d89773b218620505f568b2ee51fa65366f90ee32631eb3c42f6"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0038-sbs19-nano-090/README.md",
+      "sha256": "55b208c0cc284142f24be0531b4326a05fea7e1987749784a46444e1760ab86b"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0038-sbs19-nano-090/manifest.sha256",
+      "sha256": "ac04f69a526f9c5bf685a0ea3bf08a4063bf24de125325b41cb52f5208c26776"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0038-sbs19-nano-090/export-hashes.json",
+      "sha256": "9f776900b88527da4fb861ebc8236d52129eb1ff8ef275199cafd23e859465d3"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0038-sbs19-nano-090/runs/battery.jsonl",
+      "sha256": "662d92d27701c72c44d09d3879ee21d0dccad727e03ee37b3a21f141d17b5de3"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0038-sbs19-nano-090/runs/battery.jsonl.summary",
+      "sha256": "78de8070f4d7da5b604f9ac2f4ae0f104848a12d2d5c2636d2f06989cfcdc61d"
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0038-sbs19-nano-090/runs/battery.stand.json",
+      "sha256": "4741f4fe4fecee63224ac9b7352ea5cc5d82e9865c26d23630f9a3ee9b73c367"
+    }
+  ],
+  "prereg": {
+    "draft_id": "0038-sbs19-nano-090-fix-verification.seal.draft.json",
+    "draft_sha256": "0902ed0bcc427675539e418c166e07efa6fc25bfded7ffa9145341e204116313",
+    "freeze_commit": "1e4509747c989a45cfc2671d8e1e0522868e92ed",
+    "pushed_at": "2026-12-13T07:52:26Z",
+    "wait_window_hours": 0
+  }
 }

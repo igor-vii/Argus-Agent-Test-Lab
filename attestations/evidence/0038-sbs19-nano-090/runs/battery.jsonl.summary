@@ -1,0 +1,18 @@
+{
+  "battery": "S-BS-19 cycle-2 fix-verification vs @blockrun/nano-client 0.9.0-rc (repo build @ 900be956f7ad26395f861c2825ec4d8a90719661)",
+  "rows_total": 24,
+  "pass": 24,
+  "diverge": 0,
+  "dx": 0,
+  "evidence_only": 1,
+  "unit": "verdict",
+  "record_type_rule": "seal if every verdict row is PASS; finding if any row DIVERGEs (decided by results, never retro-fitted)",
+  "window": {
+    "start_utc": "2026-12-13T07:52:38Z",
+    "end_utc": "2026-12-13T07:52:42Z"
+  },
+  "spend": {
+    "usd": 0,
+    "note": "local loopback only; offline signing; no live surface"
+  }
+}
