@@ -1,7 +1,7 @@
 # Argus registry — INDEX (generated; do not edit)
 
 Records are signed and hash-chained. Verify: `node tools/registry/verify-registry.mjs`.
-Chain head: `9f37bc79b0a4f688dd3385ffee877c60dbc58321f3593fc546353d9787f2c2bf`
+Chain head: `3bd81e867f3eb4ec7a8cef48f0d8ff0df7280fe08c5597d382fe057e5cea841e`
 
 ## Findings (6) — third-party issues we disclosed; statuses are live.
 
@@ -14,7 +14,7 @@ Chain head: `9f37bc79b0a4f688dd3385ffee877c60dbc58321f3593fc546353d9787f2c2bf`
 | #0031 | `argus-finding-0031` | onBeforePaymentCreation hook of agentic-finance-graph@0.3.7 (npm), policy recommended-v3 (x402#3866 hostile battery, agreed with the vendor in-thread)  | onBeforePaymentCreation gate hook (agentic-finance-graph@0.3.7, policy recommended-v3) — pre-registered hostile battery: restart persistence, fresh-reference farming, splitting, payTo rotation, boundary arithmetic, race, skipped hook; $0.00 | — | 2026-11-24 |
 | #0035 | `argus-finding-0035` | @paidfor/x402-safe-fetch 0.8.0 | paidfor client 0.8.0 cap battery — 6 MATCH / 1 DIVERGENCE (S5 harness design gap, no 0.8.0 defect) / 2 evidence-only | — | 2026-11-26 |
 
-## Seals (28) — attestations of runs; final at issuance, findings attached.
+## Seals (29) — attestations of runs; final at issuance, findings attached.
 
 | Seq | ID | Subject | Title | Verdicts | Issued |
 |---|---|---|---|---|---|
@@ -46,6 +46,7 @@ Chain head: `9f37bc79b0a4f688dd3385ffee877c60dbc58321f3593fc546353d9787f2c2bf`
 | #0034 | `argus-seal-0034` | the three live-check receipts in fiangshi's durable receipt store (github.com/Aceop-001/fiangshi-receipts): P1 34160e4a… (dry-run, Bitrefill gift-card search, ALLOW), P2 682a85d7… (first live settled check, tx 0x90b91981…9696 on Base, $0.05), P3 dc6d6a6f… (dry-run, cleave gas, BLOCK via null_payee) — anchored as claims in the Argus registry; closes the L2 redeploy-gap row of record 0032 (recorded 404/DOCUMENTED there) | fiangshi durable-receipt-store live-check (Aceop-001/fiangshi-receipts @ 75defdd, store_total 3 at freeze) — pre-registered store/API byte cross-check with independent receipt-hash recompute, $0.00 | — | 2026-11-25 |
 | #0036 | `argus-seal-0036` | https://github.com/Rozenberg888/x402-lens — rerun drives the published npm artifacts; git b0b394e recorded as the source-equivalent of the exact 0.2.1 delta (vendor comment 2026-11-28) | x402-lens 0.2.5 rerun of the frozen D-01…D-21 corpus — 19 PASS / 2 DOCUMENTED / 0 FAIL; both vendor-pinned fixes confirmed; zero new divergences | — | 2026-12-02 |
 | #0037 | `argus-seal-0037` | igor-vii/Argus-Agent-Test-Lab | Block-I payment-identifier replay ladder on the lab mirror — 12 pre-registered rows (I-01..I-12), mock rail $0.00 | — | 2026-12-12 |
+| #0038 | `argus-seal-0038` | BlockRunAI/blockrun-nano-client | S-BS-19 cycle 2 vs @blockrun/nano-client 0.9.0-rc (repo build 900be956): F1/F2/F3 fix verification, 24 pre-registered rows | — | 2026-12-13 |
 
 ## Corrections (4) — post-seal corrections; sealed records are never rewritten.
 
