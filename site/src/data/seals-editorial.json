@@ -723,5 +723,21 @@
         "href": "https://github.com/x402-foundation/x402/issues/4198"
       }
     ]
+  },
+  "0038": {
+    "links": [
+      {
+        "label": "record #0038",
+        "href": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/records/0038-s-bs-19-cycle-2-vs-blockrun-nano-client-0-9-0-rc-repo-build-.seal.json"
+      },
+      {
+        "label": "report (PDF)",
+        "href": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/reports/0038-sbs19-nano-090/ARGUS-REPORT-0038.pdf"
+      },
+      {
+        "label": "evidence pack",
+        "href": "https://github.com/igor-vii/Argus-Agent-Test-Lab/tree/main/attestations/evidence/0038-sbs19-nano-090"
+      }
+    ]
   }
 }

@@ -128,6 +128,7 @@ The GitHub Action has a separate workflow-level vocabulary, documented in its [R
 The public repository is Argus's **proof layer**, not the private product engine. It contains selected public records, evidence references, verification tooling, and the source of the public website.
 
 - [Track record and case history](TRACK_RECORD.md) — dated engagements, outcomes, and vendor re-runs.
+- [Public reports](reports/README.md) — filled technical assessment reports per published engagement (PDF + Markdown source + machine-readable companion), starting with run 0038.
 - [Signed registry index](attestations/INDEX.md) — records and current chain head.
 - [Registry trust model](attestations/README.md) — what a seal means, key handling, and verification.
 - [Registry verifier](tools/registry/verify-registry.mjs) — verifies the published chain and evidence hashes.
