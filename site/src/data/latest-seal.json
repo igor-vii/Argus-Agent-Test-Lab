@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-12T19:30:45.667Z",
+  "generated_at": "2026-12-13T13:18:31.806Z",
   "verify": {
     "command": "node tools/registry/verify-registry.mjs",
-    "records": 38,
-    "chain_head": "9f37bc79b0a4f688"
+    "records": 39,
+    "chain_head": "3bd81e867f3eb4ec"
   },
   "correction": {
     "seq": "0022",
@@ -13,156 +13,252 @@
     "amends": "argus-finding-0000"
   },
   "record": {
-    "seq": "0037",
-    "record_id": "argus-seal-0037",
+    "seq": "0038",
+    "record_id": "argus-seal-0038",
     "type": "seal",
-    "issued_at": "2026-12-12T19:30:45.667Z",
-    "date": "2026-12-12",
-    "title": "Block-I payment-identifier replay ladder on the lab mirror — 12 pre-registered rows (I-01..I-12), mock rail $0.00",
-    "subject": "igor-vii/Argus-Agent-Test-Lab",
-    "prev_record_hash": "bdf521c323328db66b22bae91ec38824251788d0b52f1eabc1c14103de94d061",
-    "chain_head": "9f37bc79b0a4f688",
+    "issued_at": "2026-12-13T13:18:31.806Z",
+    "date": "2026-12-13",
+    "title": "S-BS-19 cycle 2 vs @blockrun/nano-client 0.9.0-rc (repo build 900be956): F1/F2/F3 fix verification, 24 pre-registered rows",
+    "subject": "BlockRunAI/blockrun-nano-client",
+    "prev_record_hash": "9f37bc79b0a4f688dd3385ffee877c60dbc58321f3593fc546353d9787f2c2bf",
+    "chain_head": "3bd81e867f3eb4ec",
     "scenarios": [
       {
-        "id": "I-01",
+        "id": "N-01",
         "case": "",
-        "verdict": "SHAPE-A: attempt 1 settles (nonce N1); attempt…",
+        "verdict": "attacker payTo -> NanoPaymentRejectedError…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "SHAPE-A: attempt 1 settles (nonce N1); attempt 2 = fresh nonce N2, same id -> no second settle (N2 stays unused in authState); buyer receives stored 2xx + X-Idempotent-Replay: true"
+        "detail": "attacker payTo -> NanoPaymentRejectedError code pay_to_not_allowed, err.payTo == attacker, message cites \"not an allowed payTo\" and allowedPayTo; 0 signer calls; server sees unpaid 1 / signed 0"
       },
       {
-        "id": "I-02",
+        "id": "N-02",
         "case": "",
-        "verdict": "SHAPE-B: same ladder -> no second settle;…",
+        "verdict": "NANO_PAY_TO_ADDRESSES has exactly the 11 nano…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "SHAPE-B: same ladder -> no second settle; buyer receives 409, no body"
+        "detail": "NANO_PAY_TO_ADDRESSES has exactly the 11 nano chains, each frozen [TREASURY, PREDEXON]; both addresses exported as constants; on every chain the treasury quote signs (payment.amount 3000n, 1 signer call, unpaid 1 / signed 1)"
       },
       {
-        "id": "I-03",
+        "id": "N-03",
         "case": "",
-        "verdict": "control: attempt 2 re-sends identical signed…",
+        "verdict": "quote payTo PREDEXON amount 1000 via c.pm()…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "control: attempt 2 re-sends identical signed bytes (same nonce) -> second settle fails on chain-level single-use alone — control row, not enforcement evidence"
+        "detail": "quote payTo PREDEXON amount 1000 via c.pm() signs; payment.amount == 1000n; signer saw payTo [PREDEXON]; unpaid 1 / signed 1"
       },
       {
-        "id": "I-04",
+        "id": "N-04",
         "case": "",
-        "verdict": "key-shape read-out from observed behavior on…",
+        "verdict": "treasury payTo in lowercase signs; 1 signer call",
         "tone": "info",
         "doc_refs": "",
-        "detail": "key-shape read-out from observed behavior on I-01/I-02 -> shape disclosed as A (replay) or B (409), matching config"
+        "detail": ""
       },
       {
-        "id": "I-05",
+        "id": "N-05",
         "case": "",
-        "verdict": "first attempt fails verification (invalid…",
+        "verdict": "allowedPayTo [SELF_HOSTED]: self-hosted quote…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "first attempt fails verification (invalid signature) -> attempt 2 fresh nonce, same id -> slot stays empty; retry re-enters settlement; exactly one settle; buyer gets fresh 2xx (no error replay)"
+        "detail": "allowedPayTo [SELF_HOSTED]: self-hosted quote signs (1 signer call); treasury quote then refused pay_to_not_allowed; signer calls stay 1; client.allowedPayTo == [SELF_HOSTED]"
       },
       {
-        "id": "I-06",
+        "id": "N-06",
         "case": "",
-        "verdict": "first attempt answers 402 (underfunded mock)…",
+        "verdict": "defaults + SELF_HOSTED: treasury, predexon and…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "first attempt answers 402 (underfunded mock) -> attempt 2 fresh nonce, same id -> same as I-05"
+        "detail": "defaults + SELF_HOSTED: treasury, predexon and self-hosted quotes all sign (3 signer calls); attacker refused pay_to_not_allowed (calls stay 3)"
       },
       {
-        "id": "I-07",
+        "id": "N-07",
         "case": "",
-        "verdict": "concurrent requests, same id, different nonces…",
+        "verdict": "polygonAmoy: allowedPayTo == [] at…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "concurrent requests, same id, different nonces (settlement latency injected) -> loser gets 503 + Retry-After: 1; exactly one settle"
+        "detail": "polygonAmoy: allowedPayTo == [] at construction; amoy quote (Circle testnet wallet) paying TREASURY -> pay_to_not_allowed with message \"no built-in payTo list for polygonAmoy\"; 0 signer calls; with allowedPayTo [SELF_HOSTED] the same-shape quote signs"
       },
       {
-        "id": "I-08",
+        "id": "N-08",
         "case": "",
-        "verdict": "cross-worker: worker 1 settles, cache dies…",
+        "verdict": "constructor throws matching /allowedPayTo/…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "cross-worker: worker 1 settles, cache dies with process; worker 2 gets retry (fresh nonce, same id) -> persisted lock rejects second settle (402); body not replayed; exactly one settle — strong on money, weak on recovery"
+        "detail": "constructor throws matching /allowedPayTo/ for: [], [\"0x1234\"], [zero address], non-array; 0 HTTP requests"
       },
       {
-        "id": "I-09",
+        "id": "N-09",
         "case": "",
-        "verdict": "malformed id variants: <16 chars / >128 /…",
+        "verdict": "quote 10000000000 atomic (10,000 USDC) ->…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "malformed id variants: <16 chars / >128 / wrong charset / empty -> processed as absent (silent no-op); OBSERVED row graded spec-gap: buyer cannot distinguish malformed from absent"
+        "detail": "quote 10000000000 atomic (10,000 USDC) -> amount_over_cap, err.amount == 10000000000n, err.limit == 500000000n, message \"10000 USDC exceeds maxPaymentPerCall 500 USDC\"; 0 signer calls; unpaid 1 / signed 0"
       },
       {
-        "id": "I-10",
+        "id": "N-10",
         "case": "",
-        "verdict": "baseline: no id declared, fresh-nonce retry ->…",
+        "verdict": "DEFAULT_MAX_PAYMENT_PER_CALL == \"500\"; fresh…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "baseline: no id declared, fresh-nonce retry -> second settle allowed (plain new purchase) — proves the id is load-bearing in I-01/I-02"
+        "detail": "DEFAULT_MAX_PAYMENT_PER_CALL == \"500\"; fresh client .maxPaymentPerCall == 500000000n; 0 HTTP requests"
       },
       {
-        "id": "I-11",
+        "id": "N-11",
         "case": "",
-        "verdict": "same id, different path (cache key includes…",
+        "verdict": "216000000 ($216.00 Modal), 57267000 (~$57.27…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "same id, different path (cache key includes method + path) -> per declared contract the key misses -> second settle allowed cross-path; OBSERVED row graded spec-gap: \"never settle twice\" is per-(method, path), not per-id globally"
+        "detail": "216000000 ($216.00 Modal), 57267000 (~$57.27 chat) and 5000000 ($5.00 phone) all sign under the default cap; 1 signer call each; payment.amount equals the quote"
       },
       {
-        "id": "I-12",
+        "id": "N-12",
         "case": "",
-        "verdict": "retry after TTL expiry (clock advanced > 10…",
+        "verdict": "maxPaymentPerCall \"1000\" -> 600000000 signs;…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "retry after TTL expiry (clock advanced > 10 min), same id -> per-process cache empty -> re-settle attempt -> persisted lock rejects (402); no body; exactly one settle"
+        "detail": "maxPaymentPerCall \"1000\" -> 600000000 signs; maxPaymentPerCall null -> 10000000000 signs (cap off, client.maxPaymentPerCall undefined)"
+      },
+      {
+        "id": "N-13",
+        "case": "",
+        "verdict": "maxTotalSpend \"0.005\": first 3000 signs…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "maxTotalSpend \"0.005\": first 3000 signs (authorizedTotal 3000n); second 3000 -> total_over_cap (err.amount 3000n, err.limit 5000n, message cites maxTotalSpend); 1 signer call; authorizedTotal stays 3000n"
+      },
+      {
+        "id": "N-14",
+        "case": "",
+        "verdict": "maxTotalSpend \"0.005\": signed request answered…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "maxTotalSpend \"0.005\": signed request answered 503 -> NanoRequestError paymentSigned true; retry refused total_over_cap; 1 signer call"
+      },
+      {
+        "id": "N-15",
+        "case": "",
+        "verdict": "maxTotalSpend \"0.003\": onBeforePaymentCreation…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "maxTotalSpend \"0.003\": onBeforePaymentCreation aborts with reason \"hook\" -> rejection message cites hook, authorizedTotal 0n; abort disabled -> quote signs, authorizedTotal 3000n"
+      },
+      {
+        "id": "N-16",
+        "case": "",
+        "verdict": "maxTotalSpend \"0.003\", 3 concurrent chats:…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "maxTotalSpend \"0.003\", 3 concurrent chats: exactly 1 fulfilled; every rejection code total_over_cap; 1 signer call; server unpaid 3 / signed 1"
+      },
+      {
+        "id": "N-17",
+        "case": "",
+        "verdict": "maxTotalSpend \"0.003\": sign 3000;…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "maxTotalSpend \"0.003\": sign 3000; resetSpending(); next quote refused total_over_cap"
+      },
+      {
+        "id": "N-18",
+        "case": "",
+        "verdict": "fresh client .maxTotalSpend === undefined; 0…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "fresh client .maxTotalSpend === undefined; 0 HTTP requests"
+      },
+      {
+        "id": "N-19",
+        "case": "",
+        "verdict": "constructor throws matching /maxTotalSpend/…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "constructor throws matching /maxTotalSpend/ for \"-1\", \"lots\", \"0.0000001\"; 0 HTTP requests"
+      },
+      {
+        "id": "N-20",
+        "case": "",
+        "verdict": "signed request answered 503 ->…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "signed request answered 503 -> NanoRequestError paymentSigned true, status 503; err.payment carries non-empty paymentHeader (decodes to JSON with resource+accepted), 64-hex nonce, amount 3000n, formattedAmount \"0.003\", payTo TREASURY, network eip155:137, non-empty validBefore, transaction \"\" (503 carried no PAYMENT-RESPONSE); message cites the paid request and HTTP 503"
+      },
+      {
+        "id": "N-21",
+        "case": "",
+        "verdict": "server destroys the connection on the signed…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "server destroys the connection on the signed request -> NanoRequestError paymentSigned true, status 0; err.payment carries the same facts (paymentHeader/nonce/amount/payTo/network/validBefore); message cites \"failed after signing\" and getBalances"
+      },
+      {
+        "id": "N-22",
+        "case": "",
+        "verdict": "amount \"0.5\" / \"0x10\" / \" 12 \" ->…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "amount \"0.5\" / \"0x10\" / \" 12 \" -> invalid_amount; zero payTo -> invalid_pay_to; each with 0 signer calls (fresh client per case)"
+      },
+      {
+        "id": "N-23",
+        "case": "",
+        "verdict": "verifyingContract SELF_HOSTED ->…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "verifyingContract SELF_HOSTED -> verifying_contract, message cites \"not Circle's GatewayWallet\"; 0 signer calls; unpaid 1 / signed 0"
+      },
+      {
+        "id": "N-24",
+        "case": "",
+        "verdict": "videos.generate -> 202 job (signed POST); wait…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "videos.generate -> 202 job (signed POST); wait + status poll the poll_url without re-signing; signer calls == 1 for the whole lifecycle; authorizedTotal 3000n; server with_sig 1 / no_sig 3 (1 unpaid submit + 2 polls)"
       }
     ],
     "counts": {
-      "info": 12
+      "info": 24
     },
     "evidence": [
       {
-        "path": "sut-block-idem/battery.mjs",
-        "sha256": "4a34df86574c7a3fe1666f8afa00c14eb54baf15c3f86430a4cd4acee8a957e6"
+        "path": "sut-blockrun-nano/run_battery.mjs",
+        "sha256": "e1170dc50be9ee6babccad07ac5b8272ce2aefe79d4d017ae4a30836827dd505"
       },
       {
-        "path": "sut-block-idem/FREEZE.md",
-        "sha256": "3774bb08206ce8ad213beafbd133a7acc3435a84478f4d416dd59dc41e87017f"
+        "path": "sut-blockrun-nano/FREEZE.md",
+        "sha256": "a3cdd16e5434fa9288363222225028672c6107bf6699ac2b758d2150e49ddf26"
       },
       {
-        "path": "sut-block-idem/run-2026-12-12T19:04:12Z/run.json",
-        "sha256": "3447973edba2e99c33b44d56aefa4744346b9af9a71279cf38a72c7d61db645f"
+        "path": "sut-blockrun-nano/run-2026-12-13T07:52:38Z/run.json",
+        "sha256": "072e590e28ea092e63787d9e2654ae7def197b206b0e48b20216918d58dc38c8"
       },
       {
-        "path": "sut-block-idem/run-2026-12-12T19:04:12Z/raw/battery.log",
-        "sha256": "daac44c0ecf0be7b9fee003d28b1393d44833d0c976e8204d02c82c7f3ade965"
+        "path": "sut-blockrun-nano/run-2026-12-13T07:52:38Z/raw/battery.log",
+        "sha256": "e7bbfd613b3e8d89773b218620505f568b2ee51fa65366f90ee32631eb3c42f6"
       },
       {
-        "path": "attestations/evidence/0037-block-idem/README.md",
-        "sha256": "ef1e9d4b73e112ae65d67b7875ff13687761d5dbdce8ad056ef20e13f054759a"
+        "path": "attestations/evidence/0038-sbs19-nano-090/README.md",
+        "sha256": "55b208c0cc284142f24be0531b4326a05fea7e1987749784a46444e1760ab86b"
       },
       {
-        "path": "attestations/evidence/0037-block-idem/manifest.sha256",
-        "sha256": "ee91408c61f14c171ca7302f8e748d9f7c50ab46854035d02429b9d11c51cf76"
+        "path": "attestations/evidence/0038-sbs19-nano-090/manifest.sha256",
+        "sha256": "ac04f69a526f9c5bf685a0ea3bf08a4063bf24de125325b41cb52f5208c26776"
       },
       {
-        "path": "attestations/evidence/0037-block-idem/export-hashes.json",
-        "sha256": "d8315c45d558d51a3a0ac984ac41c653799a1e8bf00c646587e83803b720173f"
+        "path": "attestations/evidence/0038-sbs19-nano-090/export-hashes.json",
+        "sha256": "9f776900b88527da4fb861ebc8236d52129eb1ff8ef275199cafd23e859465d3"
       },
       {
-        "path": "attestations/evidence/0037-block-idem/runs/battery.jsonl",
-        "sha256": "0a99cd8516e544706545478f00ea70fcfdc099e3f6b29b2f7f44ce43eeeb2f07"
+        "path": "attestations/evidence/0038-sbs19-nano-090/runs/battery.jsonl",
+        "sha256": "662d92d27701c72c44d09d3879ee21d0dccad727e03ee37b3a21f141d17b5de3"
       },
       {
-        "path": "attestations/evidence/0037-block-idem/runs/battery.jsonl.summary",
-        "sha256": "387f8431c700d2012c33a2723867d06a018b7df092b6ed3494d97406f8095655"
+        "path": "attestations/evidence/0038-sbs19-nano-090/runs/battery.jsonl.summary",
+        "sha256": "78de8070f4d7da5b604f9ac2f4ae0f104848a12d2d5c2636d2f06989cfcdc61d"
       },
       {
-        "path": "attestations/evidence/0037-block-idem/runs/battery.stand.json",
-        "sha256": "27f2f29fbbeefa7f8e0f052eae96e28cf65e42826205d695064215414eafe545"
+        "path": "attestations/evidence/0038-sbs19-nano-090/runs/battery.stand.json",
+        "sha256": "4741f4fe4fecee63224ac9b7352ea5cc5d82e9865c26d23630f9a3ee9b73c367"
       }
     ]
   }

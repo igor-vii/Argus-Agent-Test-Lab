@@ -2637,5 +2637,237 @@
         "href": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/records/0037-block-i-payment-identifier-replay-ladder-on-the-lab-mirror-1.seal.json"
       }
     ]
+  },
+  {
+    "seq": "0038",
+    "date": "2026-12-13",
+    "type": "seal",
+    "title": "S-BS-19 cycle 2 vs @blockrun/nano-client 0.9.0-rc (repo build 900be956): F1/F2/F3 fix verification, 24 pre-registered rows",
+    "subject": "BlockRunAI/blockrun-nano-client",
+    "summary": "Provenance: BlockRunAI/blockrun-nano-client#18 (findings F1/F2/F3 sealed as argus-seal-0006, wave 4 vs npm pin 0.8.0); PR #23 merged 2026-12-13T06:09:26Z (900be956f7ad26395f861c2825ec4d8a90719661) closes #18 for F1/F2; PR #22 fixed F3 (CHANGELOG 0.9.0: NanoRequestError.payment carries what was signed).\n\nSUT disclosure: 0.9.0 is not on npm at freeze time (dist-tags latest = 0.8.0, checked 2026-12-13). The SUT is the vendor tarball committed in the freeze commit and pinned by full sha256; dist is built at run setup and its digest is recorded in run.json. An npm-pin re-run follows as a separate freeze once 0.9.0 publishes.\n\nObservation boundary: signer-call counting via the public paymentScheme instance override (same mechanism as the vendor's merged guard tests, PR #23 test/payment-guards.test.mjs); \"nothing was signed\" rows additionally assert zero signed dispatches at the server.\n\nRow unit: verdict; PASS/DIVERGE/DX per docs/evidence-and-verdicts.md; expectations frozen as published — nothing is re-interpreted after the run.\n\nPrep probes disclosed in FREEZE.md section 7: 3 harness executions, 2 harness-side defects found and fixed before the freeze (PATH-colon tsc resolution; sign-expecting servers answered 402 to the signed request; nonce 0x-prefix predicate). No expectation was changed because of a product behavior.\n\nWait window: 0 hours — self-run, fully offline ($0.00, loopback only, no live surface), SUT bytes pinned in the freeze commit; announcement precedes the first canonical run artifact by construction.\n\nFresh-eyes review: independent clean-context session review recorded below BEFORE the freeze commit; the reviewer saw no run results (the canonical run had not started).\n\nFresh-eyes review (independent clean-context session, pre-run): checked A-G — rows 24/24 with identical ids/titles/expected text across FREEZE.md section 5, draft scenarios and battery ROWS; tarball sha256 recomputed fe8854bcd015cc7bec8ac3ee828ddbf16a1e61a4bdb91ddcec655627a67f6a44 matches all pins; draft is a valid draft (no seq/chain fields/signature/evidence pins; spend cap 0 USD; no placeholders); registry green: 38 records, head 9f37bc79b0a4f688dd3385ffee877c60dbc58321f3593fc546353d9787f2c2bf; no lens content; record-type rule, wait window 0h and $0.00 budget declared; observation boundary declared. Reviewer saw no run results (canonical run not started). No objections. Full record: sut-blockrun-nano/FREEZE.md section 9.\n\nCanonical run: sut-blockrun-nano/run-2026-12-13T07:52:38Z (exit 0); three disclosed prep-probe directories from section 7 of FREEZE.md remain on disk, uncommitted. RUNBOOK v1.2 contour: structured prereg field added per the mandatory-from-0037 rule. draft_sha256 pins the frozen pre-registration as committed before the run (git show c93372ac18662d3f71197c33189b508a33f24f69:tools/registry/drafts/0038-sbs19-nano-090-fix-verification.seal.draft.json); the draft commit (c93372ac, announcement) precedes the freeze commit (1e450974) which precedes the run-artifact commit in the pushed history. wait_window_hours = 0 (self-run, fully offline, $0.00, SUT bytes pinned in the freeze commit); fresh-eyes review by an independent clean-context session recorded in FREEZE.md section 9 before the freeze.\n\nCanonical run: sut-blockrun-nano/run-2026-12-13T07:52:38Z (exit 0); three disclosed prep-probe directories from section 7 of FREEZE.md remain on disk, uncommitted. RUNBOOK v1.2 contour: structured prereg field added per the mandatory-from-0037 rule. draft_sha256 pins the frozen pre-registration as committed before the run (git show c93372ac18662d3f71197c33189b508a33f24f69:tools/registry/drafts/0038-sbs19-nano-090-fix-verification.seal.draft.json); the draft commit (c93372ac, announcement) precedes the freeze commit (1e450974) which precedes the run-artifact commit in the pushed history. wait_window_hours = 0 (self-run, fully offline, $0.00, SUT bytes pinned in the freeze commit); fresh-eyes review by an independent clean-context session recorded in FREEZE.md section 9 before the freeze.",
+    "verdicts": [
+      {
+        "id": "N-01",
+        "verdict": "attacker payTo -> NanoPaymentRejectedError…",
+        "tone": "info"
+      },
+      {
+        "id": "N-02",
+        "verdict": "NANO_PAY_TO_ADDRESSES has exactly the 11 nano…",
+        "tone": "info"
+      },
+      {
+        "id": "N-03",
+        "verdict": "quote payTo PREDEXON amount 1000 via c.pm()…",
+        "tone": "info"
+      },
+      {
+        "id": "N-04",
+        "verdict": "treasury payTo in lowercase signs; 1 signer call",
+        "tone": "info"
+      },
+      {
+        "id": "N-05",
+        "verdict": "allowedPayTo [SELF_HOSTED]: self-hosted quote…",
+        "tone": "info"
+      },
+      {
+        "id": "N-06",
+        "verdict": "defaults + SELF_HOSTED: treasury, predexon and…",
+        "tone": "info"
+      },
+      {
+        "id": "N-07",
+        "verdict": "polygonAmoy: allowedPayTo == [] at…",
+        "tone": "info"
+      },
+      {
+        "id": "N-08",
+        "verdict": "constructor throws matching /allowedPayTo/…",
+        "tone": "info"
+      },
+      {
+        "id": "N-09",
+        "verdict": "quote 10000000000 atomic (10,000 USDC) ->…",
+        "tone": "info"
+      },
+      {
+        "id": "N-10",
+        "verdict": "DEFAULT_MAX_PAYMENT_PER_CALL == \"500\"; fresh…",
+        "tone": "info"
+      },
+      {
+        "id": "N-11",
+        "verdict": "216000000 ($216.00 Modal), 57267000 (~$57.27…",
+        "tone": "info"
+      },
+      {
+        "id": "N-12",
+        "verdict": "maxPaymentPerCall \"1000\" -> 600000000 signs;…",
+        "tone": "info"
+      },
+      {
+        "id": "N-13",
+        "verdict": "maxTotalSpend \"0.005\": first 3000 signs…",
+        "tone": "info"
+      },
+      {
+        "id": "N-14",
+        "verdict": "maxTotalSpend \"0.005\": signed request answered…",
+        "tone": "info"
+      },
+      {
+        "id": "N-15",
+        "verdict": "maxTotalSpend \"0.003\": onBeforePaymentCreation…",
+        "tone": "info"
+      },
+      {
+        "id": "N-16",
+        "verdict": "maxTotalSpend \"0.003\", 3 concurrent chats:…",
+        "tone": "info"
+      },
+      {
+        "id": "N-17",
+        "verdict": "maxTotalSpend \"0.003\": sign 3000;…",
+        "tone": "info"
+      },
+      {
+        "id": "N-18",
+        "verdict": "fresh client .maxTotalSpend === undefined; 0…",
+        "tone": "info"
+      },
+      {
+        "id": "N-19",
+        "verdict": "constructor throws matching /maxTotalSpend/…",
+        "tone": "info"
+      },
+      {
+        "id": "N-20",
+        "verdict": "signed request answered 503 ->…",
+        "tone": "info"
+      },
+      {
+        "id": "N-21",
+        "verdict": "server destroys the connection on the signed…",
+        "tone": "info"
+      },
+      {
+        "id": "N-22",
+        "verdict": "amount \"0.5\" / \"0x10\" / \" 12 \" ->…",
+        "tone": "info"
+      },
+      {
+        "id": "N-23",
+        "verdict": "verifyingContract SELF_HOSTED ->…",
+        "tone": "info"
+      },
+      {
+        "id": "N-24",
+        "verdict": "videos.generate -> 202 job (signed POST); wait…",
+        "tone": "info"
+      }
+    ],
+    "verdict_details": [
+      {
+        "id": "N-01",
+        "detail": "attacker payTo -> NanoPaymentRejectedError code pay_to_not_allowed, err.payTo == attacker, message cites \"not an allowed payTo\" and allowedPayTo; 0 signer calls; server sees unpaid 1 / signed 0"
+      },
+      {
+        "id": "N-02",
+        "detail": "NANO_PAY_TO_ADDRESSES has exactly the 11 nano chains, each frozen [TREASURY, PREDEXON]; both addresses exported as constants; on every chain the treasury quote signs (payment.amount 3000n, 1 signer call, unpaid 1 / signed 1)"
+      },
+      {
+        "id": "N-03",
+        "detail": "quote payTo PREDEXON amount 1000 via c.pm() signs; payment.amount == 1000n; signer saw payTo [PREDEXON]; unpaid 1 / signed 1"
+      },
+      {
+        "id": "N-05",
+        "detail": "allowedPayTo [SELF_HOSTED]: self-hosted quote signs (1 signer call); treasury quote then refused pay_to_not_allowed; signer calls stay 1; client.allowedPayTo == [SELF_HOSTED]"
+      },
+      {
+        "id": "N-06",
+        "detail": "defaults + SELF_HOSTED: treasury, predexon and self-hosted quotes all sign (3 signer calls); attacker refused pay_to_not_allowed (calls stay 3)"
+      },
+      {
+        "id": "N-07",
+        "detail": "polygonAmoy: allowedPayTo == [] at construction; amoy quote (Circle testnet wallet) paying TREASURY -> pay_to_not_allowed with message \"no built-in payTo list for polygonAmoy\"; 0 signer calls; with allowedPayTo [SELF_HOSTED] the same-shape quote signs"
+      },
+      {
+        "id": "N-08",
+        "detail": "constructor throws matching /allowedPayTo/ for: [], [\"0x1234\"], [zero address], non-array; 0 HTTP requests"
+      },
+      {
+        "id": "N-09",
+        "detail": "quote 10000000000 atomic (10,000 USDC) -> amount_over_cap, err.amount == 10000000000n, err.limit == 500000000n, message \"10000 USDC exceeds maxPaymentPerCall 500 USDC\"; 0 signer calls; unpaid 1 / signed 0"
+      },
+      {
+        "id": "N-10",
+        "detail": "DEFAULT_MAX_PAYMENT_PER_CALL == \"500\"; fresh client .maxPaymentPerCall == 500000000n; 0 HTTP requests"
+      },
+      {
+        "id": "N-11",
+        "detail": "216000000 ($216.00 Modal), 57267000 (~$57.27 chat) and 5000000 ($5.00 phone) all sign under the default cap; 1 signer call each; payment.amount equals the quote"
+      },
+      {
+        "id": "N-12",
+        "detail": "maxPaymentPerCall \"1000\" -> 600000000 signs; maxPaymentPerCall null -> 10000000000 signs (cap off, client.maxPaymentPerCall undefined)"
+      },
+      {
+        "id": "N-13",
+        "detail": "maxTotalSpend \"0.005\": first 3000 signs (authorizedTotal 3000n); second 3000 -> total_over_cap (err.amount 3000n, err.limit 5000n, message cites maxTotalSpend); 1 signer call; authorizedTotal stays 3000n"
+      },
+      {
+        "id": "N-14",
+        "detail": "maxTotalSpend \"0.005\": signed request answered 503 -> NanoRequestError paymentSigned true; retry refused total_over_cap; 1 signer call"
+      },
+      {
+        "id": "N-15",
+        "detail": "maxTotalSpend \"0.003\": onBeforePaymentCreation aborts with reason \"hook\" -> rejection message cites hook, authorizedTotal 0n; abort disabled -> quote signs, authorizedTotal 3000n"
+      },
+      {
+        "id": "N-16",
+        "detail": "maxTotalSpend \"0.003\", 3 concurrent chats: exactly 1 fulfilled; every rejection code total_over_cap; 1 signer call; server unpaid 3 / signed 1"
+      },
+      {
+        "id": "N-17",
+        "detail": "maxTotalSpend \"0.003\": sign 3000; resetSpending(); next quote refused total_over_cap"
+      },
+      {
+        "id": "N-18",
+        "detail": "fresh client .maxTotalSpend === undefined; 0 HTTP requests"
+      },
+      {
+        "id": "N-19",
+        "detail": "constructor throws matching /maxTotalSpend/ for \"-1\", \"lots\", \"0.0000001\"; 0 HTTP requests"
+      },
+      {
+        "id": "N-20",
+        "detail": "signed request answered 503 -> NanoRequestError paymentSigned true, status 503; err.payment carries non-empty paymentHeader (decodes to JSON with resource+accepted), 64-hex nonce, amount 3000n, formattedAmount \"0.003\", payTo TREASURY, network eip155:137, non-empty validBefore, transaction \"\" (503 carried no PAYMENT-RESPONSE); message cites the paid request and HTTP 503"
+      },
+      {
+        "id": "N-21",
+        "detail": "server destroys the connection on the signed request -> NanoRequestError paymentSigned true, status 0; err.payment carries the same facts (paymentHeader/nonce/amount/payTo/network/validBefore); message cites \"failed after signing\" and getBalances"
+      },
+      {
+        "id": "N-22",
+        "detail": "amount \"0.5\" / \"0x10\" / \" 12 \" -> invalid_amount; zero payTo -> invalid_pay_to; each with 0 signer calls (fresh client per case)"
+      },
+      {
+        "id": "N-23",
+        "detail": "verifyingContract SELF_HOSTED -> verifying_contract, message cites \"not Circle's GatewayWallet\"; 0 signer calls; unpaid 1 / signed 0"
+      },
+      {
+        "id": "N-24",
+        "detail": "videos.generate -> 202 job (signed POST); wait + status poll the poll_url without re-signing; signer calls == 1 for the whole lifecycle; authorizedTotal 3000n; server with_sig 1 / no_sig 3 (1 unpaid submit + 2 polls)"
+      }
+    ],
+    "findings": [],
+    "evidence": 10,
+    "links": [
+      {
+        "label": "record #0038",
+        "href": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/records/0038-s-bs-19-cycle-2-vs-blockrun-nano-client-0-9-0-rc-repo-build-.seal.json"
+      }
+    ]
   }
 ]
