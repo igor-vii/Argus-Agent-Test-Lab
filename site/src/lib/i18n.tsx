@@ -129,6 +129,15 @@ const en = {
     detailsLabel: "full beta terms",
     text: "Open beta — free until the beta window closes: checkout is switched off, no card, nothing to pay. Real-engine allowance: 3 welcome + 30 beta-pack runs per account; simulation stand 25 runs / 24 h. Simulation replays x402 scenario variants per the protocol spec without executing your agent: the same agent can produce different results across runs — by design, each run samples the scenario space. For deterministic real-money testing, book a $990 round. Every engine run starts with the canonical payment gate: fail it and the run is refunded (net 0) — you learn for free whether your payment layer stalls even against a well-behaved counterparty.",
   },
+  ecosystem: {
+    kicker: "ecosystem contribution",
+    title: "We helped write the x402 resource-server testing guide.",
+    text1: "Argus contributed a practical testing guide for x402 resource servers, now merged into the x402 Foundation's official documentation.",
+    text2: "The guide translates x402 v2 specification requirements into practical checks for payment acceptance, refusal semantics, error handling and settlement uncertainty.",
+    linkGuide: "Read the official guide",
+    linkPr: "View the merged contribution",
+    disclaimer: "Documentation contribution by Argus. This does not constitute an endorsement, certification or official validation of Argus by the x402 Foundation.",
+  },
   footer: {
     tagline: "Independent adversarial testing for AI agents that move money — and the rails they settle on. No vendor operates our stands.",
     chainHead: "chain head",
@@ -156,6 +165,8 @@ const en = {
     notes: {
       mcp: "MCP endpoint: console.argus-lab.tech/mcp",
       scope: "Engagements are governed by the written scope.",
+      upstream: "Upstream x402 ecosystem contribution: Argus contributed the resource-server testing guide merged into the official x402 Foundation documentation",
+      upstreamDate: ", December 16, 2026).",
     },
   },
 };
@@ -278,6 +289,15 @@ const ru: Dict = {
     detailsLabel: "полные условия беты",
     text: "Открытая бета — бесплатно, пока бета-окно не закроют: checkout выключен, карты нет, платить нечем. На аккаунте: 3 приветственных + 30 бета-пак прогонов реального движка; симулятор — 25 прогонов / 24 ч. Симуляция проигрывает варианты x402-сценариев по спецификации протокола и не запускает вашего агента: один и тот же агент может давать разные результаты от прогона к прогону — так задумано, каждый прогон сэмплирует пространство сценариев. Для детерминированной проверки с реальными деньгами — раунд за $990. Каждый прогон движка начинается с канонического платёжного гейта: не прошёл — прогон возвращается (net 0), бесплатно узнаёшь, хандрит ли платёжный слой даже с порядочным контрагентом.",
   },
+  ecosystem: {
+    kicker: "вклад в экосистему",
+    title: "Мы участвовали в написании гайда по тестированию x402 resource-серверов.",
+    text1: "Argus подготовил практический гайд по тестированию x402 resource-серверов — он принят в официальную документацию x402 Foundation.",
+    text2: "Гайд переводит требования спецификации x402 v2 в практические проверки: приём платежей, семантика отказов, обработка ошибок и неопределённость расчётов.",
+    linkGuide: "Официальный гайд",
+    linkPr: "Принятый вклад",
+    disclaimer: "Документационный вклад Argus. Это не является одобрением, сертификацией или официальной валидацией Argus со стороны x402 Foundation.",
+  },
   footer: {
     tagline: "Независимое адверсариальное тестирование ИИ-агентов, которые двигают деньги, — и рельсов, по которым они платят. Наши стенды не управляются вендорами.",
     chainHead: "голова цепи",
@@ -305,6 +325,8 @@ const ru: Dict = {
     notes: {
       mcp: "MCP-эндпоинт: console.argus-lab.tech/mcp",
       scope: "Заказы регулируются письменным scope.",
+      upstream: "Вклад в экосистему x402: практический гайд Argus по тестированию resource-серверов принят в официальную документацию x402 Foundation",
+      upstreamDate: ", 16 декабря 2026).",
     },
   },
 };
