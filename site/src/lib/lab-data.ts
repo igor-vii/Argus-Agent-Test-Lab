@@ -29,6 +29,13 @@ export const ONE_PAGER_PATH = "/argus-lab-onepager.pdf";
 /** Self-service console — separate Vercel project, subdomain of the same domain. */
 export const CONSOLE_URL = "https://console.argus-lab.tech";
 
+/** Upstream x402 ecosystem contribution — documentation-only PR, merged into the
+ *  x402 Foundation's official docs on 2026-12-16 (merge commit f024891c).
+ *  Facts verified against x402-foundation/x402 before shipping the copy. */
+export const X402_GUIDE_URL =
+  "https://github.com/x402-foundation/x402/blob/main/docs/guides/testing-your-x402-resource.mdx";
+export const X402_CONTRIBUTION_PR_URL = "https://github.com/x402-foundation/x402/pull/4391";
+
 export type Tone = "fail" | "hold" | "pass" | "observed" | "dx" | "info";
 
 export interface SealVerdict {

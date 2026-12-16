@@ -15,6 +15,8 @@ import {
   CASES,
   TAXONOMY,
   CONSOLE_URL,
+  X402_GUIDE_URL,
+  X402_CONTRIBUTION_PR_URL,
 } from "@/lib/lab-data";
 import { GitBranch, FileCheck2, FileDown, ExternalLink, Terminal, Mail, LayoutDashboard, Menu, X, ChevronDown } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -402,6 +404,47 @@ function ConsoleAnnounce() {
   );
 }
 
+/* --------------------------- ecosystem contribution --------------------------- */
+
+/* Upstream milestone: documentation contribution merged into the official x402
+ * Foundation docs (PR #4391, 2026-12-16, f024891c). A small standalone card —
+ * not a banner — between the product description and the public registry.
+ * Two plain text links; wording must never imply endorsement or certification. */
+function EcosystemContribution() {
+  const { t } = useLang();
+  return (
+    <section id="ecosystem" className="mx-auto max-w-6xl px-4 sm:px-6" aria-label="Ecosystem contribution">
+      <div className="max-w-3xl rounded-xl border border-al-line bg-al-panel px-5 py-5 sm:px-6">
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.25em] text-al-muted">{t.ecosystem.kicker}</p>
+        <h2 className="text-lg font-bold tracking-tight text-al-text sm:text-xl">{t.ecosystem.title}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-al-muted">{t.ecosystem.text1}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-al-muted">{t.ecosystem.text2}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a
+            href={X402_GUIDE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-mono text-xs text-al-text underline decoration-al-muted/40 underline-offset-4 transition-colors hover:decoration-al-text"
+          >
+            {t.ecosystem.linkGuide} <ExternalLink className="h-3 w-3" aria-hidden />
+          </a>
+          <a
+            href={X402_CONTRIBUTION_PR_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-mono text-xs text-al-text underline decoration-al-muted/40 underline-offset-4 transition-colors hover:decoration-al-text"
+          >
+            {t.ecosystem.linkPr} <ExternalLink className="h-3 w-3" aria-hidden />
+          </a>
+        </div>
+        <p className="mt-4 border-t border-al-line pt-3 font-mono text-[11px] leading-relaxed text-al-muted">
+          {t.ecosystem.disclaimer}
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------------------------- registry ---------------------------------- */
 
 function SectionHeading({ kicker, title, text }: { kicker: string; title: string; text: string }) {
@@ -729,6 +772,19 @@ function Footer() {
             <FooterLink href="https://registry.modelcontextprotocol.io" external>{t.footer.links.listingMcpRegistry}</FooterLink>
             <FooterLink href="https://glama.ai/mcp/connectors/io.github.igor-vii/argus-console" external>{t.footer.links.listingGlama}</FooterLink>
             <li className="pt-1 font-mono text-[11px] text-al-muted">{t.footer.links.infra}</li>
+            <li className="pt-1 font-mono text-[11px] leading-relaxed text-al-muted">
+              {t.footer.notes.upstream}
+              {" ("}
+              <a
+                href={X402_CONTRIBUTION_PR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-al-line underline-offset-4 transition-colors hover:text-al-text"
+              >
+                PR #4391
+              </a>
+              {t.footer.notes.upstreamDate}
+            </li>
           </FooterCol>
           <FooterCol title={t.footer.cols.legal}>
             <FooterLink href="/terms">{t.footer.links.terms}</FooterLink>
@@ -901,6 +957,7 @@ function LandingShell({ latest }: { latest: ReactNode }) {
       <main>
         <ConsoleAnnounce />
         <Hero />
+        <EcosystemContribution />
         <RegistrySection latest={latest} />
         <MethodSection />
         <CasesSection />
