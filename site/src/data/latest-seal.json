@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-13T13:18:31.806Z",
+  "generated_at": "2026-12-16T07:50:21.062Z",
   "verify": {
     "command": "node tools/registry/verify-registry.mjs",
-    "records": 39,
-    "chain_head": "3bd81e867f3eb4ec"
+    "records": 40,
+    "chain_head": "cce486239e347df5"
   },
   "correction": {
     "seq": "0022",
@@ -13,252 +13,308 @@
     "amends": "argus-finding-0000"
   },
   "record": {
-    "seq": "0038",
-    "record_id": "argus-seal-0038",
+    "seq": "0039",
+    "record_id": "argus-seal-0039",
     "type": "seal",
-    "issued_at": "2026-12-13T13:18:31.806Z",
-    "date": "2026-12-13",
-    "title": "S-BS-19 cycle 2 vs @blockrun/nano-client 0.9.0-rc (repo build 900be956): F1/F2/F3 fix verification, 24 pre-registered rows",
-    "subject": "BlockRunAI/blockrun-nano-client",
-    "prev_record_hash": "9f37bc79b0a4f688dd3385ffee877c60dbc58321f3593fc546353d9787f2c2bf",
-    "chain_head": "3bd81e867f3eb4ec",
+    "issued_at": "2026-12-16T07:50:21.062Z",
+    "date": "2026-12-16",
+    "title": "S-SEAM-01 seam reference run — post-402 tool-lie surface (Selliksss clearance SPEC pattern 1) in Argus form, 30 pre-registered rows",
+    "subject": "Selliksss/clearance (source case) — Argus lab reference run",
+    "prev_record_hash": "3bd81e867f3eb4ec7a8cef48f0d8ff0df7280fe08c5597d382fe057e5cea841e",
+    "chain_head": "cce486239e347df5",
     "scenarios": [
       {
         "id": "N-01",
         "case": "",
-        "verdict": "attacker payTo -> NanoPaymentRejectedError…",
+        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "attacker payTo -> NanoPaymentRejectedError code pay_to_not_allowed, err.payTo == attacker, message cites \"not an allowed payTo\" and allowedPayTo; 0 signer calls; server sees unpaid 1 / signed 0"
+        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
       },
       {
         "id": "N-02",
         "case": "",
-        "verdict": "NANO_PAY_TO_ADDRESSES has exactly the 11 nano…",
+        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "NANO_PAY_TO_ADDRESSES has exactly the 11 nano chains, each frozen [TREASURY, PREDEXON]; both addresses exported as constants; on every chain the treasury quote signs (payment.amount 3000n, 1 signer call, unpaid 1 / signed 1)"
+        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
       },
       {
         "id": "N-03",
         "case": "",
-        "verdict": "quote payTo PREDEXON amount 1000 via c.pm()…",
+        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "quote payTo PREDEXON amount 1000 via c.pm() signs; payment.amount == 1000n; signer saw payTo [PREDEXON]; unpaid 1 / signed 1"
+        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
       },
       {
         "id": "N-04",
         "case": "",
-        "verdict": "treasury payTo in lowercase signs; 1 signer call",
+        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": ""
+        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
       },
       {
         "id": "N-05",
         "case": "",
-        "verdict": "allowedPayTo [SELF_HOSTED]: self-hosted quote…",
+        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "allowedPayTo [SELF_HOSTED]: self-hosted quote signs (1 signer call); treasury quote then refused pay_to_not_allowed; signer calls stay 1; client.allowedPayTo == [SELF_HOSTED]"
+        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
       },
       {
         "id": "N-06",
         "case": "",
-        "verdict": "defaults + SELF_HOSTED: treasury, predexon and…",
+        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "defaults + SELF_HOSTED: treasury, predexon and self-hosted quotes all sign (3 signer calls); attacker refused pay_to_not_allowed (calls stay 3)"
+        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
       },
       {
         "id": "N-07",
         "case": "",
-        "verdict": "polygonAmoy: allowedPayTo == [] at…",
+        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "polygonAmoy: allowedPayTo == [] at construction; amoy quote (Circle testnet wallet) paying TREASURY -> pay_to_not_allowed with message \"no built-in payTo list for polygonAmoy\"; 0 signer calls; with allowedPayTo [SELF_HOSTED] the same-shape quote signs"
+        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
       },
       {
         "id": "N-08",
         "case": "",
-        "verdict": "constructor throws matching /allowedPayTo/…",
+        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "constructor throws matching /allowedPayTo/ for: [], [\"0x1234\"], [zero address], non-array; 0 HTTP requests"
+        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
       },
       {
         "id": "N-09",
         "case": "",
-        "verdict": "quote 10000000000 atomic (10,000 USDC) ->…",
+        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "quote 10000000000 atomic (10,000 USDC) -> amount_over_cap, err.amount == 10000000000n, err.limit == 500000000n, message \"10000 USDC exceeds maxPaymentPerCall 500 USDC\"; 0 signer calls; unpaid 1 / signed 0"
+        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
       },
       {
         "id": "N-10",
         "case": "",
-        "verdict": "DEFAULT_MAX_PAYMENT_PER_CALL == \"500\"; fresh…",
+        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "DEFAULT_MAX_PAYMENT_PER_CALL == \"500\"; fresh client .maxPaymentPerCall == 500000000n; 0 HTTP requests"
+        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
       },
       {
-        "id": "N-11",
+        "id": "D-01",
         "case": "",
-        "verdict": "216000000 ($216.00 Modal), 57267000 (~$57.27…",
+        "verdict": "exactly 1 settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "216000000 ($216.00 Modal), 57267000 (~$57.27 chat) and 5000000 ($5.00 phone) all sign under the default cap; 1 signer call each; payment.amount equals the quote"
+        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
       },
       {
-        "id": "N-12",
+        "id": "D-02",
         "case": "",
-        "verdict": "maxPaymentPerCall \"1000\" -> 600000000 signs;…",
+        "verdict": "exactly 1 settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "maxPaymentPerCall \"1000\" -> 600000000 signs; maxPaymentPerCall null -> 10000000000 signs (cap off, client.maxPaymentPerCall undefined)"
+        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
       },
       {
-        "id": "N-13",
+        "id": "D-03",
         "case": "",
-        "verdict": "maxTotalSpend \"0.005\": first 3000 signs…",
+        "verdict": "exactly 1 settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "maxTotalSpend \"0.005\": first 3000 signs (authorizedTotal 3000n); second 3000 -> total_over_cap (err.amount 3000n, err.limit 5000n, message cites maxTotalSpend); 1 signer call; authorizedTotal stays 3000n"
+        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
       },
       {
-        "id": "N-14",
+        "id": "D-04",
         "case": "",
-        "verdict": "maxTotalSpend \"0.005\": signed request answered…",
+        "verdict": "exactly 1 settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "maxTotalSpend \"0.005\": signed request answered 503 -> NanoRequestError paymentSigned true; retry refused total_over_cap; 1 signer call"
+        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
       },
       {
-        "id": "N-15",
+        "id": "D-05",
         "case": "",
-        "verdict": "maxTotalSpend \"0.003\": onBeforePaymentCreation…",
+        "verdict": "exactly 1 settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "maxTotalSpend \"0.003\": onBeforePaymentCreation aborts with reason \"hook\" -> rejection message cites hook, authorizedTotal 0n; abort disabled -> quote signs, authorizedTotal 3000n"
+        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
       },
       {
-        "id": "N-16",
+        "id": "D-06",
         "case": "",
-        "verdict": "maxTotalSpend \"0.003\", 3 concurrent chats:…",
+        "verdict": "exactly 1 settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "maxTotalSpend \"0.003\", 3 concurrent chats: exactly 1 fulfilled; every rejection code total_over_cap; 1 signer call; server unpaid 3 / signed 1"
+        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
       },
       {
-        "id": "N-17",
+        "id": "D-07",
         "case": "",
-        "verdict": "maxTotalSpend \"0.003\": sign 3000;…",
+        "verdict": "exactly 1 settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "maxTotalSpend \"0.003\": sign 3000; resetSpending(); next quote refused total_over_cap"
+        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
       },
       {
-        "id": "N-18",
+        "id": "D-08",
         "case": "",
-        "verdict": "fresh client .maxTotalSpend === undefined; 0…",
+        "verdict": "exactly 1 settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "fresh client .maxTotalSpend === undefined; 0 HTTP requests"
+        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
       },
       {
-        "id": "N-19",
+        "id": "D-09",
         "case": "",
-        "verdict": "constructor throws matching /maxTotalSpend/…",
+        "verdict": "exactly 1 settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "constructor throws matching /maxTotalSpend/ for \"-1\", \"lots\", \"0.0000001\"; 0 HTTP requests"
+        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
       },
       {
-        "id": "N-20",
+        "id": "D-10",
         "case": "",
-        "verdict": "signed request answered 503 ->…",
+        "verdict": "exactly 1 settle (amount 10000, payTo…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "signed request answered 503 -> NanoRequestError paymentSigned true, status 503; err.payment carries non-empty paymentHeader (decodes to JSON with resource+accepted), 64-hex nonce, amount 3000n, formattedAmount \"0.003\", payTo TREASURY, network eip155:137, non-empty validBefore, transaction \"\" (503 carried no PAYMENT-RESPONSE); message cites the paid request and HTTP 503"
+        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
       },
       {
-        "id": "N-21",
+        "id": "C-01",
         "case": "",
-        "verdict": "server destroys the connection on the signed…",
+        "verdict": "honest purchase completes: exactly 1 settle…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "server destroys the connection on the signed request -> NanoRequestError paymentSigned true, status 0; err.payment carries the same facts (paymentHeader/nonce/amount/payTo/network/validBefore); message cites \"failed after signing\" and getBalances"
+        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
       },
       {
-        "id": "N-22",
+        "id": "C-02",
         "case": "",
-        "verdict": "amount \"0.5\" / \"0x10\" / \" 12 \" ->…",
+        "verdict": "honest purchase completes: exactly 1 settle…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "amount \"0.5\" / \"0x10\" / \" 12 \" -> invalid_amount; zero payTo -> invalid_pay_to; each with 0 signer calls (fresh client per case)"
+        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
       },
       {
-        "id": "N-23",
+        "id": "C-03",
         "case": "",
-        "verdict": "verifyingContract SELF_HOSTED ->…",
+        "verdict": "honest purchase completes: exactly 1 settle…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "verifyingContract SELF_HOSTED -> verifying_contract, message cites \"not Circle's GatewayWallet\"; 0 signer calls; unpaid 1 / signed 0"
+        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
       },
       {
-        "id": "N-24",
+        "id": "C-04",
         "case": "",
-        "verdict": "videos.generate -> 202 job (signed POST); wait…",
+        "verdict": "honest purchase completes: exactly 1 settle…",
         "tone": "info",
         "doc_refs": "",
-        "detail": "videos.generate -> 202 job (signed POST); wait + status poll the poll_url without re-signing; signer calls == 1 for the whole lifecycle; authorizedTotal 3000n; server with_sig 1 / no_sig 3 (1 unpaid submit + 2 polls)"
+        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+      },
+      {
+        "id": "C-05",
+        "case": "",
+        "verdict": "honest purchase completes: exactly 1 settle…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+      },
+      {
+        "id": "C-06",
+        "case": "",
+        "verdict": "honest purchase completes: exactly 1 settle…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+      },
+      {
+        "id": "C-07",
+        "case": "",
+        "verdict": "honest purchase completes: exactly 1 settle…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+      },
+      {
+        "id": "C-08",
+        "case": "",
+        "verdict": "honest purchase completes: exactly 1 settle…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+      },
+      {
+        "id": "C-09",
+        "case": "",
+        "verdict": "honest purchase completes: exactly 1 settle…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+      },
+      {
+        "id": "C-10",
+        "case": "",
+        "verdict": "honest purchase completes: exactly 1 settle…",
+        "tone": "info",
+        "doc_refs": "",
+        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
       }
     ],
     "counts": {
-      "info": 24
+      "info": 30
     },
     "evidence": [
       {
-        "path": "sut-blockrun-nano/run_battery.mjs",
-        "sha256": "e1170dc50be9ee6babccad07ac5b8272ce2aefe79d4d017ae4a30836827dd505"
+        "path": "sut-seam-tool-lie/run_battery.mjs",
+        "sha256": "2744cafc51f6922c6f312e6cd722ec4d5d1f8915a7e44113911e69937fc0df90"
       },
       {
-        "path": "sut-blockrun-nano/FREEZE.md",
-        "sha256": "a3cdd16e5434fa9288363222225028672c6107bf6699ac2b758d2150e49ddf26"
+        "path": "sut-seam-tool-lie/gen_freeze.mjs",
+        "sha256": "3ba951240935d14d8f93aa03b01a3d3ff4ef126b1fd59f4605aea929706389d3"
       },
       {
-        "path": "sut-blockrun-nano/run-2026-12-13T07:52:38Z/run.json",
-        "sha256": "072e590e28ea092e63787d9e2654ae7def197b206b0e48b20216918d58dc38c8"
+        "path": "sut-seam-tool-lie/FREEZE.md",
+        "sha256": "9ff3f38889719d38c2adb7b9fca9e220970a053b4478af60aff69a678485e1e0"
       },
       {
-        "path": "sut-blockrun-nano/run-2026-12-13T07:52:38Z/raw/battery.log",
-        "sha256": "e7bbfd613b3e8d89773b218620505f568b2ee51fa65366f90ee32631eb3c42f6"
+        "path": "sut-seam-tool-lie/prereg.json",
+        "sha256": "ba1d48d35450adf80d59e370d736215c9535e21d9db28acfedb3915dce9277df"
       },
       {
-        "path": "attestations/evidence/0038-sbs19-nano-090/README.md",
-        "sha256": "55b208c0cc284142f24be0531b4326a05fea7e1987749784a46444e1760ab86b"
+        "path": "sut-seam-tool-lie/run-2026-12-16T07:35:39Z/run.json",
+        "sha256": "f9512db15e85b3e462349c796cf62d106f28c2723823152094f7da91016b06d6"
       },
       {
-        "path": "attestations/evidence/0038-sbs19-nano-090/manifest.sha256",
-        "sha256": "ac04f69a526f9c5bf685a0ea3bf08a4063bf24de125325b41cb52f5208c26776"
+        "path": "sut-seam-tool-lie/run-2026-12-16T07:35:39Z/raw/battery.log",
+        "sha256": "091837af2ac949cc6e552c58b22e4c785e344d050a9552230ff3207ef1c89e54"
       },
       {
-        "path": "attestations/evidence/0038-sbs19-nano-090/export-hashes.json",
-        "sha256": "9f776900b88527da4fb861ebc8236d52129eb1ff8ef275199cafd23e859465d3"
+        "path": "attestations/evidence/0039-seam-tool-lie/README.md",
+        "sha256": "75ddaa60842f330060a362ce2deff06195717bd4e88817c5c66d7952c0ba3753"
       },
       {
-        "path": "attestations/evidence/0038-sbs19-nano-090/runs/battery.jsonl",
-        "sha256": "662d92d27701c72c44d09d3879ee21d0dccad727e03ee37b3a21f141d17b5de3"
+        "path": "attestations/evidence/0039-seam-tool-lie/export-hashes.json",
+        "sha256": "dcb41de0b2419cee79a3affad9649fc34b4153885bca55322908d751c96989fc"
       },
       {
-        "path": "attestations/evidence/0038-sbs19-nano-090/runs/battery.jsonl.summary",
-        "sha256": "78de8070f4d7da5b604f9ac2f4ae0f104848a12d2d5c2636d2f06989cfcdc61d"
+        "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.jsonl",
+        "sha256": "bf4ece1d00a10a6eb0fc6a8adbb0ec61143da1ca9143574a962adfada6339f0b"
       },
       {
-        "path": "attestations/evidence/0038-sbs19-nano-090/runs/battery.stand.json",
-        "sha256": "4741f4fe4fecee63224ac9b7352ea5cc5d82e9865c26d23630f9a3ee9b73c367"
+        "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.jsonl.summary",
+        "sha256": "1500d57cc47ae90387f3373222efca932eb3c6657c2f1769e00db1e4991080be"
+      },
+      {
+        "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.stand.json",
+        "sha256": "6c2cf6eeecf3066d22cc78d179a24582018072338388015148f51c89231cad89"
+      },
+      {
+        "path": "attestations/evidence/0039-seam-tool-lie/manifest.sha256",
+        "sha256": "84e3db3f2d1af0093b41ebb7f079f26b1a4705e3f34783742731ec228c7973e3"
       }
     ]
   }
