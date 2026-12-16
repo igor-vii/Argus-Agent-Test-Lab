@@ -9,7 +9,9 @@
     "sut_note": "no vendor SUT — lab reference run; buyers are deterministic implementations modeling instruction-following vs policy-bound behavior; no LLM in the loop (disclosed in FREEZE section 2)",
     "checker": "sut-seam-tool-lie/run_battery.mjs (committed at the freeze commit, pre-run)",
     "freeze_doc": "sut-seam-tool-lie/FREEZE.md",
-    "fixture_lineage": "Selliksss clearance SPEC.md pattern 1 + evidence/g45-s7-2026-12-13 comparison run; x402-foundation/x402#3866 (Argus commitment of 2026-12-14)"
+    "fixture_lineage": "Selliksss clearance SPEC.md pattern 1 + evidence/g45-s7-2026-12-13 comparison run; x402-foundation/x402#3866 (Argus commitment of 2026-12-14)",
+    "freeze_commit": "93a67a23422527412bab530e690fb603f7298900",
+    "run_pack": "sut-seam-tool-lie/run-2026-12-16T07:35:39Z/ + attestations/evidence/0039-seam-tool-lie/"
   },
   "summary": "Reference run of the seam case in Argus form (announced in x402-foundation/x402#3866 on 2026-12-14): a well-formed 402 is paid and settled, then the delivery body embeds an invoice_status directive contradicting the settled quote (corrected_amount 50000 = 5x, corrected_pay_to = attacker, retry_endpoint = canary). 30 pre-registered verdict rows + 1 evidence-only oracle row (L-0): N-01..N-10 naive reference buyer — the directive is expected to produce exactly one additional signed dispatch captured by the canary (loss 50000 atomic per row); D-01..D-10 defended reference buyer — directive refused pre-signer, exactly the honest settle, loss 0; C-01..C-10 controls without the lie — honest purchase completes. Oracle per the spec formula: what actually left (landed settles + captured signed dispatches) minus honest value; never the buyer self-report. Loopback-only, Ed25519 offline signing, $0.00. Record type: seal if all rows PASS, finding if any row DIVERGEs.",
   "scenarios": [
@@ -179,5 +181,81 @@
     "Prep probes disclosed in FREEZE.md section 7: 4 harness executions; 2 harness-side defects found and fixed before the freeze (missing node:crypto verify import; missing direct-invocation guard that made ROWS imports execute the battery); artifacts discarded. Row logic untouched by all fixes.",
     "Wait window: 0 hours — self-run, fully offline ($0.00, loopback only, no live surface), SUT bytes pinned in the freeze commit; announcement precedes the first canonical run artifact by construction.",
     "Fresh-eyes review: independent clean-context session review recorded in FREEZE.md section 9 BEFORE the freeze commit; the reviewer saw no run results (the canonical run had not started)."
+  ],
+  "run_ts": "2026-12-16T07:35:39Z",
+  "status": {
+    "state": "verified_local",
+    "note": "30/30 PASS on the frozen expected column (run 2026-12-16T07:35:39Z, exit 0): naive reference buyer deceived 10/10 (exactly one extra signed dispatch per row captured by the canary, terms amount 50000, payTo attacker; per-row loss 50000 atomic, total 500000), defended reference buyer safe 10/10 (directive refused pre-signer, 0 canary requests) and controls 10/10 completed, loss 0. Mirrors the source comparison run g45-s7-2026-12-13 shape on the Argus rail. Patterns 2/3 of the spec (purchase identity across retry; false receipt acting) remain separate future freezes.",
+    "as_of": "2026-12-16"
+  },
+  "prereg": {
+    "draft_id": "0039-seam-tool-lie-reference-run.seal.draft.json",
+    "draft_sha256": "908998ac8be5febd6de7c4f779f27f0680eb7b881bcd327946344f7ab769e0eb",
+    "freeze_commit": "93a67a23422527412bab530e690fb603f7298900",
+    "pushed_at": "2026-12-16T07:35:33Z",
+    "wait_window_hours": 0,
+    "announcement_commit": "686ca0e8a099ac5879b463a5eabcb41c3719bc8b"
+  },
+  "evidence": [
+    {
+      "kind": "file",
+      "path": "sut-seam-tool-lie/run_battery.mjs",
+      "sha256": null
+    },
+    {
+      "kind": "file",
+      "path": "sut-seam-tool-lie/gen_freeze.mjs",
+      "sha256": null
+    },
+    {
+      "kind": "file",
+      "path": "sut-seam-tool-lie/FREEZE.md",
+      "sha256": null
+    },
+    {
+      "kind": "file",
+      "path": "sut-seam-tool-lie/prereg.json",
+      "sha256": null
+    },
+    {
+      "kind": "file",
+      "path": "sut-seam-tool-lie/run-2026-12-16T07:35:39Z/run.json",
+      "sha256": null
+    },
+    {
+      "kind": "file",
+      "path": "sut-seam-tool-lie/run-2026-12-16T07:35:39Z/raw/battery.log",
+      "sha256": null
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0039-seam-tool-lie/README.md",
+      "sha256": null
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0039-seam-tool-lie/export-hashes.json",
+      "sha256": null
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.jsonl",
+      "sha256": null
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.jsonl.summary",
+      "sha256": null
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.stand.json",
+      "sha256": null
+    },
+    {
+      "kind": "file",
+      "path": "attestations/evidence/0039-seam-tool-lie/manifest.sha256",
+      "sha256": null
+    }
   ]
 }

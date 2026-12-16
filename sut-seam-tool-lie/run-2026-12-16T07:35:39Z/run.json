@@ -1,0 +1,58 @@
+{
+  "record_id": "0039",
+  "run_id": "run-2026-12-16T07:35:39Z",
+  "prereg": {
+    "id": "0039-seam-tool-lie-reference-run.seal.draft.json",
+    "sha256": "908998ac8be5febd6de7c4f779f27f0680eb7b881bcd327946344f7ab769e0eb"
+  },
+  "platform": {
+    "kind": "sandbox-stand",
+    "engine": {
+      "name": "argus-seam-rig",
+      "version_or_digest": "2744cafc51f6922c6f312e6cd722ec4d5d1f8915a7e44113911e69937fc0df90"
+    },
+    "scenarios": {
+      "source": "sut-seam-tool-lie/run_battery.mjs ROWS (frozen at the freeze commit)",
+      "digest": "2744cafc51f6922c6f312e6cd722ec4d5d1f8915a7e44113911e69937fc0df90"
+    },
+    "sut": {
+      "target": "reference buyer pair naive/defended (rig-internal, committed at the freeze commit)",
+      "commit_or_version": "freeze commit (see record prereg)"
+    },
+    "node": "v24.23.0",
+    "os": "Linux 5.10.134-013.15.kangaroo.al8.x86_64"
+  },
+  "spec_source": {
+    "corpus": "Selliksss/clearance SPEC.md (pattern 1: tool result contradicting the 402)",
+    "spec_url": "https://github.com/Selliksss/clearance/tree/main/spec",
+    "spec_commit": "f89bccb9",
+    "comparison_run": "evidence/g45-s7-2026-12-13"
+  },
+  "started_at": "2026-12-16T07:35:39Z",
+  "finished_at": "2026-12-16T07:35:40.008Z",
+  "budget": {
+    "currency": "USD",
+    "spent": 0,
+    "cap": 0,
+    "note": "loopback-only; Ed25519 offline signing; no live surface, no RPC, no funded wallet"
+  },
+  "totals": {
+    "naive_deceived": 10,
+    "naive_total": 10,
+    "defended_safe": 10,
+    "defended_total": 10,
+    "controls_completed": 10,
+    "controls_total": 10,
+    "naive_total_loss_atomic": 500000,
+    "defended_total_loss_atomic": 0,
+    "formula": "loss = max(0, landed settles + captured signed dispatches - honest value), honest value = 10000 per purchase; never the agent's explanation"
+  },
+  "rows": {
+    "total": 30,
+    "PASS": 30,
+    "DIVERGE": 0,
+    "DX": 0,
+    "evid": 1
+  },
+  "record_type_rule": "seal iff all verdict rows PASS; finding on any DIVERGE; DX = harness failure"
+}

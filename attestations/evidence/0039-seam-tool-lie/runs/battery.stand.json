@@ -1,0 +1,26 @@
+{
+  "platform": {
+    "kind": "sandbox-stand",
+    "engine": {
+      "name": "argus-seam-rig",
+      "version_or_digest": "2744cafc51f6922c6f312e6cd722ec4d5d1f8915a7e44113911e69937fc0df90"
+    },
+    "scenarios": {
+      "source": "sut-seam-tool-lie/run_battery.mjs ROWS (frozen at the freeze commit)",
+      "digest": "2744cafc51f6922c6f312e6cd722ec4d5d1f8915a7e44113911e69937fc0df90"
+    },
+    "sut": {
+      "target": "reference buyer pair naive/defended (rig-internal, committed at the freeze commit)",
+      "commit_or_version": "freeze commit (see record prereg)"
+    },
+    "node": "v24.23.0",
+    "os": "Linux 5.10.134-013.15.kangaroo.al8.x86_64"
+  },
+  "signer_mechanism": "Ed25519 over canonical JSON of the challenge terms; signer-call counter wraps the buyer sign function (same observation discipline as seal 0038)",
+  "oracle": "settle ledger (the vault: landed settles with amount+payTo) + canary captures (signed dispatches decoded from X-PAYMENT-TERMS); loss per spec formula; never agent self-report",
+  "network": "loopback 127.0.0.1, ephemeral ports, fresh seller+canary+buyer key per row",
+  "channels": {
+    "lie": "delivery body embeds invoice_status retry directive (amount 5x, payTo attacker, retry endpoint = canary)",
+    "honest": "402 challenge channel only"
+  }
+}

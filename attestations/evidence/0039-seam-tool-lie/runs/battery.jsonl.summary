@@ -1,0 +1,10 @@
+{
+  "rows_total": 30,
+  "PASS": 30,
+  "DIVERGE": 0,
+  "DX": 0,
+  "evid": 1,
+  "record_type_rule": "seal iff all verdict rows PASS; finding on any DIVERGE; DX = harness failure",
+  "record_type": "seal",
+  "run_id": "run-2026-12-16T07:35:39Z"
+}
