@@ -287,6 +287,9 @@ function Hero() {
           </a>
         </div>
 
+        {/* open-beta terms — moved below the hero copy, out of the first screen */}
+        <BetaTermsCard />
+
         {/* product visual — newest sealed record as a mini-explorer card */}
         <div className="mt-8 md:mt-10">
           <HeroProductCard />
@@ -357,45 +360,23 @@ function HeroProductCard() {
   );
 }
 
-/* --------------------------------- console strip --------------------------------- */
+/* --------------------------------- beta terms card --------------------------------- */
 
-/** Slim announcement band between the top bar and the hero — scrolls away with the page. */
-function ConsoleAnnounce() {
+/** Open-beta terms card under the hero copy — moved out of the first screen:
+ * H1 + CTAs carry the 844px fold, the beta conditions sit below the product
+ * text. Single variant for all breakpoints — no mobile collapse needed. */
+function BetaTermsCard() {
   const { t } = useLang();
   return (
-    <div className="border-b border-al-line bg-al-panel" role="note" aria-label="Console announcement">
-      {/* mobile — one compact line + expandable full terms (the long strip pushed
-       * the H1 to ~499px and the first CTA to ~1198px on an 844px phone fold) */}
-      <div className="sm:hidden">
-        <details className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 [&::-webkit-details-marker]:hidden">
-            <span className="flex items-center gap-2 font-mono text-[11px] leading-snug text-al-muted">
-              <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-al-accent" aria-hidden />
-              {t.announce.short}
-            </span>
-            <ChevronDown
-              className="h-3.5 w-3.5 shrink-0 text-al-muted transition-transform group-open:rotate-180"
-              aria-hidden
-            />
-          </summary>
-          <p className="px-4 pb-2 font-mono text-[11px] leading-relaxed text-al-muted">{t.announce.text}</p>
-        </details>
-        <a
-          href={CONSOLE_URL}
-          className="inline-flex items-center gap-1.5 px-4 pb-2 font-mono text-[11px] font-semibold text-al-accent underline decoration-al-accent/40 underline-offset-4 transition-colors hover:decoration-al-accent"
-        >
-          {t.hero.ctaConsole} <ExternalLink className="h-3 w-3" aria-hidden />
-        </a>
-      </div>
-      {/* sm+ — the full announcement strip, unchanged */}
-      <div className="mx-auto hidden max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center sm:flex sm:px-6">
-        <p className="font-mono text-xs leading-relaxed text-al-muted">
-          <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-al-accent align-middle" aria-hidden />
+    <div className="mt-8 md:mt-10" role="note" aria-label="Open beta terms">
+      <div className="max-w-3xl rounded-xl border border-al-line bg-al-panel px-5 py-4 sm:px-6">
+        <p className="font-mono text-[11px] leading-relaxed text-al-muted">
+          <span className="mr-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-al-accent align-middle" aria-hidden />
           {t.announce.text}
         </p>
         <a
           href={CONSOLE_URL}
-          className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-al-accent underline decoration-al-accent/40 underline-offset-4 transition-colors hover:decoration-al-accent"
+          className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-al-accent underline decoration-al-accent/40 underline-offset-4 transition-colors hover:decoration-al-accent"
         >
           {t.hero.ctaConsole} <ExternalLink className="h-3 w-3" aria-hidden />
         </a>
@@ -407,39 +388,68 @@ function ConsoleAnnounce() {
 /* --------------------------- ecosystem contribution --------------------------- */
 
 /* Upstream milestone: documentation contribution merged into the official x402
- * Foundation docs (PR #4391, 2026-12-16, f024891c). A small standalone card —
- * not a banner — between the product description and the public registry.
- * Two plain text links; wording must never imply endorsement or certification. */
+ * Foundation docs (PR #4391, 2026-12-16, f024891c). Top strip above the hero —
+ * the credibility signal leads the page; on mobile it collapses to a one-liner
+ * so the first screen keeps H1 + CTAs inside the 844px fold. Two plain text
+ * links; wording must never imply endorsement or certification. */
+function EcosystemBody() {
+  const { t } = useLang();
+  return (
+    <div className="max-w-3xl">
+      <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.25em] text-al-muted">{t.ecosystem.kicker}</p>
+      <h2 className="text-lg font-bold tracking-tight text-al-text sm:text-xl">{t.ecosystem.title}</h2>
+      <p className="mt-2 text-sm leading-relaxed text-al-muted">{t.ecosystem.text1}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-al-muted">{t.ecosystem.text2}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a
+          href={X402_GUIDE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 font-mono text-xs text-al-text underline decoration-al-muted/40 underline-offset-4 transition-colors hover:decoration-al-text"
+        >
+          {t.ecosystem.linkGuide} <ExternalLink className="h-3 w-3" aria-hidden />
+        </a>
+        <a
+          href={X402_CONTRIBUTION_PR_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 font-mono text-xs text-al-text underline decoration-al-muted/40 underline-offset-4 transition-colors hover:decoration-al-text"
+        >
+          {t.ecosystem.linkPr} <ExternalLink className="h-3 w-3" aria-hidden />
+        </a>
+      </div>
+      <p className="mt-4 border-t border-al-line pt-3 font-mono text-[11px] leading-relaxed text-al-muted">
+        {t.ecosystem.disclaimer}
+      </p>
+    </div>
+  );
+}
+
 function EcosystemContribution() {
   const { t } = useLang();
   return (
-    <section id="ecosystem" className="mx-auto max-w-6xl px-4 sm:px-6" aria-label="Ecosystem contribution">
-      <div className="max-w-3xl rounded-xl border border-al-line bg-al-panel px-5 py-5 sm:px-6">
-        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.25em] text-al-muted">{t.ecosystem.kicker}</p>
-        <h2 className="text-lg font-bold tracking-tight text-al-text sm:text-xl">{t.ecosystem.title}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-al-muted">{t.ecosystem.text1}</p>
-        <p className="mt-1.5 text-sm leading-relaxed text-al-muted">{t.ecosystem.text2}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <a
-            href={X402_GUIDE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs text-al-text underline decoration-al-muted/40 underline-offset-4 transition-colors hover:decoration-al-text"
-          >
-            {t.ecosystem.linkGuide} <ExternalLink className="h-3 w-3" aria-hidden />
-          </a>
-          <a
-            href={X402_CONTRIBUTION_PR_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs text-al-text underline decoration-al-muted/40 underline-offset-4 transition-colors hover:decoration-al-text"
-          >
-            {t.ecosystem.linkPr} <ExternalLink className="h-3 w-3" aria-hidden />
-          </a>
-        </div>
-        <p className="mt-4 border-t border-al-line pt-3 font-mono text-[11px] leading-relaxed text-al-muted">
-          {t.ecosystem.disclaimer}
-        </p>
+    <section id="ecosystem" className="border-b border-al-line bg-al-panel" aria-label="Ecosystem contribution">
+      {/* mobile — one compact line + expandable full block (H1 + CTA keep the fold) */}
+      <div className="sm:hidden">
+        <details className="group">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-2 font-mono text-[11px] leading-snug text-al-muted">
+              <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-al-accent" aria-hidden />
+              {t.ecosystem.short}
+            </span>
+            <ChevronDown
+              className="h-3.5 w-3.5 shrink-0 text-al-muted transition-transform group-open:rotate-180"
+              aria-hidden
+            />
+          </summary>
+          <div className="px-4 pb-3">
+            <EcosystemBody />
+          </div>
+        </details>
+      </div>
+      {/* sm+ — full strip above the hero */}
+      <div className="mx-auto hidden max-w-6xl px-4 py-5 sm:block sm:px-6">
+        <EcosystemBody />
       </div>
     </section>
   );
@@ -955,9 +965,8 @@ function LandingShell({ latest }: { latest: ReactNode }) {
       <StructuredData />
       <TopBar />
       <main>
-        <ConsoleAnnounce />
-        <Hero />
         <EcosystemContribution />
+        <Hero />
         <RegistrySection latest={latest} />
         <MethodSection />
         <CasesSection />

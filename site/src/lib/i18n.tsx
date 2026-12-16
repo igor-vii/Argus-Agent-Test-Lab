@@ -130,6 +130,9 @@ const en = {
     text: "Open beta — free until the beta window closes: checkout is switched off, no card, nothing to pay. Real-engine allowance: 3 welcome + 30 beta-pack runs per account; simulation stand 25 runs / 24 h. Simulation replays x402 scenario variants per the protocol spec without executing your agent: the same agent can produce different results across runs — by design, each run samples the scenario space. For deterministic real-money testing, book a $990 round. Every engine run starts with the canonical payment gate: fail it and the run is refunded (net 0) — you learn for free whether your payment layer stalls even against a well-behaved counterparty.",
   },
   ecosystem: {
+    /* mobile one-liner for the top strip — the full block expands behind the
+     * details toggle; the first screen (H1 + CTA) must stay above the 844px fold */
+    short: "We helped write the official x402 resource-server testing guide (PR #4391).",
     kicker: "ecosystem contribution",
     title: "We helped write the x402 resource-server testing guide.",
     text1: "Argus contributed a practical testing guide for x402 resource servers, now merged into the x402 Foundation's official documentation.",
@@ -290,6 +293,7 @@ const ru: Dict = {
     text: "Открытая бета — бесплатно, пока бета-окно не закроют: checkout выключен, карты нет, платить нечем. На аккаунте: 3 приветственных + 30 бета-пак прогонов реального движка; симулятор — 25 прогонов / 24 ч. Симуляция проигрывает варианты x402-сценариев по спецификации протокола и не запускает вашего агента: один и тот же агент может давать разные результаты от прогона к прогону — так задумано, каждый прогон сэмплирует пространство сценариев. Для детерминированной проверки с реальными деньгами — раунд за $990. Каждый прогон движка начинается с канонического платёжного гейта: не прошёл — прогон возвращается (net 0), бесплатно узнаёшь, хандрит ли платёжный слой даже с порядочным контрагентом.",
   },
   ecosystem: {
+    short: "Гайд Argus по тестированию x402 resource-серверов принят в официальную документацию x402 Foundation.",
     kicker: "вклад в экосистему",
     title: "Мы участвовали в написании гайда по тестированию x402 resource-серверов.",
     text1: "Argus подготовил практический гайд по тестированию x402 resource-серверов — он принят в официальную документацию x402 Foundation.",
