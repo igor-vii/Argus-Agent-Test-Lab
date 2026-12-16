@@ -395,11 +395,18 @@ function BetaTermsCard() {
 function EcosystemBody() {
   const { t } = useLang();
   return (
-    <div className="max-w-3xl">
+    <div>
       <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.25em] text-al-muted">{t.ecosystem.kicker}</p>
-      <h2 className="text-lg font-bold tracking-tight text-al-text sm:text-xl">{t.ecosystem.title}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-al-muted">{t.ecosystem.text1}</p>
-      <p className="mt-1.5 text-sm leading-relaxed text-al-muted">{t.ecosystem.text2}</p>
+      {/* the milestone headline sits in a green plaque (brand emerald) with gold
+       * letters — we are written into x402 history, PR #4391 (2026-12-16) */}
+      <div className="inline-block rounded-lg border border-al-accent/50 bg-al-accent/10 px-4 py-2">
+        <h2 className="text-lg font-bold tracking-tight text-[#E6C24E] sm:text-xl">{t.ecosystem.title}</h2>
+      </div>
+      {/* each paragraph stays on ONE line — no mid-sentence wraps; on narrow
+       * screens the line scrolls horizontally inside its own box, the page
+       * itself never scrolls sideways */}
+      <p className="mt-2 overflow-x-auto whitespace-nowrap pr-2 text-sm text-al-muted">{t.ecosystem.text1}</p>
+      <p className="mt-1.5 overflow-x-auto whitespace-nowrap pr-2 text-sm text-al-muted">{t.ecosystem.text2}</p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <a
           href={X402_GUIDE_URL}
@@ -418,7 +425,7 @@ function EcosystemBody() {
           {t.ecosystem.linkPr} <ExternalLink className="h-3 w-3" aria-hidden />
         </a>
       </div>
-      <p className="mt-4 border-t border-al-line pt-3 font-mono text-[11px] leading-relaxed text-al-muted">
+      <p className="mt-4 overflow-x-auto whitespace-nowrap border-t border-al-line pr-2 pt-3 font-mono text-[11px] text-al-muted">
         {t.ecosystem.disclaimer}
       </p>
     </div>
