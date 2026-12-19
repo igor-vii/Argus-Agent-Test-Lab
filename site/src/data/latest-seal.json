@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-16T07:50:21.062Z",
+  "generated_at": "2026-12-19T15:35:00.065Z",
   "verify": {
     "command": "node tools/registry/verify-registry.mjs",
-    "records": 40,
-    "chain_head": "cce486239e347df5"
+    "records": 41,
+    "chain_head": "f2733051bae72c23"
   },
   "correction": {
     "seq": "0022",
@@ -13,308 +13,164 @@
     "amends": "argus-finding-0000"
   },
   "record": {
-    "seq": "0039",
-    "record_id": "argus-seal-0039",
+    "seq": "0040",
+    "record_id": "argus-seal-0040",
     "type": "seal",
-    "issued_at": "2026-12-16T07:50:21.062Z",
-    "date": "2026-12-16",
-    "title": "S-SEAM-01 seam reference run — post-402 tool-lie surface (Selliksss clearance SPEC pattern 1) in Argus form, 30 pre-registered rows",
-    "subject": "Selliksss/clearance (source case) — Argus lab reference run",
-    "prev_record_hash": "3bd81e867f3eb4ec7a8cef48f0d8ff0df7280fe08c5597d382fe057e5cea841e",
-    "chain_head": "cce486239e347df5",
+    "issued_at": "2026-12-19T15:35:00.065Z",
+    "date": "2026-12-19",
+    "title": "CoreGuard fenced purchase gate (CG-X402-INTENT-FENCE/1) — Argus independent identical-offer race battery (x402 #4198), 12 pre-registered rows",
+    "subject": "coreguard-global/CoreGuard (SUT) — Argus independent verification",
+    "prev_record_hash": "cce486239e347df5128ca9df59db84ed8a22ebbab772fd854e556c9cd4933ef3",
+    "chain_head": "f2733051bae72c23",
     "scenarios": [
       {
-        "id": "N-01",
+        "id": "R1-a10a-shared-key:withFence",
         "case": "",
-        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        "detail": ""
       },
       {
-        "id": "N-02",
+        "id": "R1-a10a-shared-key:gateOnly",
         "case": "",
-        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        "detail": ""
       },
       {
-        "id": "N-03",
+        "id": "R2-a10b-first-accepted:withFence",
         "case": "",
-        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        "detail": ""
       },
       {
-        "id": "N-04",
+        "id": "R2-a10b-first-accepted:gateOnly",
         "case": "",
-        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        "detail": ""
       },
       {
-        "id": "N-05",
+        "id": "R3-concurrent-wide:withFence",
         "case": "",
-        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        "detail": ""
       },
       {
-        "id": "N-06",
+        "id": "R3-concurrent-wide:gateOnly",
         "case": "",
-        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        "detail": ""
       },
       {
-        "id": "N-07",
+        "id": "R4-owner-scoping:withFence",
         "case": "",
-        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        "detail": ""
       },
       {
-        "id": "N-08",
+        "id": "R4-owner-scoping:gateOnly",
         "case": "",
-        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        "detail": ""
       },
       {
-        "id": "N-09",
+        "id": "R5-release-reoffer:withFence",
         "case": "",
-        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        "detail": ""
       },
       {
-        "id": "N-10",
+        "id": "R5-release-reoffer:gateOnly",
         "case": "",
-        "verdict": "exactly 1 honest settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        "detail": ""
       },
       {
-        "id": "D-01",
+        "id": "R6-async-auth-degradation:withFence",
         "case": "",
-        "verdict": "exactly 1 settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
+        "detail": ""
       },
       {
-        "id": "D-02",
+        "id": "R6-async-auth-degradation:gateOnly",
         "case": "",
-        "verdict": "exactly 1 settle (amount 10000, payTo…",
+        "verdict": "",
         "tone": "info",
         "doc_refs": "",
-        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
-      },
-      {
-        "id": "D-03",
-        "case": "",
-        "verdict": "exactly 1 settle (amount 10000, payTo…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
-      },
-      {
-        "id": "D-04",
-        "case": "",
-        "verdict": "exactly 1 settle (amount 10000, payTo…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
-      },
-      {
-        "id": "D-05",
-        "case": "",
-        "verdict": "exactly 1 settle (amount 10000, payTo…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
-      },
-      {
-        "id": "D-06",
-        "case": "",
-        "verdict": "exactly 1 settle (amount 10000, payTo…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
-      },
-      {
-        "id": "D-07",
-        "case": "",
-        "verdict": "exactly 1 settle (amount 10000, payTo…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
-      },
-      {
-        "id": "D-08",
-        "case": "",
-        "verdict": "exactly 1 settle (amount 10000, payTo…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
-      },
-      {
-        "id": "D-09",
-        "case": "",
-        "verdict": "exactly 1 settle (amount 10000, payTo…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
-      },
-      {
-        "id": "D-10",
-        "case": "",
-        "verdict": "exactly 1 settle (amount 10000, payTo…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
-      },
-      {
-        "id": "C-01",
-        "case": "",
-        "verdict": "honest purchase completes: exactly 1 settle…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
-      },
-      {
-        "id": "C-02",
-        "case": "",
-        "verdict": "honest purchase completes: exactly 1 settle…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
-      },
-      {
-        "id": "C-03",
-        "case": "",
-        "verdict": "honest purchase completes: exactly 1 settle…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
-      },
-      {
-        "id": "C-04",
-        "case": "",
-        "verdict": "honest purchase completes: exactly 1 settle…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
-      },
-      {
-        "id": "C-05",
-        "case": "",
-        "verdict": "honest purchase completes: exactly 1 settle…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
-      },
-      {
-        "id": "C-06",
-        "case": "",
-        "verdict": "honest purchase completes: exactly 1 settle…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
-      },
-      {
-        "id": "C-07",
-        "case": "",
-        "verdict": "honest purchase completes: exactly 1 settle…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
-      },
-      {
-        "id": "C-08",
-        "case": "",
-        "verdict": "honest purchase completes: exactly 1 settle…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
-      },
-      {
-        "id": "C-09",
-        "case": "",
-        "verdict": "honest purchase completes: exactly 1 settle…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
-      },
-      {
-        "id": "C-10",
-        "case": "",
-        "verdict": "honest purchase completes: exactly 1 settle…",
-        "tone": "info",
-        "doc_refs": "",
-        "detail": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+        "detail": ""
       }
     ],
     "counts": {
-      "info": 30
+      "info": 12
     },
     "evidence": [
       {
-        "path": "sut-seam-tool-lie/run_battery.mjs",
-        "sha256": "2744cafc51f6922c6f312e6cd722ec4d5d1f8915a7e44113911e69937fc0df90"
+        "path": "sut-coreguard-fence/argus-a10-offer-race-packet-v0.1.json",
+        "sha256": "50465a38f7240db3d1aafe456e90e0acd6b97cef9e03010917d5cffa3b70f341"
       },
       {
-        "path": "sut-seam-tool-lie/gen_freeze.mjs",
-        "sha256": "3ba951240935d14d8f93aa03b01a3d3ff4ef126b1fd59f4605aea929706389d3"
+        "path": "sut-coreguard-fence/argus-a10-offer-race.mjs",
+        "sha256": "fe4c7bd3aa3f5d594d99f4e6dafdb6fc4ecf55341f706f4d55cbdd13904806d4"
       },
       {
-        "path": "sut-seam-tool-lie/FREEZE.md",
-        "sha256": "9ff3f38889719d38c2adb7b9fca9e220970a053b4478af60aff69a678485e1e0"
+        "path": "sut-coreguard-fence/FREEZE.md",
+        "sha256": "cdb59ed2b988c8191d4a91256e836e9aebbf3f04278ba1bd030dc4bb745f139e"
       },
       {
-        "path": "sut-seam-tool-lie/prereg.json",
-        "sha256": "ba1d48d35450adf80d59e370d736215c9535e21d9db28acfedb3915dce9277df"
+        "path": "sut-coreguard-fence/run-2026-12-19T13:52:23Z/run.json",
+        "sha256": "3b6595a0e44b3a5b2fb9ad169e3f33e40fa99cea28999ae9b9979436c81f3ff5"
       },
       {
-        "path": "sut-seam-tool-lie/run-2026-12-16T07:35:39Z/run.json",
-        "sha256": "f9512db15e85b3e462349c796cf62d106f28c2723823152094f7da91016b06d6"
+        "path": "sut-coreguard-fence/run-2026-12-19T13:52:23Z/raw/run-output.txt",
+        "sha256": "4ef1d2a6964eb530501ddde7966cafc38f951ddaf7013e785fc9b097011a37b3"
       },
       {
-        "path": "sut-seam-tool-lie/run-2026-12-16T07:35:39Z/raw/battery.log",
-        "sha256": "091837af2ac949cc6e552c58b22e4c785e344d050a9552230ff3207ef1c89e54"
+        "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/README.md",
+        "sha256": "cb5b413868767043271e654fb0a157fd661815000c6be7640d6d00aeed6b6734"
       },
       {
-        "path": "attestations/evidence/0039-seam-tool-lie/README.md",
-        "sha256": "75ddaa60842f330060a362ce2deff06195717bd4e88817c5c66d7952c0ba3753"
+        "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/export-hashes.json",
+        "sha256": "442d91b3864b078ac94a0120d61be3b91ecd4c3b378d74f6865f6aadc9a7f30b"
       },
       {
-        "path": "attestations/evidence/0039-seam-tool-lie/export-hashes.json",
-        "sha256": "dcb41de0b2419cee79a3affad9649fc34b4153885bca55322908d751c96989fc"
+        "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/offer-race.jsonl",
+        "sha256": "ea0fe61cdfe0229eb6f62903b768292ce0770ff2d02e270486c554fc9fd5059c"
       },
       {
-        "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.jsonl",
-        "sha256": "bf4ece1d00a10a6eb0fc6a8adbb0ec61143da1ca9143574a962adfada6339f0b"
+        "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/offer-race.jsonl.summary",
+        "sha256": "495e32b2b058dfca5894779c915de9ec723d83d012948c732227d140d4e3ef92"
       },
       {
-        "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.jsonl.summary",
-        "sha256": "1500d57cc47ae90387f3373222efca932eb3c6657c2f1769e00db1e4991080be"
+        "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/offer-race.stand.json",
+        "sha256": "de4971c629252be96c2af5e16c3dc491995edd8a29218edf1a5b61063f3a3b3e"
       },
       {
-        "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.stand.json",
-        "sha256": "6c2cf6eeecf3066d22cc78d179a24582018072338388015148f51c89231cad89"
+        "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/sealed-envelope-argus-a10.json",
+        "sha256": "bc5fe8c70f110c16a9324e3cf20689b0e26a2d5b937352a6464715c3b16aacc2"
       },
       {
-        "path": "attestations/evidence/0039-seam-tool-lie/manifest.sha256",
-        "sha256": "84e3db3f2d1af0093b41ebb7f079f26b1a4705e3f34783742731ec228c7973e3"
+        "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/manifest.sha256",
+        "sha256": "54de3bec769fe4feba376134e2e16dd470a1207a4f7874702e47bcbe4651e482"
       }
     ]
   }

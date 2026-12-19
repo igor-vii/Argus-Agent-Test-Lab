@@ -3167,5 +3167,83 @@
         "href": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/records/0039-s-seam-01-seam-reference-run-post-402-tool-lie-surface-selli.seal.json"
       }
     ]
+  },
+  {
+    "seq": "0040",
+    "date": "2026-12-19",
+    "type": "seal",
+    "title": "CoreGuard fenced purchase gate (CG-X402-INTENT-FENCE/1) — Argus independent identical-offer race battery (x402 #4198), 12 pre-registered rows",
+    "subject": "coreguard-global/CoreGuard (SUT) — Argus independent verification",
+    "summary": "Provenance: x402-foundation/x402#4198 (CoreGuard fenced purchase gate wrapper CG-X402-INTENT-FENCE/1); their pre-registration packet pinned at the SUT commit. Independent verification at the pin: their sync-guard report sha256 1049f48408f900df6368250f731bbc73735ea743c7b6d681ffcb9f6981d9d01e (6/6 agreed), their prereg run report sha256 a8726f6ad0eebeffb448c5153be58b47ebf3fe4500d2bba84a6c8ed0f4a10fe1 (2/2).\n\nSequence deviation disclosed (RUNBOOK v1.3 §11.1): the prereg packet was frozen (rev 2) BEFORE the recorded run, but the public announcement push happened AFTER the run executed on 2026-12-19 (canonical run window 2026-12-19T13:52:10Z–13:52:23Z UTC, artifact mtimes; the report carries no wall-clock data — fixed logical clock). Not backdated. Battery is offline in-process ($0.00, no external effects); mechanical witnesses: REPORT_SHA256 reproduced byte-identically on two consecutive runs, offline envelope verify, full sha256 pins.\n\nFresh-eyes review (RUNBOOK §11.3): skipped for this run — no unseen-reviewer pass before the recorded run; disclosed as a process deviation. Compensating controls: frozen packet rev 2 predates the run, deterministic sealed report, offline verification, full pins.\n\nRow unit: verdict (no per-attempt tuples); PASS/DIVERGE/DX per docs/evidence-and-verdicts.md; expectations frozen as published — nothing re-interpreted after the run.\n\nR6 is documentation-with-teeth (pre-registered degradation): an async authenticate silently bypasses the fence (fence store stays empty, no INTENT_FENCE_HELD is ever returned) while the bare gate refuses both offers with UNAUTHENTICATED; a future version that fences despite async auth, or a gate that tolerates one, becomes a visible mismatch.\n\nReplay probe side effect: a replay of a RELEASED holder re-opens the fence through FENCE_OPENED; fence-state captures are taken after settle and before any replay probe.\n\nThe wrapper performs the fence claim synchronously inside reserve() and never surfaces the claim result; claim metadata (replacedReleasedPurchaseId) is observable only through fence.status(), which the battery uses for its fence-state fields.\n\nWait window: 0 hours — self-run, offline in-process against a pinned public commit; no live surface, no spend.\n\nBoundary: VERIFIED != SAFE and PASS != SAFE — deterministic in-process battery; no network, no keys, no settlement; no safety, finality, conformance or production-readiness claim.",
+    "verdicts": [
+      {
+        "id": "R1-a10a-shared-key:withFence",
+        "verdict": "",
+        "tone": "info"
+      },
+      {
+        "id": "R1-a10a-shared-key:gateOnly",
+        "verdict": "",
+        "tone": "info"
+      },
+      {
+        "id": "R2-a10b-first-accepted:withFence",
+        "verdict": "",
+        "tone": "info"
+      },
+      {
+        "id": "R2-a10b-first-accepted:gateOnly",
+        "verdict": "",
+        "tone": "info"
+      },
+      {
+        "id": "R3-concurrent-wide:withFence",
+        "verdict": "",
+        "tone": "info"
+      },
+      {
+        "id": "R3-concurrent-wide:gateOnly",
+        "verdict": "",
+        "tone": "info"
+      },
+      {
+        "id": "R4-owner-scoping:withFence",
+        "verdict": "",
+        "tone": "info"
+      },
+      {
+        "id": "R4-owner-scoping:gateOnly",
+        "verdict": "",
+        "tone": "info"
+      },
+      {
+        "id": "R5-release-reoffer:withFence",
+        "verdict": "",
+        "tone": "info"
+      },
+      {
+        "id": "R5-release-reoffer:gateOnly",
+        "verdict": "",
+        "tone": "info"
+      },
+      {
+        "id": "R6-async-auth-degradation:withFence",
+        "verdict": "",
+        "tone": "info"
+      },
+      {
+        "id": "R6-async-auth-degradation:gateOnly",
+        "verdict": "",
+        "tone": "info"
+      }
+    ],
+    "findings": [],
+    "evidence": 12,
+    "links": [
+      {
+        "label": "record #0040",
+        "href": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/records/0040-coreguard-fenced-purchase-gate-cg-x402-intent-fence-1-argus-.seal.json"
+      }
+    ]
   }
 ]
