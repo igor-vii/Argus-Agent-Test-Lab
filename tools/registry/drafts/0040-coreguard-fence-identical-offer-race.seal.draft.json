@@ -13,7 +13,8 @@
       "packages/x402/idempotency.mjs": "eb8676d2d5023e9e2c46c821a2f718314b46bf34819103a6c61ac4993ed271c6",
       "packages/canonical/index.js": "68170a05e18f17124127848068eb8f518d4f366b1fb255fd1829ced0f1716060"
     },
-    "run_pack": "sut-coreguard-fence/run-2026-12-19T13:52:23Z/ + attestations/evidence/0040-coreguard-fence-identical-offer-race/"
+    "run_pack": "sut-coreguard-fence/run-2026-12-19T13:52:23Z/ + attestations/evidence/0040-coreguard-fence-identical-offer-race/",
+    "freeze_commit": "b53f595f71dcd571819b621aacb27922d3994804"
   },
   "summary": "Independent pre-registered in-process battery for the identical-offer race (x402-foundation/x402#4198): six cases (R1 A10a shared key, R2 A10b fresh keys, R3 macrotask-staggered concurrent dispatch, R4 owner scoping, R5 release-then-reoffer, R6 async-authenticate degradation), each against the CoreGuard fenced wrapper (withFence) and the bare purchase gate (gateOnly) as its own control — 12 verdict rows. Verdict = deterministic harness assertion over every frozen expectation field; the report is serialized deterministically and sealed under sha256 (envelope bc5fe8c70f110c16a9324e3cf20689b0e26a2d5b937352a6464715c3b16aacc2, report dd41bea40cb77f3127964581c517a4587d3c806edbe296df5f0fcc243b11c93a). Record type: seal if all rows PASS, finding if any row DIVERGEs.",
   "scenarios": [
@@ -337,5 +338,13 @@
       "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/manifest.sha256",
       "sha256": null
     }
-  ]
+  ],
+  "prereg": {
+    "draft_id": "0040-coreguard-fence-identical-offer-race.seal.draft.json",
+    "draft_sha256": "abaa0b98782b271718d065ba40308176ea327cc683037b20bb2bb2a8bd9fab92",
+    "freeze_commit": "b53f595f71dcd571819b621aacb27922d3994804",
+    "pushed_at": "2026-12-19T14:48:13Z",
+    "wait_window_hours": 0,
+    "announcement_commit": "b53f595f71dcd571819b621aacb27922d3994804"
+  }
 }
