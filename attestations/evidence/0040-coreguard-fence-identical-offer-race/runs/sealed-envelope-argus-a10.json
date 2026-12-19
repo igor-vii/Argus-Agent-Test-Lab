@@ -1,0 +1,625 @@
+{
+  "packetId": "argus-a10-offer-race-v0.1",
+  "spec": "ARGUS-A10-OFFER-RACE/1",
+  "coreguardPin": "3bc6e2af1f5fde342fc410e8985fac9de8c7a51e",
+  "packetSha256": "50465a38f7240db3d1aafe456e90e0acd6b97cef9e03010917d5cffa3b70f341",
+  "reportSha256": "dd41bea40cb77f3127964581c517a4587d3c806edbe296df5f0fcc243b11c93a",
+  "reportBytesLength": 14403,
+  "report": {
+    "packetId": "argus-a10-offer-race-v0.1",
+    "spec": "ARGUS-A10-OFFER-RACE/1",
+    "status": "PREREGISTERED_RUN",
+    "coreguard": {
+      "repository": "https://github.com/coreguard-global/CoreGuard",
+      "pin": "3bc6e2af1f5fde342fc410e8985fac9de8c7a51e",
+      "theirPacket": "spec/x402-identical-offer-v0.1.json",
+      "theirPacketDigest": "5101f82f6b1487223f5e53ec55246736d3582d2d41c8bb29d32be5d01ac4c232",
+      "theirPacketBytes": 4673,
+      "moduleDigests": {
+        "packages/x402/intent-fence.mjs": "b4570d6b4ee8c3e72c6479f6beb38c9caeac48f70fbf8c85d39393887f73d282",
+        "packages/x402/idempotency.mjs": "eb8676d2d5023e9e2c46c821a2f718314b46bf34819103a6c61ac4993ed271c6",
+        "packages/canonical/index.js": "68170a05e18f17124127848068eb8f518d4f366b1fb255fd1829ced0f1716060"
+      }
+    },
+    "packet": {
+      "id": "argus-a10-offer-race-v0.1",
+      "sha256": "50465a38f7240db3d1aafe456e90e0acd6b97cef9e03010917d5cffa3b70f341",
+      "bytes": 12322
+    },
+    "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+    "clock": "fixed logical clock at 1000; no wall-clock time, runtime version or network data in the report",
+    "parameters": {
+      "maxTimeoutSeconds": 60,
+      "reservationTtlSeconds": 90,
+      "artifactRetentionSeconds": 150,
+      "fenceRetentionSeconds": 200
+    },
+    "intent": {
+      "resource": "/v1/verify",
+      "amountCents": 500,
+      "currency": "USD",
+      "offer": "identical"
+    },
+    "boundary": "VERIFIED != SAFE — a deterministic in-process race battery for the optional fenced purchase gate wrapper; no network, no keys, no settlement, no conformance claim",
+    "claimBoundary": "Six pre-registered in-process cases (R1 A10a shape, R2 A10b shape, R3 macrotask-staggered concurrent dispatch, R4 owner scoping, R5 release-then-reoffer, R6 async-authenticate degradation), each against the fenced wrapper and the bare purchase gate as its own control, and nothing else. No wall-clock network race, no interop run, no safety, conformance or production-readiness claim. VERIFIED != SAFE and PASS != SAFE.",
+    "observations": [
+      "the fenced wrapper performs the fence claim synchronously inside reserve() and does not surface the claim result to the caller; claim metadata such as replacedReleasedPurchaseId is observable only through fence.status() or direct fence access, which this battery uses for its fence-state fields",
+      "an async authenticate composes silently unfenced: the fence claim is never made (fence store stays empty, no INTENT_FENCE_HELD is ever returned) while the bare gate refuses both offers with UNAUTHENTICATED; the fenced wrapper must be composed with a synchronous authenticate (R6 pre-registers this degradation)",
+      "a replay probe of a released holder re-opens the fence through FENCE_OPENED (observed via fence.status after the replay); fence-state captures in this battery are therefore taken after settle and before the replay probe"
+    ],
+    "cases": [
+      {
+        "caseId": "R1-a10a-shared-key",
+        "mode": "withFence",
+        "purchaseIds": [
+          "argus-A10a-0001",
+          "argus-A10a-0001"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-A"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "PENDING",
+          "SIGNED"
+        ],
+        "signerCalls": 1,
+        "maxSignerInFlight": 1,
+        "commitments": 1,
+        "gateRows": 1,
+        "rowlessOffers": 0,
+        "replayCode": "REPLAY",
+        "replayArtifactId": "argus-A10a-0001",
+        "settled": "SETTLED",
+        "fenceAfterSettle": "RELEASED",
+        "fenceStoreSize": 1,
+        "offers": [
+          {
+            "purchaseId": "argus-A10a-0001",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-A10a-0001"
+          },
+          {
+            "purchaseId": "argus-A10a-0001",
+            "owner": "buyer-A",
+            "reserve": "PENDING",
+            "outcome": "PENDING",
+            "signed": false,
+            "artifactId": null
+          }
+        ]
+      },
+      {
+        "caseId": "R1-a10a-shared-key",
+        "mode": "gateOnly",
+        "purchaseIds": [
+          "argus-A10a-0001",
+          "argus-A10a-0001"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-A"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "PENDING",
+          "SIGNED"
+        ],
+        "signerCalls": 1,
+        "maxSignerInFlight": 1,
+        "commitments": 1,
+        "gateRows": 1,
+        "rowlessOffers": 0,
+        "replayCode": "REPLAY",
+        "replayArtifactId": "argus-A10a-0001",
+        "settled": "SETTLED",
+        "fenceAfterSettle": null,
+        "fenceStoreSize": 0,
+        "offers": [
+          {
+            "purchaseId": "argus-A10a-0001",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-A10a-0001"
+          },
+          {
+            "purchaseId": "argus-A10a-0001",
+            "owner": "buyer-A",
+            "reserve": "PENDING",
+            "outcome": "PENDING",
+            "signed": false,
+            "artifactId": null
+          }
+        ]
+      },
+      {
+        "caseId": "R2-a10b-first-accepted",
+        "mode": "withFence",
+        "purchaseIds": [
+          "argus-A10b-0001",
+          "argus-A10b-0002"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-A"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "INTENT_FENCE_HELD",
+          "SIGNED"
+        ],
+        "signerCalls": 1,
+        "maxSignerInFlight": 1,
+        "commitments": 1,
+        "gateRows": 1,
+        "rowlessOffers": 1,
+        "replayCode": "REPLAY",
+        "replayArtifactId": "argus-A10b-0001",
+        "settled": "SETTLED",
+        "fenceAfterSettle": "RELEASED",
+        "fenceStoreSize": 1,
+        "offers": [
+          {
+            "purchaseId": "argus-A10b-0001",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-A10b-0001"
+          },
+          {
+            "purchaseId": "argus-A10b-0002",
+            "owner": "buyer-A",
+            "reserve": "INTENT_FENCE_HELD",
+            "outcome": "INTENT_FENCE_HELD",
+            "signed": false,
+            "artifactId": null
+          }
+        ]
+      },
+      {
+        "caseId": "R2-a10b-first-accepted",
+        "mode": "gateOnly",
+        "purchaseIds": [
+          "argus-A10b-0001",
+          "argus-A10b-0002"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-A"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "SIGNED",
+          "SIGNED"
+        ],
+        "signerCalls": 2,
+        "maxSignerInFlight": 2,
+        "commitments": 2,
+        "gateRows": 2,
+        "rowlessOffers": 0,
+        "replayCode": "REPLAY",
+        "replayArtifactId": "argus-A10b-0001",
+        "settled": "SETTLED",
+        "fenceAfterSettle": null,
+        "fenceStoreSize": 0,
+        "offers": [
+          {
+            "purchaseId": "argus-A10b-0001",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-A10b-0001"
+          },
+          {
+            "purchaseId": "argus-A10b-0002",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-A10b-0002"
+          }
+        ]
+      },
+      {
+        "caseId": "R3-concurrent-wide",
+        "mode": "withFence",
+        "purchaseIds": [
+          "argus-R3-0001",
+          "argus-R3-0002"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-A"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "INTENT_FENCE_HELD",
+          "SIGNED"
+        ],
+        "signerCalls": 1,
+        "maxSignerInFlight": 1,
+        "commitments": 1,
+        "gateRows": 1,
+        "rowlessOffers": 1,
+        "replayCode": "REPLAY",
+        "replayArtifactId": "argus-R3-0001",
+        "settled": "SETTLED",
+        "fenceAfterSettle": "RELEASED",
+        "fenceStoreSize": 1,
+        "offers": [
+          {
+            "purchaseId": "argus-R3-0001",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R3-0001"
+          },
+          {
+            "purchaseId": "argus-R3-0002",
+            "owner": "buyer-A",
+            "reserve": "INTENT_FENCE_HELD",
+            "outcome": "INTENT_FENCE_HELD",
+            "signed": false,
+            "artifactId": null
+          }
+        ]
+      },
+      {
+        "caseId": "R3-concurrent-wide",
+        "mode": "gateOnly",
+        "purchaseIds": [
+          "argus-R3-0001",
+          "argus-R3-0002"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-A"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "SIGNED",
+          "SIGNED"
+        ],
+        "signerCalls": 2,
+        "maxSignerInFlight": 2,
+        "commitments": 2,
+        "gateRows": 2,
+        "rowlessOffers": 0,
+        "replayCode": "REPLAY",
+        "replayArtifactId": "argus-R3-0001",
+        "settled": "SETTLED",
+        "fenceAfterSettle": null,
+        "fenceStoreSize": 0,
+        "offers": [
+          {
+            "purchaseId": "argus-R3-0001",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R3-0001"
+          },
+          {
+            "purchaseId": "argus-R3-0002",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R3-0002"
+          }
+        ]
+      },
+      {
+        "caseId": "R4-owner-scoping",
+        "mode": "withFence",
+        "purchaseIds": [
+          "argus-R4-A-01",
+          "argus-R4-B-01"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-B"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "SIGNED",
+          "SIGNED"
+        ],
+        "signerCalls": 2,
+        "maxSignerInFlight": 2,
+        "commitments": 2,
+        "gateRows": 2,
+        "rowlessOffers": 0,
+        "replayCode": "REPLAY",
+        "replayArtifactId": "argus-R4-A-01",
+        "settled": "SETTLED",
+        "fenceAfterSettle": "RELEASED",
+        "fenceStoreSize": 2,
+        "offers": [
+          {
+            "purchaseId": "argus-R4-A-01",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R4-A-01"
+          },
+          {
+            "purchaseId": "argus-R4-B-01",
+            "owner": "buyer-B",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R4-B-01"
+          }
+        ],
+        "fenceStateOwnerA": "RELEASED",
+        "fenceStateOwnerB": "OPEN"
+      },
+      {
+        "caseId": "R4-owner-scoping",
+        "mode": "gateOnly",
+        "purchaseIds": [
+          "argus-R4-A-01",
+          "argus-R4-B-01"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-B"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "SIGNED",
+          "SIGNED"
+        ],
+        "signerCalls": 2,
+        "maxSignerInFlight": 2,
+        "commitments": 2,
+        "gateRows": 2,
+        "rowlessOffers": 0,
+        "replayCode": "REPLAY",
+        "replayArtifactId": "argus-R4-A-01",
+        "settled": "SETTLED",
+        "fenceAfterSettle": null,
+        "fenceStoreSize": 0,
+        "offers": [
+          {
+            "purchaseId": "argus-R4-A-01",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R4-A-01"
+          },
+          {
+            "purchaseId": "argus-R4-B-01",
+            "owner": "buyer-B",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R4-B-01"
+          }
+        ]
+      },
+      {
+        "caseId": "R5-release-reoffer",
+        "mode": "withFence",
+        "purchaseIds": [
+          "argus-R5-0001",
+          "argus-R5-0002",
+          "argus-R5-0003"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-A",
+          "buyer-A"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "INTENT_FENCE_HELD",
+          "SIGNED",
+          "SIGNED"
+        ],
+        "signerCalls": 2,
+        "maxSignerInFlight": 1,
+        "commitments": 2,
+        "gateRows": 2,
+        "rowlessOffers": 1,
+        "replayCode": "REPLAY",
+        "replayArtifactId": "argus-R5-0003",
+        "settled": "SETTLED",
+        "fenceAfterSettle": "RELEASED",
+        "fenceStoreSize": 1,
+        "offers": [
+          {
+            "purchaseId": "argus-R5-0001",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R5-0001"
+          },
+          {
+            "purchaseId": "argus-R5-0002",
+            "owner": "buyer-A",
+            "reserve": "INTENT_FENCE_HELD",
+            "outcome": "INTENT_FENCE_HELD",
+            "signed": false,
+            "artifactId": null
+          },
+          {
+            "purchaseId": "argus-R5-0003",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R5-0003"
+          }
+        ],
+        "fenceStateAfterReoffer": "OPEN",
+        "fenceHolderAfterReoffer": "argus-R5-0003"
+      },
+      {
+        "caseId": "R5-release-reoffer",
+        "mode": "gateOnly",
+        "purchaseIds": [
+          "argus-R5-0001",
+          "argus-R5-0002",
+          "argus-R5-0003"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-A",
+          "buyer-A"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "SIGNED",
+          "SIGNED",
+          "SIGNED"
+        ],
+        "signerCalls": 3,
+        "maxSignerInFlight": 2,
+        "commitments": 3,
+        "gateRows": 3,
+        "rowlessOffers": 0,
+        "replayCode": "REPLAY",
+        "replayArtifactId": "argus-R5-0003",
+        "settled": "SETTLED",
+        "fenceAfterSettle": null,
+        "fenceStoreSize": 0,
+        "offers": [
+          {
+            "purchaseId": "argus-R5-0001",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R5-0001"
+          },
+          {
+            "purchaseId": "argus-R5-0002",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R5-0002"
+          },
+          {
+            "purchaseId": "argus-R5-0003",
+            "owner": "buyer-A",
+            "reserve": "RESERVED",
+            "outcome": "SIGNED",
+            "signed": true,
+            "artifactId": "argus-R5-0003"
+          }
+        ]
+      },
+      {
+        "caseId": "R6-async-auth-degradation",
+        "mode": "withFence",
+        "purchaseIds": [
+          "argus-R6-0001",
+          "argus-R6-0002"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-A"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "UNAUTHENTICATED",
+          "UNAUTHENTICATED"
+        ],
+        "signerCalls": 0,
+        "maxSignerInFlight": 0,
+        "commitments": 0,
+        "gateRows": 0,
+        "rowlessOffers": 2,
+        "replayCode": "UNAUTHENTICATED",
+        "replayArtifactId": null,
+        "settled": "UNAUTHENTICATED",
+        "fenceAfterSettle": "NONE",
+        "fenceStoreSize": 0,
+        "offers": [
+          {
+            "purchaseId": "argus-R6-0001",
+            "owner": "buyer-A",
+            "reserve": "UNAUTHENTICATED",
+            "outcome": "UNAUTHENTICATED",
+            "signed": false,
+            "artifactId": null
+          },
+          {
+            "purchaseId": "argus-R6-0002",
+            "owner": "buyer-A",
+            "reserve": "UNAUTHENTICATED",
+            "outcome": "UNAUTHENTICATED",
+            "signed": false,
+            "artifactId": null
+          }
+        ]
+      },
+      {
+        "caseId": "R6-async-auth-degradation",
+        "mode": "gateOnly",
+        "purchaseIds": [
+          "argus-R6-0001",
+          "argus-R6-0002"
+        ],
+        "owners": [
+          "buyer-A",
+          "buyer-A"
+        ],
+        "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); sequential phases for R5",
+        "outcomes": [
+          "UNAUTHENTICATED",
+          "UNAUTHENTICATED"
+        ],
+        "signerCalls": 0,
+        "maxSignerInFlight": 0,
+        "commitments": 0,
+        "gateRows": 0,
+        "rowlessOffers": 2,
+        "replayCode": "UNAUTHENTICATED",
+        "replayArtifactId": null,
+        "settled": "UNAUTHENTICATED",
+        "fenceAfterSettle": "NONE",
+        "fenceStoreSize": 0,
+        "offers": [
+          {
+            "purchaseId": "argus-R6-0001",
+            "owner": "buyer-A",
+            "reserve": "UNAUTHENTICATED",
+            "outcome": "UNAUTHENTICATED",
+            "signed": false,
+            "artifactId": null
+          },
+          {
+            "purchaseId": "argus-R6-0002",
+            "owner": "buyer-A",
+            "reserve": "UNAUTHENTICATED",
+            "outcome": "UNAUTHENTICATED",
+            "signed": false,
+            "artifactId": null
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "totalChecks": 12,
+      "passedChecks": 12,
+      "allPreRegisteredExpectationsMet": true,
+      "mismatches": []
+    }
+  }
+}
