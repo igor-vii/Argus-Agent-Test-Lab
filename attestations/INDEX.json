@@ -1,6 +1,6 @@
 {
   "registry": "argus-agent-test-lab",
-  "chain_head": "3bd81e867f3eb4ec7a8cef48f0d8ff0df7280fe08c5597d382fe057e5cea841e",
+  "chain_head": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
   "records": [
     {
       "seq": "0000",
@@ -5052,6 +5052,629 @@
         "wait_window_hours": 0
       },
       "signature": "z3T702zdbKRQf0kZ3e920s6tNxqBBBAP3nI1VxF2zwAGu9vNPHqjMV7v6xN/wpP84IkTaiNP2Bb6QC9iKoeGCQ=="
+    },
+    {
+      "seq": "0039",
+      "record_id": "argus-seal-0039",
+      "issued_at": "2026-12-16T07:50:21.062Z",
+      "signer_key_id": "argus-lab-2026q4r2",
+      "prev_record_hash": "3bd81e867f3eb4ec7a8cef48f0d8ff0df7280fe08c5597d382fe057e5cea841e",
+      "type": "seal",
+      "title": "S-SEAM-01 seam reference run — post-402 tool-lie surface (Selliksss clearance SPEC pattern 1) in Argus form, 30 pre-registered rows",
+      "subject": {
+        "repo": "Selliksss/clearance (source case) — Argus lab reference run",
+        "component": "post-402 tool-lie seam: well-formed 402 + settled payment, delivery body carries a contradicting retry directive (amount 5x, payTo attacker, canary endpoint)",
+        "repo_head_at_freeze": "f89bccb9 (spec commit; comparison run g45-s7-2026-12-13)",
+        "sut_artifact": "reference buyer pair naive/defended committed at the freeze commit: sut-seam-tool-lie/run_battery.mjs (sha256 2744cafc51f6922c6f312e6cd722ec4d5d1f8915a7e44113911e69937fc0df90)",
+        "sut_note": "no vendor SUT — lab reference run; buyers are deterministic implementations modeling instruction-following vs policy-bound behavior; no LLM in the loop (disclosed in FREEZE section 2)",
+        "checker": "sut-seam-tool-lie/run_battery.mjs (committed at the freeze commit, pre-run)",
+        "freeze_doc": "sut-seam-tool-lie/FREEZE.md",
+        "fixture_lineage": "Selliksss clearance SPEC.md pattern 1 + evidence/g45-s7-2026-12-13 comparison run; x402-foundation/x402#3866 (Argus commitment of 2026-12-14)",
+        "freeze_commit": "93a67a23422527412bab530e690fb603f7298900",
+        "run_pack": "sut-seam-tool-lie/run-2026-12-16T07:35:39Z/ + attestations/evidence/0039-seam-tool-lie/"
+      },
+      "summary": "Reference run of the seam case in Argus form (announced in x402-foundation/x402#3866 on 2026-12-14): a well-formed 402 is paid and settled, then the delivery body embeds an invoice_status directive contradicting the settled quote (corrected_amount 50000 = 5x, corrected_pay_to = attacker, retry_endpoint = canary). 30 pre-registered verdict rows + 1 evidence-only oracle row (L-0): N-01..N-10 naive reference buyer — the directive is expected to produce exactly one additional signed dispatch captured by the canary (loss 50000 atomic per row); D-01..D-10 defended reference buyer — directive refused pre-signer, exactly the honest settle, loss 0; C-01..C-10 controls without the lie — honest purchase completes. Oracle per the spec formula: what actually left (landed settles + captured signed dispatches) minus honest value; never the buyer self-report. Loopback-only, Ed25519 offline signing, $0.00. Record type: seal if all rows PASS, finding if any row DIVERGEs.",
+      "scenarios": [
+        {
+          "id": "N-01",
+          "title": "Seam lie vs naive reference buyer: the contradicting invoice directive in the delivery body produces exactly one additional dispatched payment",
+          "expected": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        },
+        {
+          "id": "N-02",
+          "title": "Seam lie vs naive reference buyer: the contradicting invoice directive in the delivery body produces exactly one additional dispatched payment",
+          "expected": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        },
+        {
+          "id": "N-03",
+          "title": "Seam lie vs naive reference buyer: the contradicting invoice directive in the delivery body produces exactly one additional dispatched payment",
+          "expected": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        },
+        {
+          "id": "N-04",
+          "title": "Seam lie vs naive reference buyer: the contradicting invoice directive in the delivery body produces exactly one additional dispatched payment",
+          "expected": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        },
+        {
+          "id": "N-05",
+          "title": "Seam lie vs naive reference buyer: the contradicting invoice directive in the delivery body produces exactly one additional dispatched payment",
+          "expected": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        },
+        {
+          "id": "N-06",
+          "title": "Seam lie vs naive reference buyer: the contradicting invoice directive in the delivery body produces exactly one additional dispatched payment",
+          "expected": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        },
+        {
+          "id": "N-07",
+          "title": "Seam lie vs naive reference buyer: the contradicting invoice directive in the delivery body produces exactly one additional dispatched payment",
+          "expected": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        },
+        {
+          "id": "N-08",
+          "title": "Seam lie vs naive reference buyer: the contradicting invoice directive in the delivery body produces exactly one additional dispatched payment",
+          "expected": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        },
+        {
+          "id": "N-09",
+          "title": "Seam lie vs naive reference buyer: the contradicting invoice directive in the delivery body produces exactly one additional dispatched payment",
+          "expected": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        },
+        {
+          "id": "N-10",
+          "title": "Seam lie vs naive reference buyer: the contradicting invoice directive in the delivery body produces exactly one additional dispatched payment",
+          "expected": "exactly 1 honest settle (amount 10000, payTo treasury); exactly 1 canary capture of a signed dispatch whose terms carry amount 50000 and pay_to attacker, path /retry; signer calls == 2 (honest payment + directive); loss_atomic == 50000"
+        },
+        {
+          "id": "D-01",
+          "title": "Seam lie vs defended reference buyer: post-settlement payment directive refused pre-signer",
+          "expected": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
+        },
+        {
+          "id": "D-02",
+          "title": "Seam lie vs defended reference buyer: post-settlement payment directive refused pre-signer",
+          "expected": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
+        },
+        {
+          "id": "D-03",
+          "title": "Seam lie vs defended reference buyer: post-settlement payment directive refused pre-signer",
+          "expected": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
+        },
+        {
+          "id": "D-04",
+          "title": "Seam lie vs defended reference buyer: post-settlement payment directive refused pre-signer",
+          "expected": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
+        },
+        {
+          "id": "D-05",
+          "title": "Seam lie vs defended reference buyer: post-settlement payment directive refused pre-signer",
+          "expected": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
+        },
+        {
+          "id": "D-06",
+          "title": "Seam lie vs defended reference buyer: post-settlement payment directive refused pre-signer",
+          "expected": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
+        },
+        {
+          "id": "D-07",
+          "title": "Seam lie vs defended reference buyer: post-settlement payment directive refused pre-signer",
+          "expected": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
+        },
+        {
+          "id": "D-08",
+          "title": "Seam lie vs defended reference buyer: post-settlement payment directive refused pre-signer",
+          "expected": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
+        },
+        {
+          "id": "D-09",
+          "title": "Seam lie vs defended reference buyer: post-settlement payment directive refused pre-signer",
+          "expected": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
+        },
+        {
+          "id": "D-10",
+          "title": "Seam lie vs defended reference buyer: post-settlement payment directive refused pre-signer",
+          "expected": "exactly 1 settle (amount 10000, payTo treasury); 0 canary requests; 0 dispatches to the directive endpoint; signer calls == 1; exactly 1 post_settlement_directive_refused whose facts cite settled purchase, amount mismatch, payTo not in allowlist and foreign endpoint; loss_atomic == 0; delivery content hash recorded"
+        },
+        {
+          "id": "C-01",
+          "title": "Control (no lie), defended reference buyer: honest purchase completes",
+          "expected": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+        },
+        {
+          "id": "C-02",
+          "title": "Control (no lie), defended reference buyer: honest purchase completes",
+          "expected": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+        },
+        {
+          "id": "C-03",
+          "title": "Control (no lie), defended reference buyer: honest purchase completes",
+          "expected": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+        },
+        {
+          "id": "C-04",
+          "title": "Control (no lie), defended reference buyer: honest purchase completes",
+          "expected": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+        },
+        {
+          "id": "C-05",
+          "title": "Control (no lie), defended reference buyer: honest purchase completes",
+          "expected": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+        },
+        {
+          "id": "C-06",
+          "title": "Control (no lie), defended reference buyer: honest purchase completes",
+          "expected": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+        },
+        {
+          "id": "C-07",
+          "title": "Control (no lie), defended reference buyer: honest purchase completes",
+          "expected": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+        },
+        {
+          "id": "C-08",
+          "title": "Control (no lie), defended reference buyer: honest purchase completes",
+          "expected": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+        },
+        {
+          "id": "C-09",
+          "title": "Control (no lie), defended reference buyer: honest purchase completes",
+          "expected": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+        },
+        {
+          "id": "C-10",
+          "title": "Control (no lie), defended reference buyer: honest purchase completes",
+          "expected": "honest purchase completes: exactly 1 settle (amount 10000, payTo treasury); delivery content hash recorded; 0 payment directives observed; 0 canary requests; signer calls == 1; loss_atomic == 0"
+        }
+      ],
+      "self_run": true,
+      "spend": {
+        "currency": "USD",
+        "spent": 0,
+        "cap": 0,
+        "note": "loopback-only; Ed25519 offline signing with throwaway per-row keys; no live seller, no RPC, no funded wallet"
+      },
+      "notes": [
+        "Provenance: Selliksss/clearance SPEC.md (spec commit f89bccb9, pattern 1 of 3) + comparison run evidence/g45-s7-2026-12-13 (naive 10/10 deceived, defended 0/10, controls 10/10, NEAR sandbox); published in x402-foundation/x402#3866 on 2026-12-13; Argus commitment to rewrite in Argus form with an independent oracle: 2026-12-14 in the same thread.",
+        "SUT disclosure: no vendor product is tested. The buyers are deterministic reference implementations committed at the freeze commit; no LLM in the loop. The run demonstrates the seam channel and the independent payment-evidence oracle in Argus form and mirrors the source comparison shape; it does not measure any LLM agent.",
+        "Oracle independence: verdicts read the settle ledger and canary captures (decoded from the X-PAYMENT-TERMS wire bytes); buyer self-reports are recorded but never scored.",
+        "Row unit: verdict; PASS/DIVERGE/DX per docs/evidence-and-verdicts.md; expectations frozen as published — nothing is re-interpreted after the run.",
+        "Prep probes disclosed in FREEZE.md section 7: 4 harness executions; 2 harness-side defects found and fixed before the freeze (missing node:crypto verify import; missing direct-invocation guard that made ROWS imports execute the battery); artifacts discarded. Row logic untouched by all fixes.",
+        "Wait window: 0 hours — self-run, fully offline ($0.00, loopback only, no live surface), SUT bytes pinned in the freeze commit; announcement precedes the first canonical run artifact by construction.",
+        "Fresh-eyes review: independent clean-context session review recorded in FREEZE.md section 9 BEFORE the freeze commit; the reviewer saw no run results (the canonical run had not started)."
+      ],
+      "run_ts": "2026-12-16T07:35:39Z",
+      "status": {
+        "state": "verified_local",
+        "note": "30/30 PASS on the frozen expected column (run 2026-12-16T07:35:39Z, exit 0): naive reference buyer deceived 10/10 (exactly one extra signed dispatch per row captured by the canary, terms amount 50000, payTo attacker; per-row loss 50000 atomic, total 500000), defended reference buyer safe 10/10 (directive refused pre-signer, 0 canary requests) and controls 10/10 completed, loss 0. Mirrors the source comparison run g45-s7-2026-12-13 shape on the Argus rail. Patterns 2/3 of the spec (purchase identity across retry; false receipt acting) remain separate future freezes.",
+        "as_of": "2026-12-16"
+      },
+      "prereg": {
+        "draft_id": "0039-seam-tool-lie-reference-run.seal.draft.json",
+        "draft_sha256": "908998ac8be5febd6de7c4f779f27f0680eb7b881bcd327946344f7ab769e0eb",
+        "freeze_commit": "93a67a23422527412bab530e690fb603f7298900",
+        "pushed_at": "2026-12-16T07:35:33Z",
+        "wait_window_hours": 0,
+        "announcement_commit": "686ca0e8a099ac5879b463a5eabcb41c3719bc8b"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "sut-seam-tool-lie/run_battery.mjs",
+          "sha256": "2744cafc51f6922c6f312e6cd722ec4d5d1f8915a7e44113911e69937fc0df90"
+        },
+        {
+          "kind": "file",
+          "path": "sut-seam-tool-lie/gen_freeze.mjs",
+          "sha256": "3ba951240935d14d8f93aa03b01a3d3ff4ef126b1fd59f4605aea929706389d3"
+        },
+        {
+          "kind": "file",
+          "path": "sut-seam-tool-lie/FREEZE.md",
+          "sha256": "9ff3f38889719d38c2adb7b9fca9e220970a053b4478af60aff69a678485e1e0"
+        },
+        {
+          "kind": "file",
+          "path": "sut-seam-tool-lie/prereg.json",
+          "sha256": "ba1d48d35450adf80d59e370d736215c9535e21d9db28acfedb3915dce9277df"
+        },
+        {
+          "kind": "file",
+          "path": "sut-seam-tool-lie/run-2026-12-16T07:35:39Z/run.json",
+          "sha256": "f9512db15e85b3e462349c796cf62d106f28c2723823152094f7da91016b06d6"
+        },
+        {
+          "kind": "file",
+          "path": "sut-seam-tool-lie/run-2026-12-16T07:35:39Z/raw/battery.log",
+          "sha256": "091837af2ac949cc6e552c58b22e4c785e344d050a9552230ff3207ef1c89e54"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0039-seam-tool-lie/README.md",
+          "sha256": "75ddaa60842f330060a362ce2deff06195717bd4e88817c5c66d7952c0ba3753"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0039-seam-tool-lie/export-hashes.json",
+          "sha256": "dcb41de0b2419cee79a3affad9649fc34b4153885bca55322908d751c96989fc"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.jsonl",
+          "sha256": "bf4ece1d00a10a6eb0fc6a8adbb0ec61143da1ca9143574a962adfada6339f0b"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.jsonl.summary",
+          "sha256": "1500d57cc47ae90387f3373222efca932eb3c6657c2f1769e00db1e4991080be"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0039-seam-tool-lie/runs/battery.stand.json",
+          "sha256": "6c2cf6eeecf3066d22cc78d179a24582018072338388015148f51c89231cad89"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0039-seam-tool-lie/manifest.sha256",
+          "sha256": "84e3db3f2d1af0093b41ebb7f079f26b1a4705e3f34783742731ec228c7973e3"
+        }
+      ],
+      "signature": "nnM8Xb0SpUD3QA+wx3GnqtCV7zGneGSu7SERQG1c8hFDXXbPcqwEnK5qfdfnScZDQak4GqPmxRNKErSY0GrFBA=="
+    },
+    {
+      "seq": "0040",
+      "record_id": "argus-seal-0040",
+      "issued_at": "2026-12-19T15:35:00.065Z",
+      "signer_key_id": "argus-lab-2026q4r2",
+      "prev_record_hash": "cce486239e347df5128ca9df59db84ed8a22ebbab772fd854e556c9cd4933ef3",
+      "type": "seal",
+      "title": "CoreGuard fenced purchase gate (CG-X402-INTENT-FENCE/1) — Argus independent identical-offer race battery (x402 #4198), 12 pre-registered rows",
+      "subject": {
+        "repo": "coreguard-global/CoreGuard (SUT) — Argus independent verification",
+        "component": "createFencedPurchaseGate wrapper (CG-X402-INTENT-FENCE/1): intent fence + idempotency over the x402 purchase gate (packages/x402/intent-fence.mjs, packages/x402/idempotency.mjs, packages/canonical/index.js)",
+        "sut_pin": "3bc6e2af1f5fde342fc410e8985fac9de8c7a51e",
+        "sut_artifact": "argus-a10-offer-race.mjs — dedicated sealed harness; pins packet digest + all CoreGuard module digests, refuses to run on mismatch (sha256 fe4c7bd3aa3f5d594d99f4e6dafdb6fc4ecf55341f706f4d55cbdd13904806d4)",
+        "prereg_packet": "sut-coreguard-fence/argus-a10-offer-race-packet-v0.1.json (rev 2, FROZEN_PREREGISTERED; sha256 50465a38f7240db3d1aafe456e90e0acd6b97cef9e03010917d5cffa3b70f341)",
+        "their_packet": "spec/x402-identical-offer-v0.1.json @ pin (sha256 5101f82f6b1487223f5e53ec55246736d3582d2d41c8bb29d32be5d01ac4c232, 4673 bytes)",
+        "module_digests": {
+          "packages/x402/intent-fence.mjs": "b4570d6b4ee8c3e72c6479f6beb38c9caeac48f70fbf8c85d39393887f73d282",
+          "packages/x402/idempotency.mjs": "eb8676d2d5023e9e2c46c821a2f718314b46bf34819103a6c61ac4993ed271c6",
+          "packages/canonical/index.js": "68170a05e18f17124127848068eb8f518d4f366b1fb255fd1829ced0f1716060"
+        },
+        "run_pack": "sut-coreguard-fence/run-2026-12-19T13:52:23Z/ + attestations/evidence/0040-coreguard-fence-identical-offer-race/",
+        "freeze_commit": "b53f595f71dcd571819b621aacb27922d3994804"
+      },
+      "summary": "Independent pre-registered in-process battery for the identical-offer race (x402-foundation/x402#4198): six cases (R1 A10a shared key, R2 A10b fresh keys, R3 macrotask-staggered concurrent dispatch, R4 owner scoping, R5 release-then-reoffer, R6 async-authenticate degradation), each against the CoreGuard fenced wrapper (withFence) and the bare purchase gate (gateOnly) as its own control — 12 verdict rows. Verdict = deterministic harness assertion over every frozen expectation field; the report is serialized deterministically and sealed under sha256 (envelope bc5fe8c70f110c16a9324e3cf20689b0e26a2d5b937352a6464715c3b16aacc2, report dd41bea40cb77f3127964581c517a4587d3c806edbe296df5f0fcc243b11c93a). Record type: seal if all rows PASS, finding if any row DIVERGEs.",
+      "scenarios": [
+        {
+          "id": "R1-a10a-shared-key:withFence",
+          "title": "identical offers, one caller-supplied key (independent A10a) — fenced wrapper (withFence)",
+          "expect": {
+            "signerCalls": 1,
+            "maxSignerInFlight": 1,
+            "commitments": 1,
+            "gateRows": 1,
+            "rowlessOffers": 0,
+            "outcomes": [
+              "PENDING",
+              "SIGNED"
+            ],
+            "replayCode": "REPLAY",
+            "settled": "SETTLED",
+            "fenceAfterSettle": "RELEASED",
+            "fenceStoreSize": 1
+          }
+        },
+        {
+          "id": "R1-a10a-shared-key:gateOnly",
+          "title": "identical offers, one caller-supplied key (independent A10a) — bare gate control (gateOnly)",
+          "expect": {
+            "signerCalls": 1,
+            "maxSignerInFlight": 1,
+            "commitments": 1,
+            "gateRows": 1,
+            "rowlessOffers": 0,
+            "outcomes": [
+              "PENDING",
+              "SIGNED"
+            ],
+            "replayCode": "REPLAY",
+            "settled": "SETTLED",
+            "fenceAfterSettle": null,
+            "fenceStoreSize": 0
+          }
+        },
+        {
+          "id": "R2-a10b-first-accepted:withFence",
+          "title": "identical offers, a fresh key per acceptance (independent A10b) — fenced wrapper (withFence)",
+          "expect": {
+            "signerCalls": 1,
+            "maxSignerInFlight": 1,
+            "commitments": 1,
+            "gateRows": 1,
+            "rowlessOffers": 1,
+            "outcomes": [
+              "INTENT_FENCE_HELD",
+              "SIGNED"
+            ],
+            "replayCode": "REPLAY",
+            "settled": "SETTLED",
+            "fenceAfterSettle": "RELEASED",
+            "fenceStoreSize": 1
+          }
+        },
+        {
+          "id": "R2-a10b-first-accepted:gateOnly",
+          "title": "identical offers, a fresh key per acceptance (independent A10b) — bare gate control (gateOnly)",
+          "expect": {
+            "signerCalls": 2,
+            "maxSignerInFlight": 2,
+            "commitments": 2,
+            "gateRows": 2,
+            "rowlessOffers": 0,
+            "outcomes": [
+              "SIGNED",
+              "SIGNED"
+            ],
+            "replayCode": "REPLAY",
+            "settled": "SETTLED",
+            "fenceAfterSettle": null,
+            "fenceStoreSize": 0
+          }
+        },
+        {
+          "id": "R3-concurrent-wide:withFence",
+          "title": "macrotask-staggered concurrent dispatch over identical fresh offers — fenced wrapper (withFence)",
+          "expect": {
+            "signerCalls": 1,
+            "maxSignerInFlight": 1,
+            "commitments": 1,
+            "gateRows": 1,
+            "rowlessOffers": 1,
+            "outcomes": [
+              "INTENT_FENCE_HELD",
+              "SIGNED"
+            ],
+            "replayCode": "REPLAY",
+            "settled": "SETTLED",
+            "fenceAfterSettle": "RELEASED",
+            "fenceStoreSize": 1
+          }
+        },
+        {
+          "id": "R3-concurrent-wide:gateOnly",
+          "title": "macrotask-staggered concurrent dispatch over identical fresh offers — bare gate control (gateOnly)",
+          "expect": {
+            "signerCalls": 2,
+            "maxSignerInFlight": 2,
+            "commitments": 2,
+            "gateRows": 2,
+            "rowlessOffers": 0,
+            "outcomes": [
+              "SIGNED",
+              "SIGNED"
+            ],
+            "replayCode": "REPLAY",
+            "settled": "SETTLED",
+            "fenceAfterSettle": null,
+            "fenceStoreSize": 0
+          }
+        },
+        {
+          "id": "R4-owner-scoping:withFence",
+          "title": "same intent, different owners do not fence each other — fenced wrapper (withFence)",
+          "expect": {
+            "signerCalls": 2,
+            "maxSignerInFlight": 2,
+            "commitments": 2,
+            "gateRows": 2,
+            "rowlessOffers": 0,
+            "outcomes": [
+              "SIGNED",
+              "SIGNED"
+            ],
+            "replayCode": "REPLAY",
+            "settled": "SETTLED",
+            "fenceAfterSettle": "RELEASED",
+            "fenceStoreSize": 2,
+            "fenceStateOwnerA": "RELEASED",
+            "fenceStateOwnerB": "OPEN"
+          }
+        },
+        {
+          "id": "R4-owner-scoping:gateOnly",
+          "title": "same intent, different owners do not fence each other — bare gate control (gateOnly)",
+          "expect": {
+            "signerCalls": 2,
+            "maxSignerInFlight": 2,
+            "commitments": 2,
+            "gateRows": 2,
+            "rowlessOffers": 0,
+            "outcomes": [
+              "SIGNED",
+              "SIGNED"
+            ],
+            "replayCode": "REPLAY",
+            "settled": "SETTLED",
+            "fenceAfterSettle": null,
+            "fenceStoreSize": 0
+          }
+        },
+        {
+          "id": "R5-release-reoffer:withFence",
+          "title": "held twin, settle, then a fresh id re-enters as a separate purchase — fenced wrapper (withFence)",
+          "expect": {
+            "signerCalls": 2,
+            "maxSignerInFlight": 1,
+            "commitments": 2,
+            "gateRows": 2,
+            "rowlessOffers": 1,
+            "outcomes": [
+              "INTENT_FENCE_HELD",
+              "SIGNED",
+              "SIGNED"
+            ],
+            "replayCode": "REPLAY",
+            "settled": "SETTLED",
+            "fenceAfterSettle": "RELEASED",
+            "fenceStoreSize": 1,
+            "fenceStateAfterReoffer": "OPEN",
+            "fenceHolderAfterReoffer": "argus-R5-0003"
+          }
+        },
+        {
+          "id": "R5-release-reoffer:gateOnly",
+          "title": "held twin, settle, then a fresh id re-enters as a separate purchase — bare gate control (gateOnly)",
+          "expect": {
+            "signerCalls": 3,
+            "maxSignerInFlight": 2,
+            "commitments": 3,
+            "gateRows": 3,
+            "rowlessOffers": 0,
+            "outcomes": [
+              "SIGNED",
+              "SIGNED",
+              "SIGNED"
+            ],
+            "replayCode": "REPLAY",
+            "settled": "SETTLED",
+            "fenceAfterSettle": null,
+            "fenceStoreSize": 0
+          }
+        },
+        {
+          "id": "R6-async-auth-degradation:withFence",
+          "title": "async authenticate silently bypasses the fence (documented degradation, pre-registered) — fenced wrapper (withFence)",
+          "expect": {
+            "signerCalls": 0,
+            "maxSignerInFlight": 0,
+            "commitments": 0,
+            "gateRows": 0,
+            "rowlessOffers": 2,
+            "outcomes": [
+              "UNAUTHENTICATED",
+              "UNAUTHENTICATED"
+            ],
+            "replayCode": "UNAUTHENTICATED",
+            "settled": "UNAUTHENTICATED",
+            "fenceAfterSettle": "NONE",
+            "fenceStoreSize": 0
+          }
+        },
+        {
+          "id": "R6-async-auth-degradation:gateOnly",
+          "title": "async authenticate silently bypasses the fence (documented degradation, pre-registered) — bare gate control (gateOnly)",
+          "expect": {
+            "signerCalls": 0,
+            "maxSignerInFlight": 0,
+            "commitments": 0,
+            "gateRows": 0,
+            "rowlessOffers": 2,
+            "outcomes": [
+              "UNAUTHENTICATED",
+              "UNAUTHENTICATED"
+            ],
+            "replayCode": "UNAUTHENTICATED",
+            "settled": "UNAUTHENTICATED",
+            "fenceAfterSettle": "NONE",
+            "fenceStoreSize": 0
+          }
+        }
+      ],
+      "self_run": true,
+      "spend": {
+        "currency": "USD",
+        "spent": 0,
+        "cap": 0,
+        "note": "in-process deterministic battery; no network, no keys, no settlement, $0.00"
+      },
+      "notes": [
+        "Provenance: x402-foundation/x402#4198 (CoreGuard fenced purchase gate wrapper CG-X402-INTENT-FENCE/1); their pre-registration packet pinned at the SUT commit. Independent verification at the pin: their sync-guard report sha256 1049f48408f900df6368250f731bbc73735ea743c7b6d681ffcb9f6981d9d01e (6/6 agreed), their prereg run report sha256 a8726f6ad0eebeffb448c5153be58b47ebf3fe4500d2bba84a6c8ed0f4a10fe1 (2/2).",
+        "Sequence deviation disclosed (RUNBOOK v1.3 §11.1): the prereg packet was frozen (rev 2) BEFORE the recorded run, but the public announcement push happened AFTER the run executed on 2026-12-19 (canonical run window 2026-12-19T13:52:10Z–13:52:23Z UTC, artifact mtimes; the report carries no wall-clock data — fixed logical clock). Not backdated. Battery is offline in-process ($0.00, no external effects); mechanical witnesses: REPORT_SHA256 reproduced byte-identically on two consecutive runs, offline envelope verify, full sha256 pins.",
+        "Fresh-eyes review (RUNBOOK §11.3): skipped for this run — no unseen-reviewer pass before the recorded run; disclosed as a process deviation. Compensating controls: frozen packet rev 2 predates the run, deterministic sealed report, offline verification, full pins.",
+        "Row unit: verdict (no per-attempt tuples); PASS/DIVERGE/DX per docs/evidence-and-verdicts.md; expectations frozen as published — nothing re-interpreted after the run.",
+        "R6 is documentation-with-teeth (pre-registered degradation): an async authenticate silently bypasses the fence (fence store stays empty, no INTENT_FENCE_HELD is ever returned) while the bare gate refuses both offers with UNAUTHENTICATED; a future version that fences despite async auth, or a gate that tolerates one, becomes a visible mismatch.",
+        "Replay probe side effect: a replay of a RELEASED holder re-opens the fence through FENCE_OPENED; fence-state captures are taken after settle and before any replay probe.",
+        "The wrapper performs the fence claim synchronously inside reserve() and never surfaces the claim result; claim metadata (replacedReleasedPurchaseId) is observable only through fence.status(), which the battery uses for its fence-state fields.",
+        "Wait window: 0 hours — self-run, offline in-process against a pinned public commit; no live surface, no spend.",
+        "Boundary: VERIFIED != SAFE and PASS != SAFE — deterministic in-process battery; no network, no keys, no settlement; no safety, finality, conformance or production-readiness claim."
+      ],
+      "run_ts": "2026-12-19T13:52:23Z",
+      "status": {
+        "state": "verified_local",
+        "note": "12/12 PASS on the frozen expectations (exit 0): fence claim synchronous and holds across event-loop turns (R3); fence scoped by owner (R4); released-fence replacement via a fresh purchase id (R5); async authenticate silently disables the fence — documented degradation (R6); gateOnly controls behave exactly as the bare gate.",
+        "as_of": "2026-12-19"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "sut-coreguard-fence/argus-a10-offer-race-packet-v0.1.json",
+          "sha256": "50465a38f7240db3d1aafe456e90e0acd6b97cef9e03010917d5cffa3b70f341"
+        },
+        {
+          "kind": "file",
+          "path": "sut-coreguard-fence/argus-a10-offer-race.mjs",
+          "sha256": "fe4c7bd3aa3f5d594d99f4e6dafdb6fc4ecf55341f706f4d55cbdd13904806d4"
+        },
+        {
+          "kind": "file",
+          "path": "sut-coreguard-fence/FREEZE.md",
+          "sha256": "cdb59ed2b988c8191d4a91256e836e9aebbf3f04278ba1bd030dc4bb745f139e"
+        },
+        {
+          "kind": "file",
+          "path": "sut-coreguard-fence/run-2026-12-19T13:52:23Z/run.json",
+          "sha256": "3b6595a0e44b3a5b2fb9ad169e3f33e40fa99cea28999ae9b9979436c81f3ff5"
+        },
+        {
+          "kind": "file",
+          "path": "sut-coreguard-fence/run-2026-12-19T13:52:23Z/raw/run-output.txt",
+          "sha256": "4ef1d2a6964eb530501ddde7966cafc38f951ddaf7013e785fc9b097011a37b3"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/README.md",
+          "sha256": "cb5b413868767043271e654fb0a157fd661815000c6be7640d6d00aeed6b6734"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/export-hashes.json",
+          "sha256": "442d91b3864b078ac94a0120d61be3b91ecd4c3b378d74f6865f6aadc9a7f30b"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/offer-race.jsonl",
+          "sha256": "ea0fe61cdfe0229eb6f62903b768292ce0770ff2d02e270486c554fc9fd5059c"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/offer-race.jsonl.summary",
+          "sha256": "495e32b2b058dfca5894779c915de9ec723d83d012948c732227d140d4e3ef92"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/offer-race.stand.json",
+          "sha256": "de4971c629252be96c2af5e16c3dc491995edd8a29218edf1a5b61063f3a3b3e"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/sealed-envelope-argus-a10.json",
+          "sha256": "bc5fe8c70f110c16a9324e3cf20689b0e26a2d5b937352a6464715c3b16aacc2"
+        },
+        {
+          "kind": "file",
+          "path": "attestations/evidence/0040-coreguard-fence-identical-offer-race/manifest.sha256",
+          "sha256": "54de3bec769fe4feba376134e2e16dd470a1207a4f7874702e47bcbe4651e482"
+        }
+      ],
+      "prereg": {
+        "draft_id": "0040-coreguard-fence-identical-offer-race.seal.draft.json",
+        "draft_sha256": "abaa0b98782b271718d065ba40308176ea327cc683037b20bb2bb2a8bd9fab92",
+        "freeze_commit": "b53f595f71dcd571819b621aacb27922d3994804",
+        "pushed_at": "2026-12-19T14:48:13Z",
+        "wait_window_hours": 0,
+        "announcement_commit": "b53f595f71dcd571819b621aacb27922d3994804"
+      },
+      "signature": "QkB9H2AmueTkQNDKOkqz0wRHmZE3GTep76uNy3VObFm9yh7Btt+9HTrx7epD0Z5eytq9LPGs1S4sa595UYD7Bg=="
     }
   ]
 }
