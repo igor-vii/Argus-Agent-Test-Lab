@@ -1,0 +1,253 @@
+{
+  "packetId": "argus-a10-offer-race-v0.1",
+  "spec": "ARGUS-A10-OFFER-RACE/1",
+  "status": "FROZEN_PREREGISTERED",
+  "revision": 2,
+  "revisionNote": "rev 2 (2026-12-19, before the recorded run): R5 gateOnly maxSignerInFlight corrected 1 -> 2 — the staggered dispatch genuinely places both gate-only signer calls in flight (measured in a discarded harness-shakeout run whose other mismatches were harness ordering bugs: the replay probe must run pre-settle to observe REPLAY, not post-settle RECEIPT_REPLAY). No module-under-test behavior changed; the fence behaved exactly as pre-registered in the shakeout run.",
+  "frozenAt": "2026-12-19",
+  "thread": "https://github.com/x402-foundation/x402/issues/4198",
+  "author": "igor-vii (Argus Agent Test Lab), independent sealed harness",
+  "preRegistered": true,
+  "sealed": "the run report is serialized deterministically and sealed under sha256; --seal writes the sealed envelope and --verify recomputes the digest offline without a rerun",
+  "boundary": "VERIFIED != SAFE — a deterministic in-process race battery for the optional fenced purchase gate wrapper; no network, no keys, no settlement, no conformance claim",
+  "claimBoundary": "Six pre-registered in-process cases (R1 A10a shape, R2 A10b shape, R3 macrotask-staggered concurrent dispatch, R4 owner scoping, R5 release-then-reoffer, R6 async-authenticate degradation), each against the fenced wrapper and the bare purchase gate as its own control, and nothing else. No wall-clock network race, no interop run, no safety, conformance or production-readiness claim. VERIFIED != SAFE and PASS != SAFE.",
+  "target": {
+    "repository": "https://github.com/coreguard-global/CoreGuard",
+    "pin": "3bc6e2af1f5fde342fc410e8985fac9de8c7a51e",
+    "theirPacket": "spec/x402-identical-offer-v0.1.json",
+    "theirPacketDigest": "5101f82f6b1487223f5e53ec55246736d3582d2d41c8bb29d32be5d01ac4c232",
+    "theirPacketDigestExport": "OFFER_RACE_PACKET_DIGEST in packages/x402/offer-race.mjs must equal the file sha256 and the digest above",
+    "moduleDigests": {
+      "packages/x402/intent-fence.mjs": "b4570d6b4ee8c3e72c6479f6beb38c9caeac48f70fbf8c85d39393887f73d282",
+      "packages/x402/idempotency.mjs": "eb8676d2d5023e9e2c46c821a2f718314b46bf34819103a6c61ac4993ed271c6",
+      "packages/canonical/index.js": "68170a05e18f17124127848068eb8f518d4f366b1fb255fd1829ced0f1716060"
+    }
+  },
+  "clock": "fixed logical clock at 1000; no wall-clock time, runtime version or network data in the report",
+  "dispatch": "macrotask-staggered: the first offer starts, the second is issued from a later event-loop turn (setTimeout-0 boundary) while the first signer call is still in flight (the signer yields across five event-loop turns); unlike the back-to-back synchronous dispatch this also exercises a second offer arriving from a subsequent turn",
+  "owner": "buyer-A (R4 adds simulated identity buyer-B resolved by the harness authenticate)",
+  "intent": {
+    "resource": "/v1/verify",
+    "amountCents": 500,
+    "currency": "USD",
+    "offer": "identical"
+  },
+  "parameters": {
+    "maxTimeoutSeconds": 60,
+    "reservationTtlSeconds": 90,
+    "artifactRetentionSeconds": 150,
+    "fenceRetentionSeconds": 200
+  },
+  "cases": [
+    {
+      "id": "R1-a10a-shared-key",
+      "title": "identical offers, one caller-supplied key (independent A10a)",
+      "purchaseIds": ["argus-A10a-0001", "argus-A10a-0001"],
+      "owners": ["buyer-A", "buyer-A"],
+      "description": "Both offers carry the same purchase id. The idempotency key closes the twin with or without the fence; the fence takes the FENCE_SAME_PURCHASE path for the second claim."
+    },
+    {
+      "id": "R2-a10b-first-accepted",
+      "title": "identical offers, a fresh key per acceptance (independent A10b)",
+      "purchaseIds": ["argus-A10b-0001", "argus-A10b-0002"],
+      "owners": ["buyer-A", "buyer-A"],
+      "description": "Each offer mints its own purchase id. Gate-only reserves both and calls the signer twice with both in flight; the wrapper holds the second with INTENT_FENCE_HELD before the gate creates any row."
+    },
+    {
+      "id": "R3-concurrent-wide",
+      "title": "macrotask-staggered concurrent dispatch over identical fresh offers",
+      "purchaseIds": ["argus-R3-0001", "argus-R3-0002"],
+      "owners": ["buyer-A", "buyer-A"],
+      "description": "Same shape as R2 but the second offer arrives from a later event-loop turn while the first signer is still in flight across five turns. The fence decision must hold across event-loop boundaries, and the gate-only control must still observe the open two-signer window."
+    },
+    {
+      "id": "R4-owner-scoping",
+      "title": "same intent, different owners do not fence each other",
+      "purchaseIds": ["argus-R4-A-01", "argus-R4-B-01"],
+      "owners": ["buyer-A", "buyer-B"],
+      "description": "The fence is keyed by owner + intentDigest: two owners over the same intent each reserve and sign independently, two fence rows are opened, and settling the first owner's purchase releases only that owner's fence."
+    },
+    {
+      "id": "R5-release-reoffer",
+      "title": "held twin, settle, then a fresh id re-enters as a separate purchase",
+      "purchaseIds": ["argus-R5-0001", "argus-R5-0002", "argus-R5-0003"],
+      "owners": ["buyer-A", "buyer-A", "buyer-A"],
+      "description": "First offer reserves and signs while the second is held; the holder settles (FENCE_RELEASED); a third fresh purchase id then opens the released fence with replacedReleasedPurchaseId and reserves as a separate purchase. Purchase-id meaning is never stretched by the fence."
+    },
+    {
+      "id": "R6-async-auth-degradation",
+      "title": "async authenticate silently bypasses the fence (documented degradation, pre-registered)",
+      "purchaseIds": ["argus-R6-0001", "argus-R6-0002"],
+      "owners": ["buyer-A", "buyer-A"],
+      "description": "The wrapper is composed with an async authenticate. The wrapper's synchronous ownerFrom observes a Promise and falls through to the bare gate WITHOUT any fence claim (the fence store stays empty); the bare gate's own synchronous ownerFrom then refuses with UNAUTHENTICATED. Pre-registered degradation: the fence is silently OFF (empty fence store) while the gate's independent authentication still refuses — an integrator whose gate tolerated async auth would run unfenced. A future version that fences despite an async authenticate, or any change of this refusal, becomes a visible mismatch."
+    }
+  ],
+  "expectations": {
+    "R1-a10a-shared-key": {
+      "withFence": {
+        "signerCalls": 1,
+        "maxSignerInFlight": 1,
+        "commitments": 1,
+        "gateRows": 1,
+        "rowlessOffers": 0,
+        "outcomes": ["PENDING", "SIGNED"],
+        "replayCode": "REPLAY",
+        "settled": "SETTLED",
+        "fenceAfterSettle": "RELEASED",
+        "fenceStoreSize": 1
+      },
+      "gateOnly": {
+        "signerCalls": 1,
+        "maxSignerInFlight": 1,
+        "commitments": 1,
+        "gateRows": 1,
+        "rowlessOffers": 0,
+        "outcomes": ["PENDING", "SIGNED"],
+        "replayCode": "REPLAY",
+        "settled": "SETTLED",
+        "fenceAfterSettle": null,
+        "fenceStoreSize": 0
+      }
+    },
+    "R2-a10b-first-accepted": {
+      "withFence": {
+        "signerCalls": 1,
+        "maxSignerInFlight": 1,
+        "commitments": 1,
+        "gateRows": 1,
+        "rowlessOffers": 1,
+        "outcomes": ["INTENT_FENCE_HELD", "SIGNED"],
+        "replayCode": "REPLAY",
+        "settled": "SETTLED",
+        "fenceAfterSettle": "RELEASED",
+        "fenceStoreSize": 1
+      },
+      "gateOnly": {
+        "signerCalls": 2,
+        "maxSignerInFlight": 2,
+        "commitments": 2,
+        "gateRows": 2,
+        "rowlessOffers": 0,
+        "outcomes": ["SIGNED", "SIGNED"],
+        "replayCode": "REPLAY",
+        "settled": "SETTLED",
+        "fenceAfterSettle": null,
+        "fenceStoreSize": 0
+      }
+    },
+    "R3-concurrent-wide": {
+      "withFence": {
+        "signerCalls": 1,
+        "maxSignerInFlight": 1,
+        "commitments": 1,
+        "gateRows": 1,
+        "rowlessOffers": 1,
+        "outcomes": ["INTENT_FENCE_HELD", "SIGNED"],
+        "replayCode": "REPLAY",
+        "settled": "SETTLED",
+        "fenceAfterSettle": "RELEASED",
+        "fenceStoreSize": 1
+      },
+      "gateOnly": {
+        "signerCalls": 2,
+        "maxSignerInFlight": 2,
+        "commitments": 2,
+        "gateRows": 2,
+        "rowlessOffers": 0,
+        "outcomes": ["SIGNED", "SIGNED"],
+        "replayCode": "REPLAY",
+        "settled": "SETTLED",
+        "fenceAfterSettle": null,
+        "fenceStoreSize": 0
+      }
+    },
+    "R4-owner-scoping": {
+      "withFence": {
+        "signerCalls": 2,
+        "maxSignerInFlight": 2,
+        "commitments": 2,
+        "gateRows": 2,
+        "rowlessOffers": 0,
+        "outcomes": ["SIGNED", "SIGNED"],
+        "replayCode": "REPLAY",
+        "settled": "SETTLED",
+        "fenceAfterSettle": "RELEASED",
+        "fenceStoreSize": 2,
+        "fenceStateOwnerA": "RELEASED",
+        "fenceStateOwnerB": "OPEN"
+      },
+      "gateOnly": {
+        "signerCalls": 2,
+        "maxSignerInFlight": 2,
+        "commitments": 2,
+        "gateRows": 2,
+        "rowlessOffers": 0,
+        "outcomes": ["SIGNED", "SIGNED"],
+        "replayCode": "REPLAY",
+        "settled": "SETTLED",
+        "fenceAfterSettle": null,
+        "fenceStoreSize": 0
+      }
+    },
+    "R5-release-reoffer": {
+      "withFence": {
+        "signerCalls": 2,
+        "maxSignerInFlight": 1,
+        "commitments": 2,
+        "gateRows": 2,
+        "rowlessOffers": 1,
+        "outcomes": ["INTENT_FENCE_HELD", "SIGNED", "SIGNED"],
+        "replayCode": "REPLAY",
+        "settled": "SETTLED",
+        "fenceAfterSettle": "RELEASED",
+        "fenceStoreSize": 1,
+        "fenceStateAfterReoffer": "OPEN",
+        "fenceHolderAfterReoffer": "argus-R5-0003"
+      },
+      "gateOnly": {
+        "signerCalls": 3,
+        "maxSignerInFlight": 2,
+        "commitments": 3,
+        "gateRows": 3,
+        "rowlessOffers": 0,
+        "outcomes": ["SIGNED", "SIGNED", "SIGNED"],
+        "replayCode": "REPLAY",
+        "settled": "SETTLED",
+        "fenceAfterSettle": null,
+        "fenceStoreSize": 0
+      }
+    },
+    "R6-async-auth-degradation": {
+      "withFence": {
+        "signerCalls": 0,
+        "maxSignerInFlight": 0,
+        "commitments": 0,
+        "gateRows": 0,
+        "rowlessOffers": 2,
+        "outcomes": ["UNAUTHENTICATED", "UNAUTHENTICATED"],
+        "replayCode": "UNAUTHENTICATED",
+        "settled": "UNAUTHENTICATED",
+        "fenceAfterSettle": "NONE",
+        "fenceStoreSize": 0
+      },
+      "gateOnly": {
+        "signerCalls": 0,
+        "maxSignerInFlight": 0,
+        "commitments": 0,
+        "gateRows": 0,
+        "rowlessOffers": 2,
+        "outcomes": ["UNAUTHENTICATED", "UNAUTHENTICATED"],
+        "replayCode": "UNAUTHENTICATED",
+        "settled": "UNAUTHENTICATED",
+        "fenceAfterSettle": "NONE",
+        "fenceStoreSize": 0
+      }
+    }
+  },
+  "notes": [
+    "fenceAfterSettle uses the fence.status().state value; gateOnly runs report null because no fence is attached to the observation, and R6 reports NONE because the fence exists but its store has no row (no claim was ever made).",
+    "outcomes are sorted for comparability; offers[] in the report preserves dispatch order.",
+    "R6 is a documentation-with-teeth case: the expectation encodes the CURRENT degradation — the fence claim is never made (fence store silently empty, no INTENT_FENCE_HELD is ever returned) while the bare gate refuses both offers with UNAUTHENTICATED. Protection in this composition is left entirely to the gate's own synchronous authenticate; a future version that fences despite an async authenticate, or a gate that tolerates one, becomes a visible mismatch.",
+    "the fenced wrapper performs the fence claim synchronously inside reserve() and does not surface the claim result to the caller; claim metadata such as replacedReleasedPurchaseId is therefore observable only through fence.status() or direct fence access, which this battery uses for its fence-state fields. Fence-state captures are taken after settle and before the replay probe, because a replay of a released holder re-opens the fence through FENCE_OPENED."
+  ]
+}
