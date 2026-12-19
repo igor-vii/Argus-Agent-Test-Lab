@@ -28,8 +28,10 @@ settlement.
 **How to verify.**
 1. `sha256sum -c attestations/evidence/0040-coreguard-fence-identical-offer-race/manifest.sha256`
 2. `node tools/registry/verify-registry.mjs` (registry unchanged by the run; head must not move)
-3. Offline envelope verify (no CoreGuard checkout needed):
-   `node sut-coreguard-fence/argus-a10-offer-race.mjs --verify attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/sealed-envelope-argus-a10.json`
+3. Envelope digest verify (deterministic bytes; needs the packet file and the pinned
+   CoreGuard checkout — the harness pins SUT digests on every invocation, --verify included):
+   `git clone https://github.com/coreguard-global/CoreGuard && cd CoreGuard && git checkout 3bc6e2af1f5fde342fc410e8985fac9de8c7a51e && cd ..`
+   `node sut-coreguard-fence/argus-a10-offer-race.mjs --coreguard ./CoreGuard --packet sut-coreguard-fence/argus-a10-offer-race-packet-v0.1.json --verify attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/sealed-envelope-argus-a10.json`
    → `ARGUS-A10-OFFER-RACE VERIFY OK — report sha256 dd41bea40cb77f3127964581c517a4587d3c806edbe296df5f0fcc243b11c93a`
 4. Full re-run (deterministic): clone coreguard-global/CoreGuard, `git checkout 3bc6e2af1f5fde342fc410e8985fac9de8c7a51e`, then
    `node sut-coreguard-fence/argus-a10-offer-race.mjs --coreguard ./CoreGuard`

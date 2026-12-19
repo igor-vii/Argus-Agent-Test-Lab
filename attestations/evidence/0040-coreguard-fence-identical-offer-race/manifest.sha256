@@ -3,7 +3,7 @@ fe4c7bd3aa3f5d594d99f4e6dafdb6fc4ecf55341f706f4d55cbdd13904806d4  sut-coreguard-
 cdb59ed2b988c8191d4a91256e836e9aebbf3f04278ba1bd030dc4bb745f139e  sut-coreguard-fence/FREEZE.md
 3b6595a0e44b3a5b2fb9ad169e3f33e40fa99cea28999ae9b9979436c81f3ff5  sut-coreguard-fence/run-2026-12-19T13:52:23Z/run.json
 4ef1d2a6964eb530501ddde7966cafc38f951ddaf7013e785fc9b097011a37b3  sut-coreguard-fence/run-2026-12-19T13:52:23Z/raw/run-output.txt
-4394817e5cae5042328512b2d698bae3935db8b5da2f9d61259481a58df9bf22  attestations/evidence/0040-coreguard-fence-identical-offer-race/README.md
+cb5b413868767043271e654fb0a157fd661815000c6be7640d6d00aeed6b6734  attestations/evidence/0040-coreguard-fence-identical-offer-race/README.md
 442d91b3864b078ac94a0120d61be3b91ecd4c3b378d74f6865f6aadc9a7f30b  attestations/evidence/0040-coreguard-fence-identical-offer-race/export-hashes.json
 ea0fe61cdfe0229eb6f62903b768292ce0770ff2d02e270486c554fc9fd5059c  attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/offer-race.jsonl
 495e32b2b058dfca5894779c915de9ec723d83d012948c732227d140d4e3ef92  attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/offer-race.jsonl.summary
