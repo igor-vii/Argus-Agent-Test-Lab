@@ -1,0 +1,18 @@
+{
+  "pack": "0040-coreguard-fence-identical-offer-race",
+  "run": "2026-12-19T13:52:23Z",
+  "unit": "verdict",
+  "rows": 12,
+  "PASS": 12,
+  "DIVERGE": 0,
+  "DX": 0,
+  "record_type_rule": "seal if all rows PASS, finding if any row DIVERGEs",
+  "coreguard_pin": "3bc6e2af1f5fde342fc410e8985fac9de8c7a51e",
+  "packet_sha256": "50465a38f7240db3d1aafe456e90e0acd6b97cef9e03010917d5cffa3b70f341",
+  "harness_sha256": "fe4c7bd3aa3f5d594d99f4e6dafdb6fc4ecf55341f706f4d55cbdd13904806d4",
+  "envelope_sha256": "bc5fe8c70f110c16a9324e3cf20689b0e26a2d5b937352a6464715c3b16aacc2",
+  "report_sha256": "dd41bea40cb77f3127964581c517a4587d3c806edbe296df5f0fcc243b11c93a",
+  "report_bytes": 14403,
+  "determinism": "REPORT_SHA256 reproduced byte-identically on two consecutive runs",
+  "boundary": "VERIFIED != SAFE and PASS != SAFE"
+}

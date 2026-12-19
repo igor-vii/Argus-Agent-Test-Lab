@@ -1,0 +1,32 @@
+{
+  "run": "2026-12-19T13:52:23Z",
+  "platform_kind": "sandbox-stand",
+  "engine": {
+    "name": "argus-a10-offer-race.mjs (dedicated sealed harness)",
+    "version_or_digest": "fe4c7bd3aa3f5d594d99f4e6dafdb6fc4ecf55341f706f4d55cbdd13904806d4"
+  },
+  "scenarios": {
+    "source": "sut-coreguard-fence/argus-a10-offer-race-packet-v0.1.json (rev 2, FROZEN_PREREGISTERED)",
+    "digest": "50465a38f7240db3d1aafe456e90e0acd6b97cef9e03010917d5cffa3b70f341"
+  },
+  "sut": {
+    "repository": "https://github.com/coreguard-global/CoreGuard",
+    "pin": "3bc6e2af1f5fde342fc410e8985fac9de8c7a51e",
+    "wrapper": "createFencedPurchaseGate (CG-X402-INTENT-FENCE/1)",
+    "module_digests": {
+      "packages/x402/intent-fence.mjs": "b4570d6b4ee8c3e72c6479f6beb38c9caeac48f70fbf8c85d39393887f73d282",
+      "packages/x402/idempotency.mjs": "eb8676d2d5023e9e2c46c821a2f718314b46bf34819103a6c61ac4993ed271c6",
+      "packages/canonical/index.js": "68170a05e18f17124127848068eb8f518d4f366b1fb255fd1829ced0f1716060"
+    },
+    "their_packet": {
+      "path": "spec/x402-identical-offer-v0.1.json",
+      "bytes": 4673,
+      "sha256": "5101f82f6b1487223f5e53ec55246736d3582d2d41c8bb29d32be5d01ac4c232"
+    }
+  },
+  "signer_mechanism": "deterministic in-process signer stub; no real keys, no network",
+  "oracle": "harness asserts every frozen expectation field from the packet; report serialized deterministically and sealed under sha256; --verify recomputes the digest offline without a rerun",
+  "channels": "in-process only; no network sockets",
+  "clock": "fixed logical clock at 1000; no wall-clock data in the report",
+  "boundary": "VERIFIED != SAFE and PASS != SAFE"
+}
