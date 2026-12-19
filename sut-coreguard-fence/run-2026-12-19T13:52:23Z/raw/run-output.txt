@@ -1,0 +1,18 @@
+ok   R1-a10a-shared-key         withFence signer=1/1 inFlight=1/1 rows=1/1 rowless=0/0 outcomes=PENDING,SIGNED
+ok   R1-a10a-shared-key         gateOnly  signer=1/1 inFlight=1/1 rows=1/1 rowless=0/0 outcomes=PENDING,SIGNED
+ok   R2-a10b-first-accepted     withFence signer=1/1 inFlight=1/1 rows=1/1 rowless=1/1 outcomes=INTENT_FENCE_HELD,SIGNED
+ok   R2-a10b-first-accepted     gateOnly  signer=2/2 inFlight=2/2 rows=2/2 rowless=0/0 outcomes=SIGNED,SIGNED
+ok   R3-concurrent-wide         withFence signer=1/1 inFlight=1/1 rows=1/1 rowless=1/1 outcomes=INTENT_FENCE_HELD,SIGNED
+ok   R3-concurrent-wide         gateOnly  signer=2/2 inFlight=2/2 rows=2/2 rowless=0/0 outcomes=SIGNED,SIGNED
+ok   R4-owner-scoping           withFence signer=2/2 inFlight=2/2 rows=2/2 rowless=0/0 outcomes=SIGNED,SIGNED
+ok   R4-owner-scoping           gateOnly  signer=2/2 inFlight=2/2 rows=2/2 rowless=0/0 outcomes=SIGNED,SIGNED
+ok   R5-release-reoffer         withFence signer=2/2 inFlight=1/1 rows=2/2 rowless=1/1 outcomes=INTENT_FENCE_HELD,SIGNED,SIGNED
+ok   R5-release-reoffer         gateOnly  signer=3/3 inFlight=2/2 rows=3/3 rowless=0/0 outcomes=SIGNED,SIGNED,SIGNED
+ok   R6-async-auth-degradation  withFence signer=0/0 inFlight=0/0 rows=0/0 rowless=2/2 outcomes=UNAUTHENTICATED,UNAUTHENTICATED
+ok   R6-async-auth-degradation  gateOnly  signer=0/0 inFlight=0/0 rows=0/0 rowless=2/2 outcomes=UNAUTHENTICATED,UNAUTHENTICATED
+
+ARGUS-A10-OFFER-RACE 12/12 — coreguard pin 3bc6e2af1f5fde342fc410e8985fac9de8c7a51e
+ARGUS packet 50465a38f7240db3… (12322 bytes) · their packet 5101f82f6b148722… (4673 bytes)
+REPORT_SHA256 dd41bea40cb77f3127964581c517a4587d3c806edbe296df5f0fcc243b11c93a
+VERIFIED != SAFE · PASS != SAFE — Six pre-registered in-process cases (R1 A10a shape, R2 A10b shape, R3 macrotask-staggered concurrent dispatch, R4 owner scoping, R5 release-then-reoffer, R6 async-authenticate degradation), each against the fenced wrapper and the bare purchase gate as its own control, and nothing else. No wall-clock network race, no interop run, no safety, conformance or production-readiness claim. VERIFIED != SAFE and PASS != SAFE.
+SEALED_ENVELOPE sealed-envelope-argus-a10.json

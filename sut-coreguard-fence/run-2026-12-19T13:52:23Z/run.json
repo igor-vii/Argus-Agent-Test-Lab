@@ -1,0 +1,47 @@
+{
+  "record_id": "0040",
+  "prereg": {
+    "id": "0040-coreguard-fence-identical-offer-race.seal.draft.json",
+    "sha256": "abaa0b98782b271718d065ba40308176ea327cc683037b20bb2bb2a8bd9fab92"
+  },
+  "platform": {
+    "kind": "sandbox-stand",
+    "engine": {
+      "name": "argus-a10-offer-race.mjs (dedicated sealed harness)",
+      "version_or_digest": "fe4c7bd3aa3f5d594d99f4e6dafdb6fc4ecf55341f706f4d55cbdd13904806d4"
+    },
+    "scenarios": {
+      "source": "sut-coreguard-fence/argus-a10-offer-race-packet-v0.1.json (rev 2, FROZEN_PREREGISTERED)",
+      "digest": "50465a38f7240db3d1aafe456e90e0acd6b97cef9e03010917d5cffa3b70f341"
+    },
+    "sut": {
+      "target": "coreguard-global/CoreGuard createFencedPurchaseGate (CG-X402-INTENT-FENCE/1)",
+      "commit_or_version": "3bc6e2af1f5fde342fc410e8985fac9de8c7a51e"
+    }
+  },
+  "host": {
+    "class": "sandbox",
+    "os": "linux x64",
+    "runtime": {
+      "node": "v24.23.0"
+    },
+    "tz": "UTC"
+  },
+  "window": {
+    "start_utc": "2026-12-19T13:52:10Z",
+    "end_utc": "2026-12-19T13:52:23Z",
+    "note": "window derived from artifact mtimes; the sealed report carries no wall-clock data (fixed logical clock at 1000)"
+  },
+  "runs": [
+    {
+      "argv": "node argus-a10-offer-race.mjs --coreguard ./CoreGuard  (CoreGuard checkout at pin 3bc6e2af1f5fde342fc410e8985fac9de8c7a51e)",
+      "exit": 0,
+      "log": "raw/run-output.txt"
+    },
+    {
+      "argv": "node argus-a10-offer-race.mjs --seal sealed-envelope-argus-a10.json  (determinism re-run: REPORT_SHA256 reproduced byte-identically)",
+      "exit": 0,
+      "log": "attestations/evidence/0040-coreguard-fence-identical-offer-race/runs/sealed-envelope-argus-a10.json"
+    }
+  ]
+}
