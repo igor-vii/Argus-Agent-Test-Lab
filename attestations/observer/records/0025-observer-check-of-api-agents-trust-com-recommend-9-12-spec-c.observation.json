@@ -1,0 +1,374 @@
+{
+  "seq": "0025",
+  "record_id": "argus-observer-0025",
+  "issued_at": "2026-12-21T13:31:09.714Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "c4c1fed68a5c495151c6de0515573513747e48b6623dfe33b083636a032b9bb8",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of api.agents-trust.com/recommend — 9/12 spec checks (deviations: asset_checksum, payto_valid, domain_extra)",
+  "subject": {
+    "url": "https://api.agents-trust.com/recommend",
+    "url_normalized": "https://api.agents-trust.com/recommend",
+    "kind": "x402_service",
+    "listing_id": "d44dc5",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 9/12 checks pass; deterministic deviations: asset_checksum, payto_valid, domain_extra. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-21T13:30:40.612Z",
+  "result": "CONCLUSIVE_ISSUES",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "detail": "x402Version=2"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "detail": "3 accept entries"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "detail": "exact, exact, exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "detail": "eip155:8453, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": false,
+      "detail": "0x833589fC…, EPjFWdd5Au…, 31566704…"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": false,
+      "detail": "3 payTo values checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "detail": "10000, 10000, 10000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "detail": "300s, 300s, 300s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": false,
+      "detail": "USD Coin/2, —/—, —/—"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://api.agents-trust.com/recommend",
+      "description": "API recommendation and x402 discovery for your task. Required query: need. Which API should I call? Recommends which x402 API to use for any task, with evidence. Describe a task in plain words. Compare up to five paid APIs, URLs, prices, payment networks and invocation details. Includes paid delivery evidence and risk flags. Provider calls are paid separately. No picks / non-2xx is never charged. Required: need=. Discovery quote only; signed requests without need are rejected.",
+      "mimeType": "application/json",
+      "serviceName": "Agents Trust",
+      "tags": [
+        "recommendation",
+        "trust score x402",
+        "find paid api",
+        "compare paid APIs",
+        "recommend x402 service"
+      ]
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "amount": "10000",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "4syngecZXG1XeiVffWC1vLxpwxHyZnZj8gtBZyJt5DRX",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k",
+        "asset": "31566704",
+        "amount": "10000",
+        "payTo": "N6PN2Z6Q2JZV6SKWRN7WO334NPUBEPDPBABOZTRRVN5GAPKQGDZQ6VWW6Q",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "feePayer": "ZMFK2OI7ZBD2U27ISERZC4S6LKM6WMFJPZQ4MYNJDZ2VNBNMBA67RA22AA"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "category": "search",
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "need": "weather forecast",
+              "view": "compact"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "picks": [
+                {
+                  "url": "https://api.ideafactorylab.org/x402/weather",
+                  "description": "Current weather for any city. Pass ?city=London",
+                  "risk_flags": [
+                    "SELLER_DESCRIPTION_UNVERIFIED",
+                    "REQUIRED_INPUT_UNKNOWN"
+                  ],
+                  "selected_offer": {
+                    "price_usd": 0.001,
+                    "network": "eip155:8453"
+                  },
+                  "delivery_verification": {
+                    "status": "verified",
+                    "delivery_result": "delivered"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "required": [
+            "input"
+          ],
+          "properties": {
+            "input": {
+              "type": "object",
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "properties": {
+                "type": {
+                  "const": "http"
+                },
+                "method": {
+                  "const": "GET"
+                },
+                "queryParams": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "need"
+                  ],
+                  "properties": {
+                    "need": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 300,
+                      "description": "A phrase describing the required work, with at least two letters or digits. The limit counts Unicode characters in the original input, including whitespace. Accepted text is normalized without truncation and matched against indexed endpoint descriptions."
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 5,
+                      "default": 3,
+                      "description": "Maximum number of picks. Fewer results are returned when evidence is insufficient."
+                    },
+                    "live": {
+                      "type": "integer",
+                      "enum": [
+                        1
+                      ],
+                      "default": 1,
+                      "description": "Only live=1 is supported. See OpenAPI for the liveness policy."
+                    },
+                    "max_price_usd": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Maximum nominal USD price of the selected provider offer. Separate from the 0.01 USDC recommendation fee. The provider challenge at call time is authoritative."
+                    },
+                    "chain": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]{2,16}:[A-Za-z0-9_=-]{1,64}$",
+                      "description": "Provider payment network in CAIP-2 form, such as eip155:8453. This does not identify the blockchain analyzed by the service."
+                    },
+                    "view": {
+                      "type": "string",
+                      "enum": [
+                        "legacy",
+                        "compact",
+                        "evidence",
+                        "debug"
+                      ],
+                      "default": "legacy",
+                      "description": "Legacy preserves successful-response fields and types. The other views use recommend.v2. Compact includes routing facts, evidence adds measurements, and debug adds bounded retrieval diagnostics."
+                    }
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object",
+                  "required": [
+                    "picks"
+                  ],
+                  "properties": {
+                    "picks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "url",
+                          "description",
+                          "selected_offer",
+                          "risk_flags",
+                          "delivery_verification"
+                        ],
+                        "properties": {
+                          "url": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "selected_offer": {
+                            "anyOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "price_usd",
+                                  "network"
+                                ],
+                                "properties": {
+                                  "price_usd": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ]
+                                  },
+                                  "network": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "risk_flags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "delivery_verification": {
+                            "type": "object",
+                            "required": [
+                              "status"
+                            ],
+                            "properties": {
+                              "status": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "not_tested",
+                                  "verified",
+                                  "quality_issue",
+                                  "failed_delivery",
+                                  null
+                                ]
+                              },
+                              "delivery_result": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "access": {
+      "mode": "free",
+      "notice": "Free trial until 2026-12-23T12:00:00.000Z: sign an x402 payment of $0; no funds move. Normally 0.01 USDC.",
+      "free_trial_until": "2026-12-23T12:00:00.000Z",
+      "normally": "0.01 USDC"
+    }
+  },
+  "error": null,
+  "evidence": [],
+  "signature": "KQ9UWJe5rcX9RmCJCDx1ztrMKJjsQEOlMvz5LMs7fdoSpHHB0VwabV2GGMeWpuZUtAgQG7oCnOK6U2YaQgY5Bw=="
+}

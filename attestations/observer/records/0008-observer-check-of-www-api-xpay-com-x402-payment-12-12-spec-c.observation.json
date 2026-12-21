@@ -1,0 +1,219 @@
+{
+  "seq": "0008",
+  "record_id": "argus-observer-0008",
+  "issued_at": "2026-12-21T13:31:09.698Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "7fd28c31b312f6d8fcbd8ada8c3bc8a2fe104b24b8275b62d22ad81b45bb90a5",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of www.api-xpay.com/x402/payment — 12/12 spec checks (all pass)",
+  "subject": {
+    "url": "https://www.api-xpay.com/x402/payment",
+    "url_normalized": "https://www.api-xpay.com/x402/payment",
+    "kind": "x402_service",
+    "listing_id": "537fad",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 12/12 checks pass. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-21T13:29:33.378Z",
+  "result": "CONCLUSIVE_PASS",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "detail": "x402Version=2"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": true,
+      "detail": "0x833589fC…"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": true,
+      "detail": "1 payTo value checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "detail": "5000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "detail": "60s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": true,
+      "detail": "USD Coin/2"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "PAYMENT-SIGNATURE header is required",
+    "resource": {
+      "url": "https://www.api-xpay.com/x402/payment",
+      "description": "Payment receipt with transaction details",
+      "mimeType": "application/json",
+      "serviceName": "X Pay",
+      "iconUrl": "https://www.api-xpay.com/logo.png",
+      "tags": [
+        "payment",
+        "receipt",
+        "usdc",
+        "transaction",
+        "settlement"
+      ]
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x589a2314a2E05F45e40C4823Da3Ba58D421dB3d8",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://www.api-xpay.com/x402/payment",
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET"
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "success": true,
+              "service": "X Pay",
+              "payment": {
+                "requestId": "req_abc123",
+                "amount": "0.005",
+                "asset": "USDC",
+                "network": "base",
+                "payer": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb0",
+                "receiver": "0x589a2314a2E05F45e40C4823Da3Ba58D421dB3d8",
+                "transactionHash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+              }
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "headers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "error": null,
+  "evidence": [],
+  "signature": "kZx+AkQ+LerXqeCBBBWYO2wPmc2q1bXybcjkWmq7jqZx+GKwPW+BlZSwQ0agbOIEKJefNezhPKpHm52E2yPPCQ=="
+}

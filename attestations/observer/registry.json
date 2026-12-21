@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "manual_candidates": [],
+  "listings": {
+    "https://keyring-agent.blockchhub.link/api/send-native": {
+      "id": "b1b6ad",
+      "url": "https://keyring-agent.blockchhub.link/api/send-native",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859757189,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798464557189
+    },
+    "https://keyring-agent.blockchhub.link/api/send-token": {
+      "id": "904a57",
+      "url": "https://keyring-agent.blockchhub.link/api/send-token",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859761188,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798464561188
+    },
+    "https://www.api-xpay.com/x402/quote": {
+      "id": "1e6656",
+      "url": "https://www.api-xpay.com/x402/quote",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859765516,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464565516
+    },
+    "https://www.api-xpay.com/x402/ping": {
+      "id": "f28302",
+      "url": "https://www.api-xpay.com/x402/ping",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859769374,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464569374
+    },
+    "https://www.api-xpay.com/x402/payment": {
+      "id": "537fad",
+      "url": "https://www.api-xpay.com/x402/payment",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859773378,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464573378
+    },
+    "https://api.mrscraper.com/v1/cdp/web-search": {
+      "id": "36b5c3",
+      "url": "https://api.mrscraper.com/v1/cdp/web-search",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859777453,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798464577453
+    },
+    "https://api.mrscraper.com/v1/cdp/scrape-html": {
+      "id": "4827dc",
+      "url": "https://api.mrscraper.com/v1/cdp/scrape-html",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859781439,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798464581439
+    },
+    "https://api.mrscraper.com/v1/cdp/scrape-brand": {
+      "id": "d003e1",
+      "url": "https://api.mrscraper.com/v1/cdp/scrape-brand",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859785441,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798464585441
+    },
+    "https://api.mrscraper.com/v1/cdp/scrape-json": {
+      "id": "164fb9",
+      "url": "https://api.mrscraper.com/v1/cdp/scrape-json",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859789441,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798464589441
+    },
+    "https://api.mrscraper.com/v1/cdp/get-screenshot": {
+      "id": "8f99e8",
+      "url": "https://api.mrscraper.com/v1/cdp/get-screenshot",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859793441,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798464593441
+    },
+    "https://api.mrscraper.com/v1/cdp/scrape-markdown": {
+      "id": "649442",
+      "url": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859797443,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798464597443
+    },
+    "https://www.api-xpay.com/x402/uuid": {
+      "id": "91ec4b",
+      "url": "https://www.api-xpay.com/x402/uuid",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859799634,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464599634
+    },
+    "https://www.api-xpay.com/x402/network": {
+      "id": "9f6054",
+      "url": "https://www.api-xpay.com/x402/network",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859803627,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464603627
+    },
+    "https://www.api-xpay.com/x402/time": {
+      "id": "6e40b5",
+      "url": "https://www.api-xpay.com/x402/time",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859807637,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464607637
+    },
+    "https://www.api-xpay.com/x402/status": {
+      "id": "ac396c",
+      "url": "https://www.api-xpay.com/x402/status",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859811623,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464611623
+    },
+    "https://www.api-xpay.com/x402/random": {
+      "id": "d108df",
+      "url": "https://www.api-xpay.com/x402/random",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859815618,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464615618
+    },
+    "https://www.api-xpay.com/x402/ip": {
+      "id": "d7dccc",
+      "url": "https://www.api-xpay.com/x402/ip",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859819623,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464619623
+    },
+    "https://x402.tbs-digital.com/weather/current": {
+      "id": "6dbbc0",
+      "url": "https://x402.tbs-digital.com/weather/current",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859824092,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464624092
+    },
+    "https://www.blockchainiq.co/api/x402/v1/brief": {
+      "id": "bb66bc",
+      "url": "https://www.blockchainiq.co/api/x402/v1/brief",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859828189,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798464628189
+    },
+    "https://tariffmonkee.com/paid/ping": {
+      "id": "9c86ca",
+      "url": "https://tariffmonkee.com/paid/ping",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 9,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859832209,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 9,
+      "checks_total": 12,
+      "next_check_at": 1798464632209
+    },
+    "https://api.402rates.com/v1/ping": {
+      "id": "499e79",
+      "url": "https://api.402rates.com/v1/ping",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859836419,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798464636419
+    },
+    "https://api.agents-trust.com/recommend": {
+      "id": "d44dc5",
+      "url": "https://api.agents-trust.com/recommend",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 9,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859840612,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 9,
+      "checks_total": 12,
+      "next_check_at": 1798464640612
+    },
+    "https://crypto.apitoll.cloud/v1/crypto/price": {
+      "id": "00a389",
+      "url": "https://crypto.apitoll.cloud/v1/crypto/price",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859844751,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798464644751
+    },
+    "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools": {
+      "id": "cdd6ba",
+      "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {},
+      "last_checked_at": 1797859752483,
+      "last_result": "UNKNOWN",
+      "error_detail": "robots.txt disallow",
+      "next_check_at": 1797946152483
+    },
+    "https://api.kadec0.xyz/v1/token-price": {
+      "id": "cb803a",
+      "url": "https://api.kadec0.xyz/v1/token-price",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859848988,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464648988
+    },
+    "https://api.bitrefill.com/x402/gift-cards/search": {
+      "id": "252433",
+      "url": "https://api.bitrefill.com/x402/gift-cards/search",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 9,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859853442,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 9,
+      "checks_total": 12,
+      "next_check_at": 1798464653442
+    },
+    "https://x402.clashofcoins.com/x402/cheap-health": {
+      "id": "f1c462",
+      "url": "https://x402.clashofcoins.com/x402/cheap-health",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859857509,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464657509
+    },
+    "https://agi.apify.com/protocols/x402/prepaid-tokens": {
+      "id": "77c078",
+      "url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 11,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859861562,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 11,
+      "checks_total": 12,
+      "next_check_at": 1798464661562
+    },
+    "https://api.stablecoingateways.com/v1/fx/rates": {
+      "id": "94976d",
+      "url": "https://api.stablecoingateways.com/v1/fx/rates",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 9,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859865592,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 9,
+      "checks_total": 12,
+      "next_check_at": 1798464665592
+    },
+    "https://kushbitx.com/api/agentproof-quick-check": {
+      "id": "f6d883",
+      "url": "https://kushbitx.com/api/agentproof-quick-check",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797859752483,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-21": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797859869622,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798464669622
+    }
+  },
+  "updated_at": "2026-12-21T13:31:09.622Z"
+}

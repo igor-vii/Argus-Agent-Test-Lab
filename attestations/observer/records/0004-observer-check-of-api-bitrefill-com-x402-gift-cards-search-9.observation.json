@@ -1,0 +1,340 @@
+{
+  "seq": "0004",
+  "record_id": "argus-observer-0004",
+  "issued_at": "2026-12-21T13:31:09.694Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "af538c0db2471da5ffc24618bf63b058f1d67328990a7350d53ce79842470eae",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of api.bitrefill.com/x402/gift-cards/search — 9/12 spec checks (deviations: asset_checksum, payto_valid, domain_extra)",
+  "subject": {
+    "url": "https://api.bitrefill.com/x402/gift-cards/search",
+    "url_normalized": "https://api.bitrefill.com/x402/gift-cards/search",
+    "kind": "x402_service",
+    "listing_id": "252433",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 9/12 checks pass; deterministic deviations: asset_checksum, payto_valid, domain_extra. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-21T13:30:53.442Z",
+  "result": "CONCLUSIVE_ISSUES",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "detail": "x402Version=2"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "detail": "7 accept entries"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "detail": "exact, exact, exact, exact, exact, exact, exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "detail": "eip155:8453, eip155:42161, eip155:42161, eip155:137, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, lnbtc:000000000019d6689c085ae165831e93"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": false,
+      "detail": "0x833589fC…, 0xaf88d065…, 0xFd086bC7…, 0x3c499c54…, EPjFWdd5Au…, Es9vMFrzaC…, BTC…"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": false,
+      "detail": "7 payTo values checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "detail": "2000, 2000, 2000, 2000, 2000, 2000, 5000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "detail": "300s, 300s, 300s, 300s, 300s, 300s, 300s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": false,
+      "detail": "USD Coin/2, USD Coin/2, USD₮0/1, USD Coin/2, —/—, —/—, —/—"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://api.bitrefill.com/x402/gift-cards/search",
+      "description": "Search 10,000+ gift card & voucher brands across 180+ countries by name and country. Pay in USDC via x402, no account.",
+      "mimeType": "application/json",
+      "serviceName": "Bitrefill",
+      "tags": [
+        "gift-cards",
+        "vouchers",
+        "search",
+        "usdc",
+        "base",
+        "solana"
+      ],
+      "iconUrl": "https://www.bitrefill.com/android-chrome-512x512.png"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:42161",
+        "amount": "2000",
+        "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+        "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:42161",
+        "amount": "2000",
+        "asset": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+        "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD₮0",
+          "version": "1"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:137",
+        "amount": "2000",
+        "asset": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+        "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "amount": "2000",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "5yASLjtNssGXDv6bR9e71WXKxRymDiUzbgkGPqkQNgRn",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "amount": "2000",
+        "asset": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "payTo": "5yASLjtNssGXDv6bR9e71WXKxRymDiUzbgkGPqkQNgRn",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "lnbtc:000000000019d6689c085ae165831e93",
+        "amount": "5000",
+        "asset": "BTC",
+        "payTo": "03c913d061dfe0adbfd87c0e98e66033be0dbbb2413de26bd363c63970480a9a80",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "assetTransferMethod": "bolt11",
+          "paymentFlow": "upfront",
+          "requestHash": "8cbf8039b72b4b99680ffa9a7faa12fe094d24dac3f404035bb39af1bb41fbe1",
+          "requestBindingProfile": "http:1",
+          "requestBindingParams": {
+            "headers": []
+          },
+          "invoice": "lnbc50n1p4jj2stpp5f8sv6h7mpsj2f8cyujvk528t0dkdtk8kkmu2wefv9wt5q669u2eqhp53jlcqwdh9d9ej6q0l2d8l2sjlcy56fx6c06qgq6mkwd0rw6pl0sscqzxgxqzfvsp536fjrl9xyx3z4jtrtk783y3lm6uzx0lk0xk3t06cnlyz4s8q2j9q9qxpqysgq53lxkl8xjqkedrxyr8ak3nyzeg8zslvfvt3frcqsmh3vm4h0a89s48wkx95e7gd4f7j5e4fvur9wz2hn4qgqnn0jkzu38a9ye5w3h9qq87d5a7"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "q": "amazon",
+              "country": "US"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "products": [
+                {
+                  "slug": "amazon-us",
+                  "name": "Amazon",
+                  "country": "US",
+                  "recipient_type": "none",
+                  "in_stock": true
+                },
+                {
+                  "slug": "steam",
+                  "name": "Steam",
+                  "country": "US",
+                  "recipient_type": "none",
+                  "in_stock": true
+                }
+              ],
+              "next_step": {
+                "url": "/x402/products/detail",
+                "body": {
+                  "slug": "<product slug from results>"
+                }
+              }
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string",
+                      "description": "Search query (brand or product name). A name search also returns out-of-stock matches, marked in_stock: false; among equally good matches, in-stock products come first. Out-of-stock products cannot be bought now."
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "Optional ISO 3166-1 alpha-2 country code filter; omit for all countries (global results)"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      },
+      "builder-code": {
+        "info": {
+          "a": "bc_suil8bdj"
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,32}$",
+              "description": "App builder code"
+            },
+            "w": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,32}$",
+              "description": "Wallet builder code"
+            },
+            "s": {
+              "type": "array",
+              "maxItems": 11,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]{1,32}$"
+              },
+              "description": "Service builder codes"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "error": null,
+  "evidence": [],
+  "signature": "PLesw0MN38sKt5c+hAN6ZUFM6d/+dxNGMzU9DQXz83tLlvdHec04OtBip3m87hmcIjgKOKyvIF6wBgIZs6W/Cw=="
+}

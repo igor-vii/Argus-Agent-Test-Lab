@@ -1,0 +1,433 @@
+{
+  "seq": "0016",
+  "record_id": "argus-observer-0016",
+  "issued_at": "2026-12-21T13:31:09.706Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "d7c0122bb4728af8047c0d7143996fe3d3bc7b89bf9bb68b31404e81932d262c",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of api.stablecoingateways.com/v1/fx/rates — 9/12 spec checks (deviations: asset_checksum, amount_atomic, domain_extra)",
+  "subject": {
+    "url": "https://api.stablecoingateways.com/v1/fx/rates",
+    "url_normalized": "https://api.stablecoingateways.com/v1/fx/rates",
+    "kind": "x402_service",
+    "listing_id": "94976d",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 9/12 checks pass; deterministic deviations: asset_checksum, amount_atomic, domain_extra. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-21T13:31:05.592Z",
+  "result": "CONCLUSIVE_ISSUES",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "detail": "x402Version=2"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "detail": "5 accept entries"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "detail": "exact, exact, exact, exact, exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "detail": "eip155:8453, xrpl:0, xrpl:0, eip155:84532, xrpl:1"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": false,
+      "detail": "0x833589fC…, XRP…, 524C555344…, 0x036CbD53…, XRP…"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": true,
+      "detail": "5 payTo values checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": false,
+      "detail": "1000, 1365, 0.001, 1000, 1365"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "detail": "600s, 600s, 600s, 600s, 600s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": false,
+      "detail": "USD Coin/2, —/—, —/—, USDC/2, —/—"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "PAYMENT-SIGNATURE header is required",
+    "resource": {
+      "url": "https://api.stablecoingateways.com/v1/fx/rates",
+      "description": "ECB euro reference rates: currency exchange rates (euro foreign exchange reference rates) from the European Central Bank for 29 currencies plus EUR (USD, GBP, JPY, CHF, CNY...), latest or historical for any day in the last 90 days, with cross rates for any base and optional amount conversion (e.g. 100 USD to EUR). For invoicing, pricing and reporting. Reference rates, not transaction rates. Source: ECB; free at ecb.europa.eu. Signed receipt.",
+      "mimeType": "application/json",
+      "serviceName": "Stablecoin Gateways",
+      "tags": [
+        "fx",
+        "exchange-rates",
+        "euro-reference-rates",
+        "currency-conversion",
+        "ecb"
+      ]
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x39BF4378b74f9E19c5113b00b01f57d94537bad1",
+        "maxTimeoutSeconds": 600,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2",
+          "invoiceId": "1797860463-a2fec12080fd4c4b-d1365-78e657bc0fe234fdf97b3d1e"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "xrpl:0",
+        "amount": "1365",
+        "asset": "XRP",
+        "payTo": "r3BsahzSMtF4HiJuL8HMf1se6T1JtMB6hg",
+        "maxTimeoutSeconds": 600,
+        "extra": {
+          "invoiceId": "1797860463-a2fec12080fd4c4b-d1365-78e657bc0fe234fdf97b3d1e",
+          "sourceTag": 26100007
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "xrpl:0",
+        "amount": "0.001",
+        "asset": "524C555344000000000000000000000000000000",
+        "payTo": "r3BsahzSMtF4HiJuL8HMf1se6T1JtMB6hg",
+        "maxTimeoutSeconds": 600,
+        "extra": {
+          "issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
+          "invoiceId": "1797860463-a2fec12080fd4c4b-d1365-78e657bc0fe234fdf97b3d1e",
+          "sourceTag": 804681468
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:84532",
+        "amount": "1000",
+        "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "payTo": "0x3177FA489523ddF60f293898f7Ee5912576f3d9b",
+        "maxTimeoutSeconds": 600,
+        "extra": {
+          "name": "USDC",
+          "version": "2",
+          "invoiceId": "1797860463-a2fec12080fd4c4b-d1365-78e657bc0fe234fdf97b3d1e"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "xrpl:1",
+        "amount": "1365",
+        "asset": "XRP",
+        "payTo": "rDbkEYdqLHcnWAHAVFwhH6KM6puCPbXNgs",
+        "maxTimeoutSeconds": 600,
+        "extra": {
+          "invoiceId": "1797860463-a2fec12080fd4c4b-d1365-78e657bc0fe234fdf97b3d1e",
+          "sourceTag": 26100007
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "base": "USD",
+              "symbols": "EUR,GBP,JPY"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "data": {
+                "base": "USD",
+                "rate_date": "2026-10-23",
+                "requested_date": null,
+                "rates": {
+                  "EUR": 0.89341553,
+                  "GBP": 0.74803895,
+                  "JPY": 156.80335924
+                },
+                "cross_rates_derived": true,
+                "window": [
+                  "2026-07-27"
+                ],
+                "source": "European Central Bank euro foreign exchange reference rates. Source: ECB. This informat...",
+                "note": "ECB reference rates are for information only and are not transaction rates.",
+                "provenance": {
+                  "schema": "sg-provenance/1",
+                  "evidence_only": true,
+                  "data_timestamp": "2026-10-24T08:00:15.145Z",
+                  "facts": [
+                    {
+                      "id": "fx.ecb_reference_rates",
+                      "fact": "Our copy of the ECB euro foreign exchange reference rates holds a r...",
+                      "source": "European Central Bank euro foreign exchange reference rates (eurofx...",
+                      "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
+                      "retrieved_at": "2026-10-24T08:00:15.145Z",
+                      "source_as_of": "2026-10-23",
+                      "limits": [
+                        "ECB reference rates are published once per work..."
+                      ]
+                    }
+                  ]
+                }
+              },
+              "receipt": {
+                "v": 1,
+                "endpoint_id": "fx-reference-rates-v1",
+                "ts": "2026-10-22T09:00:00Z",
+                "price": {
+                  "amount": "1000",
+                  "asset": "USDC",
+                  "network": "eip155:84532"
+                },
+                "tx_hash": "0x..",
+                "request_hash": "hex",
+                "response_hash": "hex",
+                "log_seq": 1,
+                "evidence": {
+                  "service_version": "<version>",
+                  "data_timestamp": "2026-10-24T09:00:00Z",
+                  "validation": "input=pass;freshness=pass;output=pass;provenance=pass",
+                  "terms_version": "<label>",
+                  "terms_hash": "<sha256>",
+                  "provenance_hash": "<sha256>"
+                },
+                "sig": "hex"
+              }
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "required": [
+            "input"
+          ],
+          "properties": {
+            "input": {
+              "type": "object",
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "base": {
+                      "type": "string",
+                      "description": "Base currency (ISO 4217), default EUR",
+                      "pattern": "^[A-Za-z]{3}$"
+                    },
+                    "symbols": {
+                      "type": "string",
+                      "description": "Comma-separated ISO 4217 codes; default all"
+                    },
+                    "date": {
+                      "type": "string",
+                      "description": "Rate date YYYY-MM-DD within the last 90 days; default latest",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "amount": {
+                      "type": "string",
+                      "description": "Optional amount to convert",
+                      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "headers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "receipt"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$schema": "https://json-schema.org/draft/2020-12/schema",
+                      "description": "ECB reference rates for the base currency on the rate date, optional converted amounts",
+                      "type": "object",
+                      "properties": {
+                        "base": {
+                          "type": "string"
+                        },
+                        "rate_date": {
+                          "type": "string"
+                        },
+                        "requested_date": {},
+                        "rates": {
+                          "type": "object",
+                          "properties": {
+                            "EUR": {
+                              "type": "number"
+                            },
+                            "GBP": {
+                              "type": "number"
+                            },
+                            "JPY": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "cross_rates_derived": {
+                          "type": "boolean"
+                        },
+                        "window": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "provenance": {
+                          "type": "object",
+                          "description": "Additive evidence block (sg-provenance/1): per-fact source, retrieval time, limits; no score or verdict. Full schema in OpenAPI."
+                        }
+                      }
+                    },
+                    "receipt": {
+                      "type": "object",
+                      "description": "Ed25519-signed receipt; verify free at POST /v1/verify-receipt. New receipts also carry a signed `evidence` object.",
+                      "required": [
+                        "v",
+                        "endpoint_id",
+                        "ts",
+                        "price",
+                        "tx_hash",
+                        "request_hash",
+                        "response_hash",
+                        "log_seq",
+                        "sig"
+                      ],
+                      "properties": {
+                        "evidence": {
+                          "type": "object",
+                          "description": "Signed evidence (see llms.txt)"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "price_usd": "0.001",
+      "xrp_quote": {
+        "available": true,
+        "usd": "0.001",
+        "xrp_drops": "1365",
+        "usd_per_xrp": 0.755008,
+        "source": "xrpl:amm XRP/RLUSD (RLUSD=1 USD) ledger 109140392",
+        "quoted_at": "2026-12-21T13:30:46.713Z",
+        "age_s": 17,
+        "state": "last_good",
+        "margin_pct": 3,
+        "max_age_s": 900,
+        "note": "XRP amount = ceil(USD / quote x 1e6 x (1+margin)); bound into the invoice MAC"
+      },
+      "receipts": "https://api.stablecoingateways.com/v1/verify-receipt",
+      "status": "https://api.stablecoingateways.com/status",
+      "docs": "https://api.stablecoingateways.com/openapi.json",
+      "params": {
+        "base": "EUR (default) or any ECB currency",
+        "symbols": "comma list",
+        "date": "YYYY-MM-DD (optional)",
+        "amount": "optional"
+      },
+      "source": "European Central Bank euro foreign exchange reference rates. Source: ECB. This information may be obtained free of charge at https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    }
+  },
+  "error": null,
+  "evidence": [],
+  "signature": "0Y79zqIUNal6gqDWYGLIfAwTtY5HrU5zcRMrwdS3f6WMfavoVCYYMKvJmAk40+gkplICFjrUjBm/lwJzBYQjCA=="
+}

@@ -1,0 +1,244 @@
+{
+  "seq": "0027",
+  "record_id": "argus-observer-0027",
+  "issued_at": "2026-12-21T13:31:09.717Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "3b53245b509228bcf8508f101a3bf7a5134e9070b7243d637ca99f36bfd76fb0",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of x402.clashofcoins.com/x402/cheap-health — 12/12 spec checks (all pass)",
+  "subject": {
+    "url": "https://x402.clashofcoins.com/x402/cheap-health",
+    "url_normalized": "https://x402.clashofcoins.com/x402/cheap-health",
+    "kind": "x402_service",
+    "listing_id": "f1c462",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 12/12 checks pass. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-21T13:30:57.509Z",
+  "result": "CONCLUSIVE_PASS",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "detail": "x402Version=2"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": true,
+      "detail": "0x833589fC…"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": true,
+      "detail": "1 payTo value checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "detail": "1000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "detail": "300s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": true,
+      "detail": "USD Coin/2"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "protocol": "x402",
+    "error": "payment_required",
+    "message": "Low-cost x402 health probe requires a signed PAYMENT-SIGNATURE retry; the gateway handles verification and settlement.",
+    "x402Probe": {
+      "tier": "cheap",
+      "amountUsd": "0.001",
+      "amountAtomic": "1000",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x8b29DABD6fBb5A09DAcbC7978eaed66A8540721d",
+      "paymentReference": null
+    },
+    "paymentRetry": {
+      "header": "PAYMENT-SIGNATURE",
+      "preserveRequestBody": true,
+      "requiredPaymentPayloadFields": [
+        "resource",
+        "accepted"
+      ],
+      "facilitatorSettlement": "required",
+      "note": "Reuse the latest PAYMENT-REQUIRED challenge, copy its resource plus one accepted requirement into the paid retry payload, then encode that payload in PAYMENT-SIGNATURE."
+    },
+    "x402Version": 2,
+    "resource": {
+      "url": "https://x402.clashofcoins.com/x402/cheap-health",
+      "description": "Low-cost gateway health probe for real x402 settlement checks",
+      "mimeType": "application/json",
+      "serviceName": "Clash of Coins",
+      "tags": [
+        "Gaming"
+      ],
+      "iconUrl": "https://x402.clashofcoins.com/favicon.png"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x8b29DABD6fBb5A09DAcbC7978eaed66A8540721d",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "builder-code": {
+        "info": {
+          "a": "bc_jnz0sz8z"
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,32}$",
+              "description": "App builder code"
+            },
+            "w": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,32}$",
+              "description": "Wallet builder code"
+            },
+            "s": {
+              "type": "array",
+              "maxItems": 11,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]{1,32}$"
+              },
+              "description": "Service builder codes"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {}
+          },
+          "output": {
+            "type": "json",
+            "example": {}
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "error": null,
+  "evidence": [],
+  "signature": "+FXcQpFH17dv+AwBUqzemwtw2XfHfGz+I1Rw64qVmIJJcY2ahQMHY+vYrR5Sm4mNTOoNrTj365+H8kglHBnCDA=="
+}

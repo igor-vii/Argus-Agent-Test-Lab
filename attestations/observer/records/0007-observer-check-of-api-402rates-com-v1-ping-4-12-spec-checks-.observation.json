@@ -1,0 +1,104 @@
+{
+  "seq": "0007",
+  "record_id": "argus-observer-0007",
+  "issued_at": "2026-12-21T13:31:09.697Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "54d567838af1b33d3125df20b5eda9f3d8cf4172db60ff74e11ea2068110142c",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of api.402rates.com/v1/ping — 4/12 spec checks (deviations: version_v2, accepts_present, scheme_declared, network_caip2, asset_checksum, payto_valid, amount_atomic, timeout_declared)",
+  "subject": {
+    "url": "https://api.402rates.com/v1/ping",
+    "url_normalized": "https://api.402rates.com/v1/ping",
+    "kind": "x402_service",
+    "listing_id": "499e79",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 4/12 checks pass; deterministic deviations: version_v2, accepts_present, scheme_declared, network_caip2, asset_checksum, payto_valid, amount_atomic, timeout_declared. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-21T13:30:36.419Z",
+  "result": "CONCLUSIVE_ISSUES",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": false,
+      "detail": "x402Version=undefined"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": false,
+      "detail": "0 accept entries"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": false,
+      "detail": "0 payTo values checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": true,
+      "detail": "non-EVM network, EIP-712 domain N/A"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {},
+  "error": null,
+  "evidence": [],
+  "signature": "2uSXmr7GS9cvO5WIibfTO5etnMOEq1DDyPpudkAME2kxUFI8WaDDWz3+Ajid1A4rYuHNC02Ix1rLYbIEL8PZAQ=="
+}
