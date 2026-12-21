@@ -1,14 +1,20 @@
 // Verifies a registry: signatures, hash chain, evidence file hashes.
-//   default            — the main operator-signed registry (attestations/records)
-//   --registry=agent   — the agent self-test registry (attestations/agent/records)
+//   default              — the main operator-signed registry (attestations/records)
+//   --registry=agent     — the agent self-test registry (attestations/agent/records)
+//   --registry=observer  — the observer observation registry (attestations/observer/records)
+// Three trust roots. Each mode verifies only its own namespace and REJECTS
+// record_ids from the other two namespaces — a record can never cross over.
 // Exit 0 = registry intact. Any red flag -> non-zero exit.
+import fs from 'node:fs';
 import path from 'node:path';
 import {
   REPO_ROOT, canonical, sha256Hex, fileSha256, verifyPayload,
-  loadOperatorKeyById, loadAgentKeyById, listRecords, listAgentRecords,
+  loadOperatorKeyById, loadAgentKeyById, loadObserverKeyById,
+  listRecords, listAgentRecords, listObserverRecords, checkSpecPath,
 } from './lib.mjs';
 
 const AGENT_MODE = process.argv.includes('--registry=agent');
+const OBSERVER_MODE = process.argv.includes('--registry=observer');
 
 // ARG-01/ARG-02 (external audit 2026-11): resolve each record's key by its
 // signer_key_id instead of one hard-coded key, so pre/post-rotation records
@@ -40,6 +46,7 @@ function makeKeyFor(loadKey, label) {
 }
 const keyForMain = makeKeyFor(loadOperatorKeyById, 'operator');
 const keyForAgent = makeKeyFor(loadAgentKeyById, 'agent-session');
+const keyForObserver = makeKeyFor(loadObserverKeyById, 'observer');
 
 function checkEvidence(record, problems) {
   for (const ev of record.evidence ?? []) {
@@ -65,6 +72,12 @@ function verifyMain() {
     const { signature, ...payload } = record;
     const pub = keyForMain(record, problems);
     if (pub && !verifyPayload(payload, signature, pub)) problems.push(`signature INVALID (key=${record.signer_key_id})`);
+    // three-way namespace discipline (2026-12-21): the main registry is
+    // operator-signed only — a self-run or observer record_id here means a
+    // trust-root violation, not a formatting mistake.
+    const rid = String(record.record_id ?? '');
+    if (rid.startsWith('argus-agent-self-')) problems.push('agent self-test record_id in the MAIN registry — wrong trust root');
+    if (rid.startsWith('argus-observer-')) problems.push('observer record_id in the MAIN registry — wrong trust root');
     const wantPrev = prev ? sha256Hex(canonical(prev)) : null;
     if ((record.prev_record_hash ?? null) !== wantPrev) {
       problems.push(`chain broken: expected prev=${wantPrev ? wantPrev.slice(0, 12) + '...' : 'null'}`);
@@ -105,6 +118,9 @@ function verifyAgent() {
     if (record.record_id !== `argus-agent-self-${record.seq}`) {
       problems.push(`record_id must be "argus-agent-self-${record.seq}", got "${record.record_id}"`);
     }
+    if (String(record.record_id ?? '').startsWith('argus-observer-')) {
+      problems.push('observer record_id in the AGENT registry — wrong trust root');
+    }
     if (record.type !== 'self-test') problems.push(`agent record type must be "self-test", got "${record.type}"`);
     if (record.class !== 'agent-self-test') problems.push(`agent record class must be "agent-self-test", got "${record.class}"`);
     const wantPrev = prev ? sha256Hex(canonical(prev)) : null;
@@ -127,4 +143,83 @@ function verifyAgent() {
   return failures === 0 ? 0 : 1;
 }
 
-process.exit(AGENT_MODE ? verifyAgent() : verifyMain());
+// Observer observation registry (2026-12-21, third trust root): signed by
+// observer keys (class "observer"), own hash chain, main-chain anchor, and —
+// the pre-registration gate — every record pins check_spec {version, sha256};
+// the verifier recomputes the spec file hash and rejects any mismatch, so the
+// 12 passive checks can never silently drift after observations exist.
+// UNKNOWN is a first-class honest result: an observation whose subject was
+// unreachable verifies fine and must render gray, never as a failure.
+function verifyObserver() {
+  const entries = listObserverRecords();
+  if (entries.length === 0) {
+    console.log('observer registry empty (0 records) — nothing to verify');
+    return 0;
+  }
+  const mainHashes = new Set(listRecords().map(({ record }) => sha256Hex(canonical(record))));
+  const RESULTS = new Set(['CONCLUSIVE_PASS', 'CONCLUSIVE_ISSUES', 'UNKNOWN']);
+  let prev = null;
+  let failures = 0;
+  for (const { record } of entries) {
+    const problems = [];
+    const { signature, ...payload } = record;
+    const pub = keyForObserver(record, problems);
+    if (pub && !verifyPayload(payload, signature, pub)) problems.push(`signature INVALID (key=${record.signer_key_id})`);
+    if (record.record_id !== `argus-observer-${record.seq}`) {
+      problems.push(`record_id must be "argus-observer-${record.seq}", got "${record.record_id}"`);
+    }
+    if (String(record.record_id ?? '').startsWith('argus-agent-self-')) {
+      problems.push('agent self-test record_id in the OBSERVER registry — wrong trust root');
+    }
+    if (record.type !== 'observation') problems.push(`observer record type must be "observation", got "${record.type}"`);
+    if (!RESULTS.has(record.result)) {
+      problems.push(`result must be CONCLUSIVE_PASS | CONCLUSIVE_ISSUES | UNKNOWN, got "${record.result}"`);
+    }
+    // pre-registered check spec pin
+    const spec = record.check_spec;
+    if (!spec || !Number.isInteger(spec.version) || spec.version < 1) {
+      problems.push('missing/invalid check_spec.version');
+    } else if (typeof spec.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(spec.sha256)) {
+      problems.push('missing/invalid check_spec.sha256');
+    } else {
+      let actual;
+      try { actual = fileSha256(checkSpecPath(spec.version)); }
+      catch { actual = null; problems.push(`check spec file missing: CHECK-SPEC-v${spec.version}.json`); }
+      if (actual && actual !== spec.sha256) problems.push(`check spec hash mismatch: pinned ${spec.sha256.slice(0, 12)}…, file ${actual.slice(0, 12)}…`);
+      // checks must reference only spec-defined ids; conclusive results must
+      // cover the full spec, UNKNOWN may be partial (subject unreachable)
+      const specIds = (() => {
+        try { return JSON.parse(fs.readFileSync(checkSpecPath(spec.version), 'utf8')).checks.map((c) => c.id); }
+        catch { return null; }
+      })();
+      if (specIds) {
+        const recIds = (record.checks ?? []).map((c) => c.id);
+        const unknownIds = recIds.filter((id) => !specIds.includes(id));
+        if (unknownIds.length) problems.push(`checks not in spec v${spec.version}: ${unknownIds.join(', ')}`);
+        if (record.result === 'CONCLUSIVE_PASS' || record.result === 'CONCLUSIVE_ISSUES') {
+          const missing = specIds.filter((id) => !recIds.includes(id));
+          if (missing.length) problems.push(`conclusive result missing spec checks: ${missing.join(', ')}`);
+        }
+      }
+    }
+    const wantPrev = prev ? sha256Hex(canonical(prev)) : null;
+    if ((record.prev_record_hash ?? null) !== wantPrev) {
+      problems.push(`chain broken: expected prev=${wantPrev ? wantPrev.slice(0, 12) + '...' : 'null'}`);
+    }
+    if (!record.main_head_at_issuance || !mainHashes.has(record.main_head_at_issuance)) {
+      problems.push('main_head_at_issuance does not match any main-registry record hash');
+    }
+    checkEvidence(record, problems);
+    const tag = problems.length ? 'FAIL' : 'ok  ';
+    if (problems.length) failures++;
+    console.log(`${tag} #${record.seq} ${record.record_id} [${record.type}] ${record.result ?? ''}`);
+    for (const p of problems) console.log(`      - ${p}`);
+    prev = record;
+  }
+  console.log(failures === 0
+    ? `\nobserver registry intact: ${entries.length} records, chain head ${sha256Hex(canonical(prev))}`
+    : `\n${failures} observer record(s) FAILED verification`);
+  return failures === 0 ? 0 : 1;
+}
+
+process.exit(OBSERVER_MODE ? verifyObserver() : AGENT_MODE ? verifyAgent() : verifyMain());

@@ -1,0 +1,92 @@
+name: observer-crawl
+
+# Passive observation run (funnel ТЗ §4, re-architected 2026-12-21):
+# the observer sends UNPAID GETs to public x402 endpoints discovered from
+# public indexes, runs the 12 checks frozen in CHECK-SPEC-v1.json, and signs
+# conclusive observations into attestations/observer/records with the observer
+# key (class "observer" — the third trust root, never merged into main).
+#
+# Hard guarantees of this workflow:
+#   - no payment signatures, no EIP-3009 authorization, no funded transactions
+#     (asserted mechanically by `observe.mjs --selftest` before every run)
+#   - no fault injection, no replay — one GET per resource (+ /info), limits
+#     hard-coded in tools/observer/observe.mjs
+#   - UNKNOWN observations sign nothing and email nobody (UNKNOWN ≠ FAILURE);
+#     no email exists anywhere in this workflow — outreach is console-side,
+#     Phase 0 manual (see attestations/observer/README.md)
+#   - the observer private key exists only as OBSERVER_PRIVATE_KEY_B64 secret,
+#     decoded to /tmp per run and deleted; never in the repo, never in logs
+#
+# Custody: losing the observer key cannot affect main-registry validity.
+# Rotation = new key id + new pub file (correction #0022 procedure), recorded
+# in the observer chain, never in main.
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: observer-crawl
+  cancel-in-progress: true
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Selftest (offline boundary assertions)
+        run: node tools/observer/observe.mjs --selftest
+
+      - name: Verify all three registries before touching anything
+        run: |
+          node tools/registry/verify-registry.mjs | tail -2
+          node tools/registry/verify-registry.mjs --registry=agent | tail -2
+          node tools/registry/verify-registry.mjs --registry=observer | tail -2
+
+      - name: Observe (passive GETs only, hard limits in code)
+        env:
+          GLAMA_API_KEY: ${{ secrets.GLAMA_API_KEY }}
+        run: node tools/observer/observe.mjs --crawl
+
+      - name: Sign conclusive drafts (observer key from CI secret)
+        env:
+          OBSERVER_PRIVATE_KEY_B64: ${{ secrets.OBSERVER_PRIVATE_KEY_B64 }}
+        run: |
+          if [ ! -d attestations/observer/drafts ] || ! ls attestations/observer/drafts/*.json >/dev/null 2>&1; then
+            echo "no conclusive drafts this run — nothing to sign"
+            exit 0
+          fi
+          if [ -z "$OBSERVER_PRIVATE_KEY_B64" ]; then
+            echo "::warning::OBSERVER_PRIVATE_KEY_B64 not set — drafts left unsigned, records untouched"
+            exit 0
+          fi
+          echo "$OBSERVER_PRIVATE_KEY_B64" | base64 -d > /tmp/observer.priv.json
+          node tools/registry/observer-sign.mjs --privkey=/tmp/observer.priv.json
+          rm -f /tmp/observer.priv.json
+
+      - name: Verify observer registry after signing (fail closed)
+        run: node tools/registry/verify-registry.mjs --registry=observer | tail -3
+
+      - name: Regenerate site observer catalog from verified records
+        run: node site/scripts/gen-observer-catalog.mjs
+
+      - name: Commit observer records + state (if changed)
+        run: |
+          git config user.name  "argus-observer-ci"
+          git config user.email "argus.testlab@gmail.com"
+          git add attestations/observer site/src/data/observer-catalog.json site/src/data/observer-records.json
+          if git diff --cached --quiet; then
+            echo "no new observations"
+          else
+            git commit -m "observer(cron): passive observations signed into the observer registry [skip ci]"
+            git push
+          fi

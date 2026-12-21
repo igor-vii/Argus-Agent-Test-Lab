@@ -1,0 +1,36 @@
+{
+  "id": "argus-observer-check-spec",
+  "version": 1,
+  "created": "2026-12-21",
+  "frozen": true,
+  "pre_registration": "This file is the ONLY definition of what the observer measures. Every observation record pins sha256 of this file's exact bytes as committed. Once v1 observations exist, v1 is immutable — a changed check set means a NEW file CHECK-SPEC-v2.json with version 2 and its own hash. Records never migrate between spec versions.",
+  "scope": "PASSIVE observation of a public HTTP response. One GET per target resource, optionally one GET to the same origin's /info. No payment signatures, no EIP-3009 authorization, no funded transactions, no fault injection, no replay, no flood. The crawler cannot move money and must never try.",
+  "subject": "a public x402 resource-server endpoint discovered from public indexes (Bazaar discovery, etc.)",
+  "checks": [
+    { "id": "reachable", "title": "Endpoint responds", "detail": "An HTTP response arrived within the timeout. Timeout / DNS failure / connection reset are NOT failures — they make the whole observation UNKNOWN." },
+    { "id": "returns_402", "title": "Unpaid GET returns 402", "detail": "The resource answers Payment Required (402) to an unpaid GET, not 200. A 200 without payment is a deterministic spec deviation for a resource indexed as paywalled." },
+    { "id": "version_v2", "title": "x402Version === 2", "detail": "The 402 body declares x402Version 2." },
+    { "id": "accepts_present", "title": "accepts[] non-empty and well-formed", "detail": "The 402 body carries a non-empty accepts array of objects." },
+    { "id": "scheme_declared", "title": "scheme declared in every accept", "detail": "Each accept entry carries a non-empty scheme string." },
+    { "id": "network_caip2", "title": "network is a valid CAIP-2 chain id", "detail": "Each accept entry's network matches the CAIP-2 grammar namespace:reference." },
+    { "id": "asset_checksum", "title": "asset address well-formed", "detail": "Each accept entry's asset is a 20-byte EVM hex address or a 32–44 char base58 string (no checksum math is performed — format only)." },
+    { "id": "payto_valid", "title": "payTo address well-formed", "detail": "Each accept entry's payTo matches the same address grammar. No ownership inference is made." },
+    { "id": "amount_atomic", "title": "amount is an integer atomic string", "detail": "Each accept entry's amount is a digit-only string (atomic units), no decimal point, no exponent." },
+    { "id": "timeout_declared", "title": "maxTimeoutSeconds sane", "detail": "maxTimeoutSeconds is an integer within [1, 604800] (one week)." },
+    { "id": "domain_extra", "title": "EIP-712 domain extras present (EVM only)", "detail": "For EVM assets, extra.name and extra.version are present (EIP-712 domain). Non-EVM networks: N/A, passes with detail." },
+    { "id": "info_consistency", "title": "/info consistent with the 402 (if present)", "detail": "If the same origin serves /info, its x402Version and accepts must agree with the 402 body. Absent /info passes with detail — absence is not a defect." }
+  ],
+  "status_logic": {
+    "UNKNOWN": "no conclusive HTTP evidence (timeout, DNS failure, connection reset, 5xx, robots/bot-block, TLS error). The failure counter does NOT advance, the badge renders gray, NO outreach email is ever sent from an UNKNOWN observation.",
+    "CONCLUSIVE_PASS": "a conclusive response was observed and every spec check passes.",
+    "CONCLUSIVE_ISSUES": "a conclusive response was observed and at least one deterministic spec check fails. A listing is publicly flagged with issues only after 3+ CONCLUSIVE_ISSUES observations on 3+ distinct days; a single observation never turns a listing red and never triggers outreach."
+  },
+  "limits": {
+    "new_targets_per_run": 30,
+    "max_requests_per_run": 150,
+    "per_host_min_interval_ms": 2000,
+    "request_timeout_ms": 10000,
+    "recheck_interval_days": 7,
+    "user_agent": "ArgusObserver/1.0 (+https://argus-lab.tech/bot)"
+  }
+}

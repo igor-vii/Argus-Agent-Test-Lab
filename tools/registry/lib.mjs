@@ -163,3 +163,52 @@ export function loadAgentKeyById(keyId) {
 export function slugify(title) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 }
+
+// ─── Observer registry (2026-12-21): the third trust root ─────────────────────
+// Passive crawler observations of PUBLIC 402 responses ("we observed this 402
+// at this time; here is the fixed pre-registered check spec result"). NOT a
+// seal: no operator vouching, no battery, never green on the site. Own hash
+// chain in attestations/observer/records, per-observation key class
+// "observer", anchored to the main chain head at issuance exactly like the
+// agent self-test registry — the three roots never merge, and each verifier
+// mode rejects the other namespaces' record_ids.
+export const OBSERVER_DIR = path.join(REGISTRY_DIR, 'observer');
+export const OBSERVER_RECORDS_DIR = path.join(OBSERVER_DIR, 'records');
+export const OBSERVER_DRAFTS_DIR = path.join(OBSERVER_DIR, 'drafts');
+export const OBSERVER_KEYS_DIR = path.join(OBSERVER_DIR, 'keys');
+
+export function listObserverRecords() {
+  return listRecordsFrom(OBSERVER_RECORDS_DIR);
+}
+
+export function observerKeyPath(keyId) {
+  const id = String(keyId ?? '');
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(id)) {
+    throw new Error(`invalid observer signer_key_id: ${JSON.stringify(keyId)}`);
+  }
+  return path.join(OBSERVER_KEYS_DIR, `${id}.pub.json`);
+}
+
+// Load an observer public key. Fails closed unless the pub file is explicitly
+// class "observer" and does NOT claim operator status — the three trust roots
+// (operator / agent-session / observer) cannot absorb each other.
+export function loadObserverKeyById(keyId) {
+  const keyPath = observerKeyPath(keyId);
+  const doc = JSON.parse(fs.readFileSync(keyPath, 'utf8'));
+  if (doc.class !== 'observer') {
+    throw new Error(`key "${keyId}" is not an observer key (class != "observer") in ${keyPath}`);
+  }
+  if (doc.operator === true) {
+    throw new Error(`observer key "${keyId}" must not claim operator status`);
+  }
+  return crypto.createPublicKey({ key: doc.public_jwk, format: 'jwk' });
+}
+
+// The versioned check spec: SHA-256-pinned by every observation record, so the
+// checks can never silently drift after observations exist (pre-registration).
+export function checkSpecPath(version) {
+  if (!Number.isInteger(version) || version < 1) {
+    throw new Error(`invalid check spec version: ${JSON.stringify(version)}`);
+  }
+  return path.join(OBSERVER_DIR, `CHECK-SPEC-v${version}.json`);
+}

@@ -12,7 +12,15 @@ import { createContext, useContext, useSyncExternalStore, useEffect, type ReactN
 export type Lang = "en" | "ru";
 
 const en = {
-  nav: { registry: "Registry", method: "Method", cases: "Cases", pricing: "Pricing", engage: "Engage", console: "Console" },
+  nav: { registry: "Registry", method: "Method", cases: "Cases", pricing: "Pricing", badges: "Badges", engage: "Engage", console: "Console", findBadge: "Find your badge" },
+  badgeFinder: {
+    kicker: "observer registry",
+    title: "Your badge is already waiting.",
+    text: "We observe public x402 endpoints and publish what we find. If yours is listed — the badge is yours. No sign-up needed to look.",
+    ctaSearch: "Search your endpoint",
+    ctaAll: "All badges",
+    note: "Observer badges say “observed, not tested” — a passive look, never a seal.",
+  },
   hero: {
     kicker: "adversarial testing lab — AI agents that move money, and the rails they settle on",
     titleA: "We break AI agents that move money.",
@@ -178,7 +186,15 @@ const en = {
 export type Dict = typeof en;
 
 const ru: Dict = {
-  nav: { registry: "Реестр", method: "Метод", cases: "Кейсы", pricing: "Прайс", engage: "Заказать", console: "Консоль" },
+  nav: { registry: "Реестр", method: "Метод", cases: "Кейсы", pricing: "Прайс", badges: "Бейджи", engage: "Заказать", console: "Консоль", findBadge: "Найти свой бейдж" },
+  badgeFinder: {
+    kicker: "реестр наблюдений",
+    title: "Ваш бейдж уже ждёт.",
+    text: "Мы наблюдаем публичные x402-эндпоинты и публикуем, что видим. Если ваш эндпоинт в списке — бейдж ваш. Чтобы посмотреть, регистрация не нужна.",
+    ctaSearch: "Найти свой эндпоинт",
+    ctaAll: "Все бейджи",
+    note: "Бейджи наблюдений помечены «observed, not tested» — пассивный взгляд, никогда не печать.",
+  },
   hero: {
     kicker: "адверсариальная лаборатория — ИИ-агенты, которые двигают деньги, и рельсы, по которым они платят",
     titleA: "Мы ломаем ИИ-агентов, которые двигают деньги.",

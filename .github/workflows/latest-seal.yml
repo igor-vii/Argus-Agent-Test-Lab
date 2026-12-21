@@ -63,7 +63,10 @@ jobs:
       - name: Verify agent self-test registry (agent-session signatures + main-chain anchor)
         run: node tools/registry/verify-registry.mjs --registry=agent
 
-      - name: Regenerate site data from verified registry (cover, latest-seal card, seals catalog, badges)
+      - name: Verify observer registry (observer signatures + main-chain anchor + CHECK-SPEC pins)
+        run: node tools/registry/verify-registry.mjs --registry=observer
+
+      - name: Regenerate site data from verified registry (cover, latest-seal card, seals catalog, badges, observer catalog)
         run: |
           cd site
           npm install sharp --no-save --no-audit --no-fund
@@ -71,6 +74,7 @@ jobs:
           node scripts/gen-latest-seal.mjs
           node scripts/gen-seals-catalog.mjs
           node scripts/gen-badges.mjs
+          node scripts/gen-observer-catalog.mjs
 
       - name: Commit regenerated site data (if changed)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

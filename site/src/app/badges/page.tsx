@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyBox } from "@/components/copy-box";
 import badges from "@/data/badges.json";
+import observerCatalog from "@/data/observer-catalog.json";
 
 /**
  * BADGES — the distribution surface for the registry.
@@ -20,8 +21,11 @@ import badges from "@/data/badges.json";
  *      probes under per-session keys — a separate trust root. Slate badges,
  *      "self-run · self-reported" wording, links to the raw record. No green,
  *      no "sealed": the canonical seal look is reserved for the operator
- *      registry, so the two lines cannot be confused (see
- *      attestations/agent/README.md for the promotion path).
+ *   3. Observer listings (attestations/observer/records): passive crawler
+ *      observations of public 402 responses under a per-observation observer
+ *      key — the THIRD trust root. Blue/gray/red, "observed, not tested",
+ *      never green, never "sealed"; badges are rendered on demand by
+ *      /badge/<id>.svg with a per-request Ed25519 verification.
  */
 
 type BadgeEntry = (typeof badges)["seals"][number];
@@ -149,6 +153,74 @@ export default function BadgesPage() {
           <BadgeCard key={b.seq} b={b} />
         ))}
       </div>
+
+      {/* ---------------------------------------------------------------- observer */}
+      <H2 id="observer-records">observer records — separate trust root ({observerCatalog.length} listings)</H2>
+      <div className="mt-4 rounded-lg border border-al-line bg-al-panel p-4">
+        <p className="text-sm leading-relaxed text-al-muted">
+          <span className="font-semibold text-al-text">Observed, not tested.</span> Observer listings come from the
+          passive crawler: one unpaid GET per public endpoint, 12 pre-registered spec checks (CHECK-SPEC v1), signed
+          by an observer key into{" "}
+          <code className="font-mono text-[11px] text-al-accent/90">attestations/observer/records</code> — the third
+          trust root, reusing the self-run mechanism verbatim (own chain, anchored to main, never merged). A blue
+          badge says &quot;we observed a well-formed 402&quot; and nothing more; issues render red only after 3+
+          observations on 3+ distinct days; unknown endpoints render gray (UNKNOWN ≠ FAILURE). Observer badges are
+          never green and never say &quot;sealed&quot; — the green seal look is reserved for the operator registry.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-al-muted">
+          Unlike the two lines above, observer badges are not committed files: they render on demand at{" "}
+          <code className="font-mono text-[11px] text-al-accent/90">/badge/&lt;id&gt;.svg</code> with a per-request
+          Ed25519 verification (fail-closed), because a daily-growing registry should not put ten thousand SVGs a
+          year into git.
+        </p>
+      </div>
+      {observerCatalog.length === 0 ? (
+        <p className="mt-5 rounded-lg border border-al-line bg-al-panel2 p-4 text-sm text-al-muted">
+          No observer listings yet — the observer walks public discovery indexes daily at 03:00 UTC; this section
+          fills as conclusive observations are signed. No manufactured examples: an empty section is the honest
+          state.
+        </p>
+      ) : (
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {observerCatalog.slice(0, 24).map((o) => (
+            <div key={o.id} className="flex flex-col gap-3 rounded-lg border border-al-line bg-al-panel2 p-4">
+              <div className="flex min-h-[28px] flex-wrap items-center justify-between gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={o.badge_url} alt={o.badge_alt} width={300} height={20} className="h-5 w-auto max-w-full" loading="lazy" />
+                <span className="font-mono text-[10px] uppercase tracking-widest text-al-muted">{o.kind}</span>
+              </div>
+              <p className="break-all font-mono text-xs text-al-text">{o.url}</p>
+              <p className="font-mono text-[10px] text-al-muted">
+                {o.days_checked} observation day{o.days_checked === 1 ? "" : "s"}
+                {o.checks_passed !== null ? ` · last: ${o.checks_passed}/${o.checks_total}` : ""}
+                {o.flagged_issues ? " · issues on 3+ days" : ""} · {o.last_result}
+              </p>
+              <CopyBox
+                text={`[![${o.badge_alt}](https://argus-lab.tech/badge/${o.id}.svg)](https://argus-lab.tech/listed/${o.id})`}
+                label="markdown"
+              />
+              <p className="font-mono text-[10px]">
+                <Link href={`/listed/${o.id}`} className="text-al-accent/90 underline decoration-al-line underline-offset-4 hover:text-al-accent">
+                  listing page
+                </Link>
+                {o.records[0] ? (
+                  <>
+                    {" · "}
+                    <a
+                      href={o.records[o.records.length - 1]?.record_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-al-accent/90 underline decoration-al-line underline-offset-4 hover:text-al-accent"
+                    >
+                      signed record #{o.records[o.records.length - 1]?.seq}
+                    </a>
+                  </>
+                ) : null}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* ---------------------------------------------------------------- how it works */}
       <H2 id="how">how badges are produced</H2>

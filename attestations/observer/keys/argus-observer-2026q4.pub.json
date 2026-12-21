@@ -1,0 +1,12 @@
+{
+  "key_id": "argus-observer-2026q4",
+  "algorithm": "Ed25519",
+  "class": "observer",
+  "created_at": "2026-12-21T13:19:01.966Z",
+  "note": "Observer signer for the observation registry (attestations/observer). NOT an operator key and NOT an agent-session key: main- and agent-mode verification reject it.",
+  "public_jwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+  }
+}

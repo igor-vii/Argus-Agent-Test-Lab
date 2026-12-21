@@ -1,0 +1,73 @@
+# Observer registry — third trust root
+
+What it is: signed records of **passive observations** of public x402
+resource-server responses. The observer says exactly one thing and nothing
+more: *“we sent an unpaid GET to this public URL at this time, here is the
+result of the pre-registered 12-check spec.”* It never says the service is
+good, secure, or endorsed. Site wording everywhere: **“observed, not
+tested”** — observer badges never render green.
+
+## The three trust roots (never merge)
+
+| Registry | Path | Signer | Attests | Site look |
+|---|---|---|---|---|
+| Main | `attestations/records` | operator (offline key) | full pre-registered battery | green / amber seal |
+| Self-run | `attestations/agent/records` | per-session agent key | self-report | slate, “self-reported” |
+| **Observer** | `attestations/observer/records` | observer key (CI secret) | *a passive observation happened* | blue/gray/amber, **“observed, not tested”** |
+
+Mechanism is identical to the agent self-test registry (reused verbatim): own
+hash chain (genesis `prev_record_hash: null`), every record pins
+`main_head_at_issuance` = SHA-256 of the main-registry head at signing time
+(tamper-evident ordering without merging), and `verify-registry.mjs` accepts
+each namespace only in its own mode. The verifier is three-way: main mode
+rejects `argus-agent-self-*` and `argus-observer-*` record_ids; agent and
+observer modes reject each other.
+
+## Pre-registration: CHECK-SPEC-v1.json
+
+The 12 passive checks are defined **only** by `CHECK-SPEC-v1.json`. Every
+observation record pins `check_spec: { version, sha256 }`; the verifier
+recomputes the file hash and rejects any mismatch. The check set can never
+silently drift under existing observations — a changed check set is a new
+`CHECK-SPEC-v2.json` (and new records pin that). Checks do not adapt to
+targets; that is the whole point.
+
+## Ladder = transition between registries, never a mutable field
+
+```
+observer record            (crawler, passive checks — no authorization needed)
+   ↓ owner claims the listing + consents, engine battery runs against it
+observer record #2         (battery outcome, same observer root — operator-signed)
+   ↓ operator reviews; only the operator root can vouch
+main record                (references the observer records by hash)
+```
+
+There is no `tier` column anywhere. “Silver” is not a status bit that gets
+flipped — it is the *presence of a signed record in a stricter registry*.
+The console cannot mint it; the operator signs it or it does not exist.
+
+## Key custody
+
+The observer private key lives in GitHub Actions secrets
+(`OBSERVER_PRIVATE_KEY_B64`, base64 of the `<key_id>.priv.json` bytes) —
+never in the repository. Generate with
+`node tools/registry/observer-keygen.mjs <key-id>`: the pub file lands in
+`attestations/observer/keys/` (committed), the private file is written
+outside the repo. Rotation follows the correction #0022 procedure: new key id,
+pub file added, old pub file kept (records keep verifying under their own
+signer_key_id); the rotation is recorded in the observer chain, never in main.
+Losing the observer key cannot affect main-registry validity.
+
+## What the crawler must never do
+
+- no payment signatures, no funded transactions, no EIP-3009 authorization
+- no fault injection, no replay, no flood — one GET per resource (+ /info)
+- no simulation battery: the seeded battery says nothing about a live target
+- no email: outreach is console-side, Phase 0 manual, never from UNKNOWN
+- `UNKNOWN ≠ FAILURE`: gray badge, no red, no outreach on a single observation
+
+Verify:
+
+```
+node tools/registry/verify-registry.mjs --registry=observer
+```
