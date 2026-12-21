@@ -81,8 +81,10 @@ jobs:
 
       - name: Commit observer records + state (if changed)
         run: |
-          git config user.name  "argus-observer-ci"
-          git config user.email "argus.testlab@gmail.com"
+          git config user.name  "igor-vii"
+          # Vercel Hobby blocks deploys whose commit author email does not map to a
+        # GitHub account; the owner identity maps to igor-vii and deploys cleanly.
+        git config user.email "auvip@mail.ru"
           git add attestations/observer site/src/data/observer-catalog.json site/src/data/observer-records.json
           if git diff --cached --quiet; then
             echo "no new observations"

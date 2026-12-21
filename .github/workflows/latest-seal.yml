@@ -79,8 +79,10 @@ jobs:
       - name: Commit regenerated site data (if changed)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          git config user.name  "argus-ci"
-          git config user.email "argus.testlab@gmail.com"
+          git config user.name  "igor-vii"
+          # Vercel Hobby blocks deploys whose commit author email does not map to a
+        # GitHub account; the owner identity maps to igor-vii and deploys cleanly.
+        git config user.email "auvip@mail.ru"
           if git diff --quiet -- site/public/og-cover.png site/src/data/latest-seal.json site/src/data/seals-catalog.json site/src/data/badges.json site/public/badges; then
             echo "site data already in sync with the registry"
           else
