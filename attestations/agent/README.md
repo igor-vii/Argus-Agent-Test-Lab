@@ -8,7 +8,18 @@ trust root from the main registry (`../records`):
 | Signer | operator key, offline (`argus-lab-2026q4r2`) | per-session agent key (`argus-agent-session-<id>`) |
 | Operator vouches | yes | **no — self-reported only** |
 | Accepted by | `verify-registry.mjs` (default) | `verify-registry.mjs --registry=agent` |
-| Where it appears | the public site, primary | repo only (not on the site) |
+| Where it appears | the public site, primary | site `/badges` — "self-run" section only |
+
+## Site presentation (2026-12-21)
+
+Self-run records appear on the public site ONLY in the dedicated
+"self-run records — separate trust root" section of `/badges`, always as
+slate badges labeled `Argus self-run … self-reported`. They never render
+green, never say "sealed", and never appear inside the canonical seals
+section or the seal permalinks (`/seal/<seq>`): the canonical seal look is
+reserved for the operator registry. Badge SVGs are generated per record by
+`site/scripts/gen-badges.mjs` (`public/badges/argus-self-run-<seq>.svg`)
+from the agent registry AFTER `verify-registry.mjs --registry=agent` passes.
 
 ## Rules
 

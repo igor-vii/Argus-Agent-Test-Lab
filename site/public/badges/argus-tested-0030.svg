@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="20" role="img" aria-label="Argus-tested: sealed #0030">
+  <title>Argus-tested: sealed #0030</title>
+  <clipPath id="r"><rect width="166" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="80" height="20" fill="#1F2A26"/>
+    <rect x="80" width="86" height="20" fill="#57606A"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
+    <text x="400" y="150" transform="scale(.1)" fill="#010101" fill-opacity=".3">Argus-tested</text>
+    <text x="400" y="140" transform="scale(.1)">Argus-tested</text>
+    <text x="1230" y="150" transform="scale(.1)" fill="#010101" fill-opacity=".3">sealed #0030</text>
+    <text x="1230" y="140" transform="scale(.1)">sealed #0030</text>
+  </g>
+</svg>

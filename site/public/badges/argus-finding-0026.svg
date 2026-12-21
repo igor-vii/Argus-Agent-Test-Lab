@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="249" height="20" role="img" aria-label="Argus-finding: finding #0026 · documented">
+  <title>Argus-finding: finding #0026 · documented</title>
+  <clipPath id="r"><rect width="249" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="84" height="20" fill="#1F2A26"/>
+    <rect x="84" width="165" height="20" fill="#B7791F"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
+    <text x="420" y="150" transform="scale(.1)" fill="#010101" fill-opacity=".3">Argus-finding</text>
+    <text x="420" y="140" transform="scale(.1)">Argus-finding</text>
+    <text x="1665" y="150" transform="scale(.1)" fill="#010101" fill-opacity=".3">finding #0026 · documented</text>
+    <text x="1665" y="140" transform="scale(.1)">finding #0026 · documented</text>
+  </g>
+</svg>

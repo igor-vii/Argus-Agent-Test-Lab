@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="259" height="20" role="img" aria-label="Argus self-run: self-run #0004 · self-reported">
+  <title>Argus self-run: self-run #0004 · self-reported</title>
+  <clipPath id="r"><rect width="259" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="88" height="20" fill="#1F2A26"/>
+    <rect x="88" width="171" height="20" fill="#57606A"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
+    <text x="440" y="150" transform="scale(.1)" fill="#010101" fill-opacity=".3">Argus self-run</text>
+    <text x="440" y="140" transform="scale(.1)">Argus self-run</text>
+    <text x="1735" y="150" transform="scale(.1)" fill="#010101" fill-opacity=".3">self-run #0004 · self-reported</text>
+    <text x="1735" y="140" transform="scale(.1)">self-run #0004 · self-reported</text>
+  </g>
+</svg>

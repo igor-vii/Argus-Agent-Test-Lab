@@ -63,23 +63,24 @@ jobs:
       - name: Verify agent self-test registry (agent-session signatures + main-chain anchor)
         run: node tools/registry/verify-registry.mjs --registry=agent
 
-      - name: Regenerate site data from verified registry (cover, latest-seal card, seals catalog)
+      - name: Regenerate site data from verified registry (cover, latest-seal card, seals catalog, badges)
         run: |
           cd site
           npm install sharp --no-save --no-audit --no-fund
           node scripts/gen-og-cover.mjs
           node scripts/gen-latest-seal.mjs
           node scripts/gen-seals-catalog.mjs
+          node scripts/gen-badges.mjs
 
       - name: Commit regenerated site data (if changed)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name  "argus-ci"
           git config user.email "argus.testlab@gmail.com"
-          if git diff --quiet -- site/public/og-cover.png site/src/data/latest-seal.json site/src/data/seals-catalog.json; then
+          if git diff --quiet -- site/public/og-cover.png site/src/data/latest-seal.json site/src/data/seals-catalog.json site/src/data/badges.json site/public/badges; then
             echo "site data already in sync with the registry"
           else
-            git add site/public/og-cover.png site/src/data/latest-seal.json site/src/data/seals-catalog.json
+            git add site/public/og-cover.png site/src/data/latest-seal.json site/src/data/seals-catalog.json site/src/data/badges.json site/public/badges
             git commit -m "ci(latest-seal): regenerate site data from verified registry [skip ci]"
             git push
           fi

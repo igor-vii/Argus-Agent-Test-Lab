@@ -778,6 +778,7 @@ function Footer() {
             <FooterLink href="/pricing">{t.footer.links.pricing}</FooterLink>
             <FooterLink href={CONSOLE_URL}>{t.footer.links.console}</FooterLink>
             <FooterLink href={ONE_PAGER_PATH}>{t.footer.links.onePager}</FooterLink>
+            <FooterLink href="/badges">{t.footer.links.badges}</FooterLink>
             <li className="pt-1 font-mono text-[11px] text-al-muted">{t.footer.notes.mcp}</li>
           </FooterCol>
           <FooterCol title={t.footer.cols.trust}>
