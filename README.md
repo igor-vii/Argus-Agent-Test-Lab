@@ -1,6 +1,6 @@
 # Argus Agent Test Lab
 
-[![Registry verification](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml/badge.svg)](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/igor-vii/Argus-Agent-Test-Lab/badge)](https://scorecard.dev/viewer/?uri=github.com/igor-vii/Argus-Agent-Test-Lab)
+[![Registry verification](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml/badge.svg)](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/igor-vii/Argus-Agent-Test-Lab/badge)](https://scorecard.dev/viewer/?uri=github.com/igor-vii/Argus-Agent-Test-Lab) [![Argus-tested: 30/30 PASS · sealed #0039](https://argus-lab.tech/badges/argus-tested-0039.svg)](https://argus-lab.tech/seal/0039)
 
 **Independent black-box failure-behavior testing for AI agents and payment-enabled systems.**
 
@@ -144,6 +144,23 @@ node tools/registry/verify-registry.mjs
 The verifier uses the Node.js standard library; no dependency installation or network access is required.
 
 A public seal attests that a run was validly recorded and that its findings/evidence references are complete under the registry rules. **It does not certify that a system is bug-free, secure in every respect, or safe in every future environment.** Only selected engagements are publicly sealed; private client work is not automatically disclosed.
+
+## Badges — embed a verdict
+
+Every registry record gets a generated shield badge, regenerated from the verified chain at every build — never hand-made. Drop one into a README and it stays a living link to the sealed record:
+
+[![Argus-tested: 30/30 PASS · sealed #0039](https://argus-lab.tech/badges/argus-tested-0039.svg)](https://argus-lab.tech/seal/0039)
+
+```md
+[![Argus-tested: 30/30 PASS · sealed #0039](https://argus-lab.tech/badges/argus-tested-0039.svg)](https://argus-lab.tech/seal/0039)
+```
+
+Two badge lines exist and must never be confused:
+
+- **Argus-tested / Argus-finding / Argus-correction** — canonical seals from the operator registry: operator-signed, hash-chained, verified by `verify-registry.mjs`. Green only for all-PASS batteries; partial verdicts render amber — the lab's honest failure language is part of the product.
+- **Argus self-run** — self-run records signed with per-session agent keys: a slate badge that always ends with "self-reported". Never green, never "sealed".
+
+The full catalog with copy-paste snippets for every record lives on the [/badges page](https://argus-lab.tech/badges). After a run against your system, attach your own record's badge to your README or pitch — the badge is generated for you.
 
 ## Illustrative failure sequence
 
