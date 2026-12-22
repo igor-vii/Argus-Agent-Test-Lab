@@ -3,8 +3,10 @@
 //
 // WHAT THIS IS: an observer that sends an UNPAID GET to a public endpoint,
 // records the 402 response, and runs the 12 checks fixed in
-// attestations/observer/CHECK-SPEC-v1.json. Signed records from these drafts
-// say exactly one thing: "we observed this public response at this time".
+// attestations/observer/CHECK-SPEC-v2.json (family-scoped, status-model; v1
+// records stand under v1 — see the signed correction in the observer chain).
+// Signed records from these drafts say exactly one thing: "we observed this
+// public response at this time".
 //
 // WHAT THIS IS NOT — enforced, not just commented:
 //   - no payment signatures, no EIP-3009 authorization, no funded transaction
@@ -55,10 +57,10 @@ const UA = 'ArgusObserver/1.0 (+https://argus-lab.tech/bot)';
 const OBSERVER_DIR = path.join(REPO_ROOT, 'attestations/observer');
 const STATE_FILE = path.join(OBSERVER_DIR, 'registry.json');
 const DRAFTS_DIR = path.join(OBSERVER_DIR, 'drafts');
-const SPEC_FILE = checkSpecPath(1);
+const SPEC_FILE = checkSpecPath(2);
 
 const spec = JSON.parse(fs.readFileSync(SPEC_FILE, 'utf8'));
-if (spec.version !== 1) throw new Error(`expected CHECK-SPEC v1, got v${spec.version}`);
+if (spec.version !== 2) throw new Error(`expected CHECK-SPEC v2, got v${spec.version}`);
 
 // ─── pre-registration invariant: implemented checks === spec checks ──────────
 export const CHECK_IDS = [
@@ -73,82 +75,164 @@ const TITLES = Object.fromEntries(spec.checks.map((c) => [c.id, c.title]));
 
 // ─── pure check primitives (exported for --selftest) ─────────────────────────
 export const CAIP2_RE = /^[a-z0-9]{3,8}:[a-zA-Z0-9\-_]{1,63}$/;
-// format-only address grammar: EVM 20-byte hex or 32–44 base58 (no checksum math)
-export const ADDR_RE = /^(0x[a-fA-F0-9]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/;
 
-/** Run the spec's accepts[]-level checks. Returns map id -> {pass, detail}. */
+// CHECK-SPEC v2 status model: every check carries an explicit status.
+//   'pass'           — judged and no deviation
+//   'fail'           — deterministic deviation on an entry the check can judge
+//   'not_applicable' — precondition did not hold; judges nothing, never a defect
+//   'unknown'        — entry's network family is outside the spec table; the
+//                      observer refuses to fabricate a verdict (UNKNOWN ≠ FAIL)
+export const CHECK_STATUSES = ['pass', 'fail', 'not_applicable', 'unknown'];
+
+// Family classification by CAIP-2 namespace (the substring before ':').
+// Unknown namespace → 'unknown' family: family-agnostic checks still apply,
+// family-format checks report 'unknown' instead of a fabricated verdict.
+export function networkFamily(network) {
+  if (typeof network !== 'string') return 'unknown';
+  switch (network.split(':')[0]) {
+    case 'eip155': return 'evm';
+    case 'solana': return 'solana';
+    case 'xrpl': return 'xrpl';
+    case 'lnbtc': return 'lightning';
+    default: return 'unknown';
+  }
+}
+
+// format-only grammars per family (CHECK-SPEC v2 families table); no checksum
+// math, no ownership inference. Returns true/false, or null when the family is
+// unknown (caller maps null → status 'unknown').
+export function assetValidForFamily(family, asset) {
+  if (typeof asset !== 'string') return false; // field missing/malformed: judged, fails
+  switch (family) {
+    case 'evm': return /^0x[0-9a-fA-F]{40}$/.test(asset);
+    case 'solana': return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(asset);
+    case 'xrpl': return asset === 'XRP' || /^[0-9A-Fa-f]{40}$/.test(asset) || /^[A-Z0-9]{3}$/.test(asset);
+    case 'lightning': return asset === 'BTC';
+    default: return null;
+  }
+}
+
+export function payToValidForFamily(family, payTo) {
+  if (typeof payTo !== 'string') return false;
+  switch (family) {
+    case 'evm': return /^0x[0-9a-fA-F]{40}$/.test(payTo);
+    case 'solana': return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(payTo);
+    case 'xrpl': return /^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(payTo);
+    case 'lightning': return /^0[23][0-9a-fA-F]{64}$/.test(payTo);
+    default: return null;
+  }
+}
+
+// Aggregate per-entry verdicts (true/false/null) into one check status:
+// any false → 'fail'; else any null → 'unknown'; else 'pass'.
+const aggregateVerdicts = (verdicts) =>
+  verdicts.some((v) => v === false) ? 'fail' : verdicts.some((v) => v === null) ? 'unknown' : 'pass';
+
+const mk = (status, detail) => ({ status, pass: status === 'pass', detail: String(detail).slice(0, 300) });
+const NA = (detail) => mk('not_applicable', detail);
+
+/** Run the spec's accepts[]-level checks. Returns map id -> {pass, status, detail}. */
 export function checkAccepts(accepts) {
+  const present = Array.isArray(accepts) && accepts.length > 0 && accepts.every((a) => a && typeof a === 'object');
   const out = {
-    accepts_present: { pass: Array.isArray(accepts) && accepts.length > 0 && accepts.every((a) => a && typeof a === 'object'), detail: `${Array.isArray(accepts) ? accepts.length : 0} accept entr${accepts?.length === 1 ? 'y' : 'ies'}` },
+    accepts_present: present
+      ? mk('pass', `${accepts.length} accept entr${accepts.length === 1 ? 'y' : 'ies'}`)
+      : mk('fail', `${Array.isArray(accepts) ? accepts.length : 0} accept entries — accepts[] must be a non-empty array of objects`),
   };
-  const list = Array.isArray(accepts) ? accepts : [];
-  const every = (fn) => list.length > 0 && list.every(fn);
-  out.scheme_declared = {
-    pass: every((a) => typeof a.scheme === 'string' && a.scheme.length > 0),
-    detail: list.map((a) => a.scheme).join(', ') || 'none',
-  };
-  out.network_caip2 = {
-    pass: every((a) => typeof a.network === 'string' && CAIP2_RE.test(a.network)),
-    detail: list.map((a) => a.network).join(', ') || 'none',
-  };
-  const evm = list.some((a) => typeof a.asset === 'string' && a.asset.startsWith('0x'));
-  out.asset_checksum = {
-    pass: every((a) => typeof a.asset === 'string' && ADDR_RE.test(a.asset)),
-    detail: list.map((a) => String(a.asset).slice(0, 10) + '…').join(', ') || 'none',
-  };
-  out.payto_valid = {
-    pass: every((a) => typeof a.payTo === 'string' && ADDR_RE.test(a.payTo)),
-    detail: `${list.length} payTo value${list.length === 1 ? '' : 's'} checked (format only, no ownership inference)`,
-  };
-  out.amount_atomic = {
-    pass: every((a) => typeof a.amount === 'string' && /^\d+$/.test(a.amount)),
-    detail: list.map((a) => a.amount).join(', ') || 'none',
-  };
-  out.timeout_declared = {
-    pass: every((a) => Number.isInteger(a.maxTimeoutSeconds) && a.maxTimeoutSeconds >= 1 && a.maxTimeoutSeconds <= 604800),
-    detail: list.map((a) => `${a.maxTimeoutSeconds}s`).join(', ') || 'none',
-  };
-  out.domain_extra = {
-    // EVM: EIP-712 domain extras required; non-EVM: N/A (passes — absence of
-    // an EIP-712 domain on a non-EVM chain is not a defect)
-    pass: evm
-      ? every((a) => a.extra && typeof a.extra.name === 'string' && a.extra.name.length > 0 && typeof a.extra.version === 'string' && a.extra.version.length > 0)
-      : true,
-    detail: evm
-      ? list.map((a) => `${a.extra?.name ?? '—'}/${a.extra?.version ?? '—'}`).join(', ')
-      : 'non-EVM network, EIP-712 domain N/A',
-  };
+  const list = present ? accepts : [];
+  if (!present) {
+    // entry-level checks presuppose accepts[]; accepts_present already carries
+    // the deterministic deviation — the rest judge nothing (no vacuous fails)
+    for (const id of ['scheme_declared', 'network_caip2', 'asset_checksum', 'payto_valid', 'amount_atomic', 'timeout_declared', 'domain_extra']) {
+      out[id] = NA('accepts[] absent/empty — nothing to judge');
+    }
+    return out;
+  }
+  out.scheme_declared = list.every((a) => typeof a.scheme === 'string' && a.scheme.length > 0)
+    ? mk('pass', list.map((a) => a.scheme).join(', '))
+    : mk('fail', `missing/empty scheme in: ${list.map((a, i) => (typeof a.scheme === 'string' && a.scheme.length > 0 ? null : `#${i}`)).filter(Boolean).join(', ')}`);
+  out.network_caip2 = list.every((a) => typeof a.network === 'string' && CAIP2_RE.test(a.network))
+    ? mk('pass', list.map((a) => a.network).join(', '))
+    : mk('fail', `not valid CAIP-2: ${list.filter((a) => !(typeof a.network === 'string' && CAIP2_RE.test(a.network))).map((a) => String(a.network)).join(', ')}`);
+
+  // family-format checks: per-entry verdicts, unknown family → 'unknown'
+  const assetVerdicts = list.map((a) => assetValidForFamily(networkFamily(a.network), a.asset));
+  const assetUnknownFams = [...new Set(list.filter((_, i) => assetVerdicts[i] === null).map((a) => String(a.network)))];
+  out.asset_checksum = aggregateVerdicts(assetVerdicts) === 'fail'
+    ? mk('fail', `asset not well-formed for its family: ${list.filter((_, i) => assetVerdicts[i] === false).map((a) => `${String(a.network)}:${String(a.asset).slice(0, 12)}`).join(', ')}`)
+    : assetVerdicts.some((v) => v === null)
+      ? mk('unknown', `family not in spec table (asset not judged): ${assetUnknownFams.join(', ')}`)
+      : mk('pass', `asset well-formed for family: ${list.map((a) => networkFamily(a.network)).join(', ')}`);
+  const payVerdicts = list.map((a) => payToValidForFamily(networkFamily(a.network), a.payTo));
+  const payUnknownFams = [...new Set(list.filter((_, i) => payVerdicts[i] === null).map((a) => String(a.network)))];
+  out.payto_valid = aggregateVerdicts(payVerdicts) === 'fail'
+    ? mk('fail', `payTo not well-formed for its family: ${list.filter((_, i) => payVerdicts[i] === false).map((a) => `${String(a.network)}:${String(a.payTo).slice(0, 10)}`).join(', ')} (format only, no ownership inference)`)
+    : payVerdicts.some((v) => v === null)
+      ? mk('unknown', `family not in spec table (payTo not judged): ${payUnknownFams.join(', ')}`)
+      : mk('pass', `${list.length} payTo value${list.length === 1 ? '' : 's'} well-formed for family (format only, no ownership inference)`);
+
+  const badAmount = list.filter((a) => !(typeof a.amount === 'string' && /^\d+$/.test(a.amount)));
+  out.amount_atomic = badAmount.length === 0
+    ? mk('pass', list.map((a) => a.amount).join(', '))
+    : mk('fail', `not atomic integer strings: ${badAmount.map((a) => `${String(a.network)}:${String(a.amount).slice(0, 16)}`).join(', ')}${badAmount.some((a) => networkFamily(a.network) === 'xrpl') ? ' (decimal on XRPL issued token; x402 v2 requires atomic integer strings on every network)' : ''}`);
+  out.timeout_declared = list.every((a) => Number.isInteger(a.maxTimeoutSeconds) && a.maxTimeoutSeconds >= 1 && a.maxTimeoutSeconds <= 604800)
+    ? mk('pass', list.map((a) => `${a.maxTimeoutSeconds}s`).join(', '))
+    : mk('fail', `maxTimeoutSeconds not an integer in [1,604800]: ${list.filter((a) => !(Number.isInteger(a.maxTimeoutSeconds) && a.maxTimeoutSeconds >= 1 && a.maxTimeoutSeconds <= 604800)).map((a) => String(a.maxTimeoutSeconds)).join(', ')}`);
+
+  // EIP-712 domain: scoped to EVM (eip155) entries — non-EVM entries are out
+  // of scope and never contribute a failure (v1 rig defect, corrected in v2)
+  const evm = list.filter((a) => networkFamily(a.network) === 'evm');
+  const nonEvm = list.length - evm.length;
+  if (evm.length === 0) {
+    out.domain_extra = NA(`no EIP-155 (EVM) entries — EIP-712 domain N/A (${nonEvm} non-EVM out of scope)`);
+  } else {
+    const missing = evm.filter((a) => !(a.extra && typeof a.extra.name === 'string' && a.extra.name.length > 0 && typeof a.extra.version === 'string' && a.extra.version.length > 0));
+    out.domain_extra = missing.length === 0
+      ? mk('pass', `${evm.length}/${evm.length} EIP-155 entries carry EIP-712 domain (${nonEvm} non-EVM out of scope)`)
+      : mk('fail', `EIP-155 entries missing extra.name/version: ${missing.map((a) => String(a.network)).join(', ')}`);
+  }
   return out;
 }
 
 /**
  * Full check set for one conclusive HTTP observation.
  * httpStatus: number | null; body402: parsed JSON | null; infoBody: parsed JSON | null | undefined (undefined = /info not fetched).
+ * Every check item carries {id, title, pass, status, detail} (CHECK-SPEC v2 status model).
  */
 export function computeChecks({ httpStatus, body402, infoBody }) {
   const c = [];
-  const add = (id, pass, detail) => c.push({ id, title: TITLES[id], pass: Boolean(pass), detail: String(detail).slice(0, 300) });
-  add('reachable', httpStatus !== null, httpStatus === null ? 'no HTTP response (UNKNOWN)' : `HTTP ${httpStatus}`);
+  const add = (id, res) => c.push({ id, title: TITLES[id], pass: res.pass, status: res.status, detail: String(res.detail).slice(0, 300) });
+  add('reachable', mk(httpStatus !== null ? 'pass' : 'fail', httpStatus === null ? 'no HTTP response (UNKNOWN)' : `HTTP ${httpStatus}`));
   const is402 = httpStatus === 402;
-  add('returns_402', is402, is402 ? '402 Payment Required observed' : `HTTP ${httpStatus} without payment (indexed as paywalled)`);
+  add('returns_402', is402 ? mk('pass', '402 Payment Required observed') : mk('fail', `HTTP ${httpStatus} without payment (indexed as paywalled)`));
   const ok402 = is402 && body402 && typeof body402 === 'object' && !Array.isArray(body402);
-  add('version_v2', ok402 && body402.x402Version === 2, ok402 ? `x402Version=${JSON.stringify(body402.x402Version)}` : 'no parsable 402 body');
-  const acc = ok402 ? body402.accepts : null;
-  const sub = ok402 ? checkAccepts(acc) : {};
-  add('accepts_present', Boolean(sub.accepts_present?.pass), sub.accepts_present?.detail ?? 'n/a');
-  add('scheme_declared', Boolean(sub.scheme_declared?.pass), sub.scheme_declared?.detail ?? 'n/a');
-  add('network_caip2', Boolean(sub.network_caip2?.pass), sub.network_caip2?.detail ?? 'n/a');
-  add('asset_checksum', Boolean(sub.asset_checksum?.pass), sub.asset_checksum?.detail ?? 'n/a');
-  add('payto_valid', Boolean(sub.payto_valid?.pass), sub.payto_valid?.detail ?? 'n/a');
-  add('amount_atomic', Boolean(sub.amount_atomic?.pass), sub.amount_atomic?.detail ?? 'n/a');
-  add('timeout_declared', Boolean(sub.timeout_declared?.pass), sub.timeout_declared?.detail ?? 'n/a');
-  add('domain_extra', Boolean(sub.domain_extra?.pass), sub.domain_extra?.detail ?? 'n/a');
-  const infoAbsent = infoBody === null || infoBody === undefined;
-  add(
-    'info_consistency',
-    infoAbsent ? true : (infoBody && ok402 && infoBody.x402Version === body402.x402Version && Array.isArray(infoBody.accepts) && infoBody.accepts.length === (acc?.length ?? -1) && (acc?.[0]?.payTo ?? null) === (infoBody.accepts?.[0]?.payTo ?? undefined)),
-    infoAbsent ? 'no /info endpoint (absence is not a defect)' : infoBody ? '/info compared with 402 body' : '/info not parsable',
-  );
+  if (!ok402) {
+    // body-level checks presuppose a parsable 402 object; on a non-402
+    // response they judge nothing. A bare 402 without a parsable body keeps
+    // exactly two deterministic deviations: version_v2 and accepts_present.
+    const bodyNa = is402 ? mk('fail', '402 without parsable JSON object body') : NA(`HTTP ${httpStatus} — no 402 body to judge`);
+    const entryNa = NA(is402 ? 'no parsable 402 body — nothing to judge' : `HTTP ${httpStatus} — no 402 body to judge`);
+    add('version_v2', bodyNa);
+    add('accepts_present', bodyNa);
+    for (const id of ['scheme_declared', 'network_caip2', 'asset_checksum', 'payto_valid', 'amount_atomic', 'timeout_declared', 'domain_extra']) add(id, entryNa);
+    add('info_consistency', NA(is402 ? 'no parsable 402 body to compare /info against' : `HTTP ${httpStatus} — no 402 body to judge`));
+    return c;
+  }
+  add('version_v2', body402.x402Version === 2 ? mk('pass', `x402Version=${JSON.stringify(body402.x402Version)}`) : mk('fail', `x402Version=${JSON.stringify(body402.x402Version)} — must be 2`));
+  const sub = checkAccepts(body402.accepts);
+  for (const id of ['accepts_present', 'scheme_declared', 'network_caip2', 'asset_checksum', 'payto_valid', 'amount_atomic', 'timeout_declared', 'domain_extra']) add(id, sub[id]);
+  const acceptsPresent = sub.accepts_present.status === 'pass';
+  if (!acceptsPresent) {
+    add('info_consistency', NA('accepts[] absent/empty — nothing to compare /info against'));
+  } else if (infoBody === undefined) {
+    add('info_consistency', NA('/info not fetched'));
+  } else if (infoBody === null) {
+    add('info_consistency', mk('pass', 'no /info endpoint (absence is not a defect)'));
+  } else {
+    const acc = body402.accepts;
+    const consistent = infoBody && infoBody.x402Version === body402.x402Version && Array.isArray(infoBody.accepts) && infoBody.accepts.length === acc.length && (acc?.[0]?.payTo ?? null) === (infoBody.accepts?.[0]?.payTo ?? undefined);
+    add('info_consistency', consistent ? mk('pass', '/info consistent with 402 body') : mk('fail', '/info disagrees with the 402 body (version, accepts length or payTo)'));
+  }
   return c;
 }
 
@@ -294,9 +378,9 @@ export async function observeTarget(url) {
     }
   }
   const checks = computeChecks({ httpStatus: main.status, body402, infoBody });
-  const allPass = checks.every((c) => c.pass);
+  const hasFail = checks.some((c) => c.status === 'fail');
   return {
-    result: allPass ? 'CONCLUSIVE_PASS' : 'CONCLUSIVE_ISSUES',
+    result: hasFail ? 'CONCLUSIVE_ISSUES' : 'CONCLUSIVE_PASS',
     checks,
     httpStatus: main.status,
     raw: main.status === 402 && body402 ? body402 : null,
@@ -388,23 +472,23 @@ async function crawl() {
     const day = today();
     entry.check_dates[day] = {
       result: obs.result,
-      checks_passed: obs.checks.filter((c) => c.pass).length,
+      checks_passed: obs.checks.filter((c) => c.status === 'pass').length,
       checks_total: obs.checks.length,
     };
-    entry.checks_passed = obs.checks.filter((c) => c.pass).length;
+    entry.checks_passed = obs.checks.filter((c) => c.status === 'pass').length;
     entry.checks_total = obs.checks.length;
     entry.next_check_at = Date.now() + LIMITS.RECHECK_INTERVAL_DAYS * 86400000;
     state.listings[normalized] = entry;
 
     // draft: conclusive observations only
-    const failed = obs.checks.filter((c) => !c.pass).map((c) => c.id);
-    const counts = `${obs.checks.filter((c) => c.pass).length}/${obs.checks.length}`;
+    const failed = obs.checks.filter((c) => c.status === 'fail').map((c) => c.id);
+    const counts = `${obs.checks.filter((c) => c.status === 'pass').length}/${obs.checks.length}`;
     const title = `Observer check of ${new URL(normalized).host}${new URL(normalized).pathname} — ${counts} spec checks (${obs.result === 'CONCLUSIVE_PASS' ? 'all pass' : 'deviations: ' + failed.join(', ')})`;
     const draft = {
-      spec_version: 1,
+      spec_version: spec.version,
       title,
       subject: { url: normalized, url_normalized: normalized, kind: t.kind, listing_id: entry.id, source: t.source },
-      summary: `Passive unpaid GET under CHECK-SPEC v1: ${counts} checks pass${failed.length ? '; deterministic deviations: ' + failed.join(', ') : ''}. Observation only — not a battery, not a seal, no endorsement.`,
+      summary: `Passive unpaid GET under CHECK-SPEC v${spec.version}: ${counts} checks pass${failed.length ? '; deterministic deviations: ' + failed.join(', ') : ''}. Observation only — not a battery, not a seal, no endorsement.`,
       run_ts: new Date().toISOString(),
       result: obs.result,
       checks: obs.checks,
@@ -434,24 +518,52 @@ function selftest() {
     x402Version: 2,
     accepts: [{ scheme: 'exact', network: 'eip155:8453', asset: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', payTo: '0x17cd53C04D707eF0Dd615EF56c633f02915a7905', amount: '50000', maxTimeoutSeconds: 3600, extra: { name: 'USD Coin', version: '2' } }],
   };
-  let c = computeChecks({ httpStatus: 402, body402: good, infoBody: undefined });
-  A(c.every((x) => x.pass), 'well-formed 402 → 12/12 pass');
+  let c = computeChecks({ httpStatus: 402, body402: good, infoBody: null });
+  A(c.every((x) => x.status === 'pass'), 'well-formed 402 → 12/12 pass');
   A(c.length === 12, 'exactly 12 checks (spec order)');
 
   // 2. deterministic defects are caught, and ONE defect = ISSUES not UNKNOWN
   c = computeChecks({ httpStatus: 402, body402: { ...good, accepts: [{ ...good.accepts[0], amount: '50.00' }] }, infoBody: undefined });
-  A(!c.find((x) => x.id === 'amount_atomic').pass, 'decimal amount → amount_atomic fails');
+  A(c.find((x) => x.id === 'amount_atomic').status === 'fail', 'decimal amount → amount_atomic fail');
   c = computeChecks({ httpStatus: 402, body402: { ...good, accepts: [{ ...good.accepts[0], extra: undefined }] }, infoBody: undefined });
-  A(!c.find((x) => x.id === 'domain_extra').pass, 'EVM missing EIP-712 extras → domain_extra fails');
-  const sol = { scheme: 'exact', network: 'solana:5eykt4UsFv8As5vQugvKMWGvPswUYjLb', asset: '4zMMC9srt5Ri5XbGvbeNtGnDZRUdLlG7iuBpWmMZUbKM', payTo: '9WzDXwBbmkg8ZTbNMqUxvjfUr9XkowRJBCENiv5EFFwm', amount: '1000', maxTimeoutSeconds: 60 };
-  c = computeChecks({ httpStatus: 402, body402: { x402Version: 2, accepts: [sol] }, infoBody: undefined });
-  A(c.find((x) => x.id === 'domain_extra').pass, 'non-EVM → domain_extra N/A pass');
+  A(c.find((x) => x.id === 'domain_extra').status === 'fail', 'EVM missing EIP-712 extras → domain_extra fail');
+  // v2 regression: mixed accepts[] — non-EVM entries are OUT of domain_extra scope
+  const solNoExtra = { scheme: 'exact', network: 'solana:5eykt4UsFv8As5vQugvKMWGvPswUYjLb', asset: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', payTo: '9WzDXwBbmkg8ZTbNMqUxvjfUr9XkowRJBCENiv5EFFwm', amount: '1000', maxTimeoutSeconds: 60 };
+  c = computeChecks({ httpStatus: 402, body402: { x402Version: 2, accepts: [good.accepts[0], solNoExtra] }, infoBody: undefined });
+  A(c.find((x) => x.id === 'domain_extra').status === 'pass', 'mixed EVM+Solana → domain_extra judges EVM entries only (v1 rig defect fixed)');
+  A(c.find((x) => x.id === 'asset_checksum').status === 'pass' && c.find((x) => x.id === 'payto_valid').status === 'pass', 'mixed EVM+Solana → family grammars judge each entry');
+  // pure non-EVM: EIP-712 is N/A (not a pass that inflates the score)
+  c = computeChecks({ httpStatus: 402, body402: { x402Version: 2, accepts: [solNoExtra] }, infoBody: undefined });
+  A(c.find((x) => x.id === 'domain_extra').status === 'not_applicable', 'pure Solana → domain_extra not_applicable');
+  A(c.find((x) => x.id === 'asset_checksum').status === 'pass', 'Solana base58 asset judged by solana grammar');
+  // unknown family: observer refuses to fabricate a verdict
+  const algo = { scheme: 'exact', network: 'algorand:WgHx1', asset: 'HG7J7LTFU2', payTo: 'HG7J7LTFU2VWHR4BQWAG63TQ5NXH6TBZVWHR4BQWAG63TQ5NXH6TBZVWHR4BQ', amount: '1000', maxTimeoutSeconds: 60 };
+  c = computeChecks({ httpStatus: 402, body402: { x402Version: 2, accepts: [algo] }, infoBody: undefined });
+  A(c.find((x) => x.id === 'asset_checksum').status === 'unknown' && c.find((x) => x.id === 'payto_valid').status === 'unknown', 'unknown family → asset/payTo UNKNOWN, never FAIL');
+  A(c.every((x) => x.status !== 'fail'), 'unknown family alone → no fabricated fails');
+  // empty 402 body: exactly two deterministic deviations, no cascading noise
+  c = computeChecks({ httpStatus: 402, body402: {}, infoBody: null });
+  A(c.find((x) => x.id === 'accepts_present').status === 'fail' && c.find((x) => x.id === 'version_v2').status === 'fail', 'empty 402 body → accepts_present + version_v2 fail');
+  A(c.find((x) => x.id === 'domain_extra').status === 'not_applicable', 'empty 402 body → domain_extra N/A (no vacuous "non-EVM" pass)');
+  A(c.find((x) => x.id === 'asset_checksum').status === 'not_applicable', 'empty 402 body → entry checks N/A (no cascading fails)');
+  // non-402 response: body checks judge nothing
+  c = computeChecks({ httpStatus: 403, body402: null, infoBody: undefined });
+  A(c.find((x) => x.id === 'returns_402').status === 'fail', '403 → returns_402 fail');
+  A(c.filter((x) => x.status === 'not_applicable').length === 10, '403 → exactly 10 body checks N/A (no cascading fails)');
+  // XRPL issued-currency notations are judged by the xrpl grammar, not EVM hex
+  // (fixture bytes taken from signed record #0016: 'RLUSD' + zero padding)
+  const xrpl = { scheme: 'exact', network: 'xrpl:0', asset: '524C555344000000000000000000000000000000', payTo: 'r3BsahzSMtF4HiJuL8HMf1se6T1JtMB6hg', amount: '1365', maxTimeoutSeconds: 60 };
+  c = computeChecks({ httpStatus: 402, body402: { x402Version: 2, accepts: [xrpl] }, infoBody: undefined });
+  A(c.find((x) => x.id === 'asset_checksum').status === 'pass' && c.find((x) => x.id === 'payto_valid').status === 'pass', 'XRPL hex currency code + r-address pass family grammar');
+  const ln = { scheme: 'exact', network: 'lnbtc:000000000019d6689c085ae165831e93', asset: 'BTC', payTo: '03c913d061dfe0a5a8b6b3a5cb1dba9aa2a5a8b6b3a5cb1dba9aa2a5a8b6b3a5cb', amount: '5000', maxTimeoutSeconds: 60 };
+  c = computeChecks({ httpStatus: 402, body402: { x402Version: 2, accepts: [ln] }, infoBody: undefined });
+  A(c.find((x) => x.id === 'asset_checksum').status === 'pass' && c.find((x) => x.id === 'payto_valid').status === 'pass', 'Lightning BTC + node pubkey pass family grammar');
   c = computeChecks({ httpStatus: 200, body402: null, infoBody: undefined });
-  A(!c.find((x) => x.id === 'returns_402').pass, 'unpaid 200 → returns_402 fails');
+  A(c.find((x) => x.id === 'returns_402').status === 'fail', 'unpaid 200 → returns_402 fail');
   c = computeChecks({ httpStatus: 402, body402: good, infoBody: { x402Version: 2, accepts: [{ ...good.accepts[0], payTo: '0x000000000000000000000000000000000000dead', amount: '1' }] } });
-  A(!c.find((x) => x.id === 'info_consistency').pass, 'inconsistent /info → info_consistency fails');
+  A(c.find((x) => x.id === 'info_consistency').status === 'fail', 'inconsistent /info → info_consistency fail');
   c = computeChecks({ httpStatus: 402, body402: good, infoBody: null });
-  A(c.find((x) => x.id === 'info_consistency').pass, 'absent /info → passes (absence is not a defect)');
+  A(c.find((x) => x.id === 'info_consistency').status === 'pass', 'absent /info → passes (absence is not a defect)');
 
   // 3. UNKNOWN ≠ FAILURE — the core honesty boundary
   A(classify({ httpStatus: null, error: 'timeout after 10000ms' }) === 'UNKNOWN', 'timeout → UNKNOWN');
@@ -473,7 +585,7 @@ function selftest() {
   A(importLines.length === 3 && importLines.every((l) => !/privkey|signPayload|engine|payment/i.test(l)), `import surface is fs/path/lib only (${importLines.length} imports)`);
 
   // 5. spec pin is computable and stable
-  A(sha256Hex(fs.readFileSync(SPEC_FILE)).length === 64, 'CHECK-SPEC-v1 hash computable');
+  A(sha256Hex(fs.readFileSync(SPEC_FILE)).length === 64, 'CHECK-SPEC-v2 hash computable');
 
   console.log('SELFTEST OK');
 }

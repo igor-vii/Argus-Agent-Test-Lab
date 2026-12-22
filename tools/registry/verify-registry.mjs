@@ -158,6 +158,7 @@ function verifyObserver() {
   }
   const mainHashes = new Set(listRecords().map(({ record }) => sha256Hex(canonical(record))));
   const RESULTS = new Set(['CONCLUSIVE_PASS', 'CONCLUSIVE_ISSUES', 'UNKNOWN']);
+  const bySeq = new Map(entries.map(({ record }) => [String(record.seq), record]));
   let prev = null;
   let failures = 0;
   for (const { record } of entries) {
@@ -171,9 +172,59 @@ function verifyObserver() {
     if (String(record.record_id ?? '').startsWith('argus-agent-self-')) {
       problems.push('agent self-test record_id in the OBSERVER registry — wrong trust root');
     }
-    if (record.type !== 'observation') problems.push(`observer record type must be "observation", got "${record.type}"`);
-    if (!RESULTS.has(record.result)) {
-      problems.push(`result must be CONCLUSIVE_PASS | CONCLUSIVE_ISSUES | UNKNOWN, got "${record.result}"`);
+    if (record.type !== 'observation' && record.type !== 'correction') problems.push(`observer record type must be "observation" or "correction", got "${record.type}"`);
+    if (record.type === 'correction') {
+      // CORRECTION records (rig-defect procedure, mirrors main-registry
+      // corrections): they carry no observation verdicts — instead they declare
+      // exactly which signed records' checks are superseded and why. Every
+      // reference is verified against the chain; nothing can be fabricated.
+      if (record.result !== undefined) problems.push('correction record must not carry a result field');
+      if (Array.isArray(record.checks) && record.checks.length > 0) problems.push('correction record must not carry checks');
+      if (record.raw_402 !== null && record.raw_402 !== undefined) problems.push('correction record must not carry raw_402');
+      const cor = record.corrects;
+      if (!cor || !Number.isInteger(cor.spec_version) || typeof cor.spec_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(cor.spec_sha256)) {
+        problems.push('correction missing valid corrects {spec_version, spec_sha256}');
+      } else {
+        let correctedSpecHash = null;
+        try { correctedSpecHash = fileSha256(checkSpecPath(cor.spec_version)); } catch { problems.push(`corrected spec file missing: CHECK-SPEC-v${cor.spec_version}.json`); }
+        if (correctedSpecHash && correctedSpecHash !== cor.spec_sha256) {
+          problems.push(`corrects.spec_sha256 mismatch: pinned ${cor.spec_sha256.slice(0, 12)}…, file ${correctedSpecHash.slice(0, 12)}…`);
+        }
+      }
+      if (record.supersedes_spec) {
+        if (!record.check_spec || record.supersedes_spec.sha256 !== record.check_spec.sha256 || record.supersedes_spec.version !== record.check_spec.version) {
+          problems.push('supersedes_spec must equal the record check_spec pin (the spec that replaces the corrected one)');
+        }
+      }
+      const affected = record.affected_records;
+      if (!Array.isArray(affected) || affected.length === 0) {
+        problems.push('correction must list affected_records');
+      } else {
+        for (const a of affected) {
+          const target = bySeq.get(String(a?.seq ?? ''));
+          if (!target) { problems.push(`affected record #${a?.seq} not found in this chain`); continue; }
+          const h = sha256Hex(canonical(target));
+          if (a.record_sha256 !== h) problems.push(`affected record #${a.seq} hash mismatch (declared ${String(a.record_sha256 ?? '').slice(0, 12)}…, actual ${h.slice(0, 12)}…)`);
+          const targetIds = new Set((target.checks ?? []).map((x) => x.id));
+          const unknownChecks = (a.checks ?? []).filter((id) => !targetIds.has(id));
+          if (unknownChecks.length) problems.push(`affected record #${a.seq} declares checks it does not contain: ${unknownChecks.join(', ')}`);
+        }
+      }
+    } else {
+      if (!RESULTS.has(record.result)) {
+        problems.push(`result must be CONCLUSIVE_PASS | CONCLUSIVE_ISSUES | UNKNOWN, got "${record.result}"`);
+      }
+      if (Array.isArray(record.supersedes) && record.supersedes.length > 0) {
+        // re-observation under a newer spec: every superseded reference must be
+        // a real, older-spec observation record in this chain (fail closed)
+        for (const s of record.supersedes) {
+          const target = bySeq.get(String(s?.seq ?? ''));
+          if (!target) { problems.push(`superseded record #${s?.seq} not found in this chain`); continue; }
+          if (target.type !== 'observation') problems.push(`superseded #${s.seq} is not an observation record`);
+          if (s.record_sha256 !== sha256Hex(canonical(target))) problems.push(`superseded #${s.seq} record_sha256 mismatch`);
+          if ((target.check_spec?.version ?? 1) >= (record.check_spec?.version ?? 1)) problems.push(`superseded #${s.seq} does not pin an older spec version`);
+        }
+      }
     }
     // pre-registered check spec pin
     const spec = record.check_spec;

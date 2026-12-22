@@ -32,6 +32,7 @@ interface CatalogEntry {
   flagged_issues: boolean;
   checks_passed: number | null;
   checks_total: number | null;
+  checks_summary?: string | null;
   badge_alt: string;
   [k: string]: unknown;
 }
@@ -59,16 +60,14 @@ export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string
       headers: { "Cache-Control": "public, max-age=60" },
     });
   }
-  const passed = latestRecord.checks.filter((c) => c.pass).length;
-  const total = latestRecord.checks.length;
   if (listing.flagged_issues) {
     text = `issues on 3+ days · ${id}`;
     fill = OBSERVER_COLORS.flagged;
-  } else if (latestRecord.result === "CONCLUSIVE_PASS") {
-    text = `${passed}/${total} checks · ${id}`;
-    fill = OBSERVER_COLORS.observed;
   } else {
-    text = `${passed}/${total} checks · ${id}`;
+    // status-aware summary (v2 records carry pass/fail/n-a/unknown counts) —
+    // never a bare X/12 that quietly counts unjudgeable dimensions as green
+    const fallback = `${latestRecord.checks.filter((c) => c.pass).length}/${latestRecord.checks.length} checks`;
+    text = `${listing.checks_summary ?? fallback} · ${id}`;
     fill = OBSERVER_COLORS.observed;
   }
   const alt = `${listing.badge_alt}`;

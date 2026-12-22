@@ -20,6 +20,7 @@ export function ListingSearch({
     days_checked: number;
     checks_passed: number | null;
     checks_total: number | null;
+    checks_summary?: string | null;
     badge_url: string;
     badge_alt: string;
   }>;
@@ -61,7 +62,11 @@ export function ListingSearch({
               {it.days_checked > 0
                 ? `${it.days_checked} observation day${it.days_checked === 1 ? "" : "s"}`
                 : "no conclusive observation yet"}
-              {it.checks_passed !== null ? ` · last: ${it.checks_passed}/${it.checks_total} checks` : ""}
+              {it.checks_summary
+                ? ` · last: ${it.checks_summary}`
+                : it.checks_passed !== null
+                  ? ` · last: ${it.checks_passed}/${it.checks_total} checks`
+                  : ""}
               {it.flagged_issues ? " · issues on 3+ days" : ""}
             </p>
           </a>

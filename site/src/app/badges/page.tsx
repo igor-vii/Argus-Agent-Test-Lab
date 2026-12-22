@@ -159,7 +159,8 @@ export default function BadgesPage() {
       <div className="mt-4 rounded-lg border border-al-line bg-al-panel p-4">
         <p className="text-sm leading-relaxed text-al-muted">
           <span className="font-semibold text-al-text">Observed, not tested.</span> Observer listings come from the
-          passive crawler: one unpaid GET per public endpoint, 12 pre-registered spec checks (CHECK-SPEC v1), signed
+          passive crawler: one unpaid GET per public endpoint, 12 pre-registered spec checks (CHECK-SPEC v2 for new
+          records; the status model reports pass / fail / n/a / unknown explicitly), signed
           by an observer key into{" "}
           <code className="font-mono text-[11px] text-al-accent/90">attestations/observer/records</code> — the third
           trust root, reusing the self-run mechanism verbatim (own chain, anchored to main, never merged). A blue
@@ -192,7 +193,11 @@ export default function BadgesPage() {
               <p className="break-all font-mono text-xs text-al-text">{o.url}</p>
               <p className="font-mono text-[10px] text-al-muted">
                 {o.days_checked} observation day{o.days_checked === 1 ? "" : "s"}
-                {o.checks_passed !== null ? ` · last: ${o.checks_passed}/${o.checks_total}` : ""}
+                {o.checks_summary
+                  ? ` · last: ${o.checks_summary}`
+                  : o.checks_passed !== null
+                    ? ` · last: ${o.checks_passed}/${o.checks_total}`
+                    : ""}
                 {o.flagged_issues ? " · issues on 3+ days" : ""} · {o.last_result}
               </p>
               <CopyBox

@@ -23,14 +23,26 @@ each namespace only in its own mode. The verifier is three-way: main mode
 rejects `argus-agent-self-*` and `argus-observer-*` record_ids; agent and
 observer modes reject each other.
 
-## Pre-registration: CHECK-SPEC-v1.json
+## Pre-registration: CHECK-SPEC-v1.json → CHECK-SPEC-v2.json
 
-The 12 passive checks are defined **only** by `CHECK-SPEC-v1.json`. Every
+The 12 passive checks are defined **only** by `CHECK-SPEC-v<N>.json`. Every
 observation record pins `check_spec: { version, sha256 }`; the verifier
 recomputes the file hash and rejects any mismatch. The check set can never
 silently drift under existing observations — a changed check set is a new
 `CHECK-SPEC-v2.json` (and new records pin that). Checks do not adapt to
 targets; that is the whole point.
+
+**v2 (2026-12-22)** fixed the v1 network-family scoping defect: EVM-only
+validation rules had been applied to non-EVM accept entries (mixed
+`accepts[]` dragged Solana/XRPL/Lightning entries into EIP-712 domain and
+EVM address grammar). v2 adds an explicit per-check status model
+(`pass | fail | not_applicable | unknown`) and a per-family format table;
+entries whose network namespace the spec does not define are reported
+`unknown`, never `fail`. v1 records stand unchanged under v1; where v1
+verdicts misrepresent a service, a signed **correction record** in this
+chain declares exactly which checks on which records are superseded
+(rig-side, not vendor-side), and re-observations under v2 reference the
+superseded v1 record by hash (`supersedes`).
 
 ## Ladder = transition between registries, never a mutable field
 

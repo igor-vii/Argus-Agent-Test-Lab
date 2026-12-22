@@ -28,6 +28,8 @@ interface CatalogEntry {
   last_result: string;
   checks_passed: number | null;
   checks_total: number | null;
+  checks_summary?: string | null;
+  corrections?: Array<{ seq: string; title: string; record_url: string }>;
   records: Array<{ seq: string; date: string; result: string; record_url: string }>;
   badge_url: string;
   badge_alt: string;
@@ -41,7 +43,7 @@ interface RecordDetail {
     issued_at: string;
     result: string;
     check_spec: { id: string; version: number; sha256: string };
-    checks: Array<{ id: string; title: string; pass: boolean; detail: string }>;
+    checks: Array<{ id: string; title: string; pass: boolean; status?: string; detail: string }>;
     http_status: number | null;
     raw_402: unknown;
     error: string | null;
@@ -54,12 +56,26 @@ interface RecordDetail {
 const catalog = catalogData as CatalogEntry[];
 const records = recordsData as RecordDetail[];
 
+// status-aware per-record check score (v1 records fall back to the pass flag)
+function checksScore(r: { checks: Array<{ pass: boolean; status?: string }> }): string {
+  const n = { pass: 0, fail: 0, na: 0, unknown: 0 };
+  for (const c of r.checks ?? []) {
+    const st = c.status ?? (c.pass ? "pass" : "fail");
+    n[st === "not_applicable" ? "na" : st] += 1;
+  }
+  const extras = [n.fail ? `${n.fail} fail` : "", n.unknown ? `${n.unknown} unk` : "", n.na ? `${n.na} n/a` : ""]
+    .filter(Boolean)
+    .join(" · ");
+  return `${n.pass}/${r.checks?.length ?? 0}${extras ? ` (${extras})` : ""}`;
+}
+
 export function generateStaticParams() {
   return catalog.map((c) => ({ id: c.id }));
 }
 
 function listingMetadata(c: CatalogEntry): Metadata {
-  const summary = `Passive observation of ${c.url}: ${c.checks_passed ?? "—"}/${c.checks_total ?? "—"} pre-registered spec checks on the unpaid 402 response. Observation, not a sealed audit — no endorsement.`;
+  const score = c.checks_summary ?? `${c.checks_passed ?? "—"}/${c.checks_total ?? "—"} pre-registered spec checks`;
+  const summary = `Passive observation of ${c.url}: ${score} on the unpaid 402 response. Observation, not a sealed audit — no endorsement.`;
   return {
     title: `Observed: ${c.url} — Argus observer registry`,
     description: summary.slice(0, 157),
@@ -172,9 +188,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                     <td className="py-2 pr-4">
                       <ResultChip result={r.result} flagged={false} />
                     </td>
-                    <td className="py-2 pr-4 font-mono text-xs text-al-muted">
-                      {r.checks.filter((x) => x.pass).length}/{r.checks.length}
-                    </td>
+                    <td className="py-2 pr-4 font-mono text-xs text-al-muted">{checksScore(r)}</td>
                     <td className="py-2">
                       <a
                         href={`https://github.com/igor-vii/Argus-Agent-Test-Lab/tree/main/attestations/observer/records`}
@@ -200,16 +214,30 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             latest check detail — CHECK-SPEC v{latest.check_spec.version} (pinned {latest.check_spec.sha256.slice(0, 12)}…)
           </h2>
           <div className="mt-3 space-y-2">
-            {latest.checks.map((ch) => (
-              <div key={ch.id} className="rounded-lg border border-al-line bg-al-panel2 p-3">
-                <p className="flex flex-wrap items-center gap-2 text-sm">
-                  <span className={ch.pass ? "text-[#0969DA]" : "text-[#CF222E]"}>{ch.pass ? "●" : "▲"}</span>
-                  <span className="font-mono text-[11px] text-al-muted">{ch.id}</span>
-                  <span className="text-al-text">{ch.title}</span>
-                </p>
-                <p className="mt-1 break-words font-mono text-[11px] leading-relaxed text-al-muted">{ch.detail}</p>
-              </div>
-            ))}
+            {latest.checks.map((ch) => {
+              const st = ch.status ?? (ch.pass ? "pass" : "fail");
+              return (
+                <div key={ch.id} className="rounded-lg border border-al-line bg-al-panel2 p-3">
+                  <p className="flex flex-wrap items-center gap-2 text-sm">
+                    {st === "pass" ? (
+                      <span className="text-[#0969DA]">●</span>
+                    ) : st === "fail" ? (
+                      <span className="text-[#CF222E]">▲</span>
+                    ) : (
+                      <span className="text-al-muted">{st === "unknown" ? "◌" : "○"}</span>
+                    )}
+                    <span className="font-mono text-[11px] text-al-muted">{ch.id}</span>
+                    <span className="text-al-text">{ch.title}</span>
+                    {st !== "pass" && st !== "fail" && (
+                      <span className="rounded border border-al-line px-1 py-0.5 font-mono text-[9px] uppercase text-al-muted">
+                        {st === "not_applicable" ? "n/a" : "unknown"}
+                      </span>
+                    )}
+                  </p>
+                  <p className="mt-1 break-words font-mono text-[11px] leading-relaxed text-al-muted">{ch.detail}</p>
+                </div>
+              );
+            })}
           </div>
 
           <h2 className="mt-8 font-mono text-[11px] uppercase tracking-widest text-al-accent/90">

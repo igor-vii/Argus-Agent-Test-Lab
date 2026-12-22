@@ -1,0 +1,49 @@
+{
+  "id": "argus-observer-check-spec",
+  "version": 2,
+  "created": "2026-12-22",
+  "supersedes": { "version": 1, "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a" },
+  "frozen": true,
+  "pre_registration": "This file is the ONLY definition of what the observer measures. Every observation record pins sha256 of this file's exact bytes as committed. Once v2 observations exist, v2 is immutable — a changed check set means a NEW file CHECK-SPEC-v3.json with version 3 and its own hash. Records never migrate between spec versions. v1 records remain valid under v1; where v1 applied a check outside its judgeable scope, a signed correction record in this chain declares those verdicts superseded (rig-side, not vendor-side).",
+  "scope": "PASSIVE observation of a public HTTP response. One GET per target resource, optionally one GET to the same origin's /info. No payment signatures, no EIP-3009 authorization, no funded transactions, no fault injection, no replay, no flood. The crawler cannot move money and must never try.",
+  "subject": "a public x402 resource-server endpoint discovered from public indexes (Bazaar discovery, etc.)",
+  "status_model": {
+    "check_statuses": ["pass", "fail", "not_applicable", "unknown"],
+    "rule": "Every check carries an explicit status. 'fail' means a deterministic deviation was observed on an entry the check can judge. 'not_applicable' means the check's precondition did not hold (no 402 body, no accepts[], non-EVM entry for an EVM-only check) — it judges nothing and never counts as a deviation. 'unknown' means the entry's network family is outside the table below, so the observer refuses to fabricate a verdict. pass = (status === 'pass'). A check must never report 'fail' for something it cannot judge.",
+    "result_mapping": "CONCLUSIVE_PASS = a conclusive HTTP response was observed and NO check has status 'fail' (not_applicable and unknown checks do not block a pass — they are rendered distinctly on every surface). CONCLUSIVE_ISSUES = at least one check has status 'fail'. UNKNOWN is unchanged: no conclusive HTTP evidence at all."
+  },
+  "families": {
+    "rule": "Each accept entry is classified by the CAIP-2 namespace of its network field (the substring before the first ':'). A family defines the format-only grammar for asset and payTo. Entries whose namespace is not listed are judged only by family-agnostic checks (scheme, CAIP-2 grammar, amount atomicity, timeout); their asset/payTo checks are 'unknown' — never 'fail'.",
+    "eip155": { "family": "evm", "asset": "20-byte hex address, ^0x[0-9a-fA-F]{40}$ (no checksum math — format only)", "payTo": "same grammar" },
+    "solana": { "family": "solana", "asset": "base58 string, 32-44 chars, ^[1-9A-HJ-NP-Za-km-z]{32,44}$", "payTo": "same grammar" },
+    "xrpl": { "family": "xrpl", "asset": "'XRP', a 40-char hex issued-currency code, or a 3-char standard code ^[A-Z0-9]{3}$", "payTo": "classic r-address, ^r[1-9A-HJ-NP-Za-km-z]{24,34}$" },
+    "lnbtc": { "family": "lightning", "asset": "'BTC'", "payTo": "66-char compressed public key hex, ^0[23][0-9a-fA-F]{64}$ (format only — no ownership or reachability inference)" }
+  },
+  "checks": [
+    { "id": "reachable", "title": "Endpoint responds", "detail": "An HTTP response arrived within the timeout. Timeout / DNS failure / connection reset are NOT failures — they make the whole observation UNKNOWN." },
+    { "id": "returns_402", "title": "Unpaid GET returns 402", "detail": "The resource answers Payment Required (402) to an unpaid GET, not 200. A 200 without payment is a deterministic spec deviation for a resource indexed as paywalled." },
+    { "id": "version_v2", "title": "x402Version === 2", "detail": "Status 'fail' when the response IS a 402 but its body does not declare x402Version 2 (including an unparsable or non-object body). On a non-402 response: 'not_applicable' — there is no 402 body to judge." },
+    { "id": "accepts_present", "title": "accepts[] non-empty and well-formed", "detail": "Status 'fail' when the 402 body exists but carries no non-empty accepts array of objects. On a non-402 response: 'not_applicable'." },
+    { "id": "scheme_declared", "title": "scheme declared in every accept", "detail": "Family-agnostic. Judged only when accepts[] is present and non-empty; otherwise 'not_applicable'." },
+    { "id": "network_caip2", "title": "network is a valid CAIP-2 chain id", "detail": "Family-agnostic grammar check on every accept entry (namespace:reference). This check is what catches malformed namespaces like 'base' or 'solana-mainnet'. Judged only when accepts[] is present and non-empty." },
+    { "id": "asset_checksum", "title": "asset well-formed for its network family", "detail": "Format-only validation against the family table above. An entry whose namespace is not in the table contributes status 'unknown' (the observer cannot judge it and must not fabricate a verdict). 'fail' only when at least one JUDGEABLE entry violates its family grammar. No checksum math is performed." },
+    { "id": "payto_valid", "title": "payTo well-formed for its network family", "detail": "Format-only validation against the family table above, same rule as asset_checksum. No ownership inference is made — a well-formed address says nothing about who controls it." },
+    { "id": "amount_atomic", "title": "amount is an integer atomic string", "detail": "Family-agnostic and intentionally strict: every accept entry's amount must be a digit-only string (atomic units), no decimal point, no exponent — this is what x402 v2 requires on every network. The detail annotates the network family of decimal amounts (e.g. a decimal on an XRPL issued token is a real deviation from x402 v2, not a rig artifact)." },
+    { "id": "timeout_declared", "title": "maxTimeoutSeconds sane", "detail": "Family-agnostic. maxTimeoutSeconds is an integer within [1, 604800] (one week). Judged only when accepts[] is present and non-empty." },
+    { "id": "domain_extra", "title": "EIP-712 domain extras present (EVM entries only)", "detail": "Scoped to entries whose network namespace is eip155. Those entries must carry extra.name and extra.version (EIP-712 domain). Non-EVM entries are out of scope and NEVER contribute a failure (v1 required EIP-712 extras on every entry of a mixed accepts[] — a rig defect corrected here). No EIP-155 entries at all: 'not_applicable'." },
+    { "id": "info_consistency", "title": "/info consistent with the 402 (if present)", "detail": "Judged only when a parsable 402 body with a non-empty accepts[] exists; otherwise 'not_applicable'. If the same origin serves /info, its x402Version and accepts must agree with the 402 body. Absent /info passes with detail — absence is not a defect." }
+  ],
+  "status_logic": {
+    "UNKNOWN": "no conclusive HTTP evidence (timeout, DNS failure, connection reset, 5xx, robots/bot-block, TLS error). The failure counter does NOT advance, the badge renders gray, NO outreach email is ever sent from an UNKNOWN observation.",
+    "CONCLUSIVE_PASS": "a conclusive response was observed and no check has status 'fail'. Checks with status 'not_applicable' or 'unknown' do not block the pass and are rendered distinctly (e.g. '10 pass, 2 n/a') — a pass score never quietly counts unjudgeable dimensions as green.",
+    "CONCLUSIVE_ISSUES": "a conclusive response was observed and at least one check has status 'fail'. A listing is publicly flagged with issues only after 3+ CONCLUSIVE_ISSUES observations on 3+ distinct days with at least one NON-superseded failed check (see correction records); a single observation never turns a listing red and never triggers outreach."
+  },
+  "limits": {
+    "new_targets_per_run": 30,
+    "max_requests_per_run": 150,
+    "per_host_min_interval_ms": 2000,
+    "request_timeout_ms": 10000,
+    "recheck_interval_days": 7,
+    "user_agent": "ArgusObserver/1.0 (+https://argus-lab.tech/bot)"
+  }
+}
