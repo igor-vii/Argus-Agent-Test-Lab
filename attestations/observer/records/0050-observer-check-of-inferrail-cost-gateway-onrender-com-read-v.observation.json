@@ -1,0 +1,137 @@
+{
+  "seq": "0050",
+  "record_id": "argus-observer-0050",
+  "issued_at": "2026-12-22T09:41:14.027Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "8f3229aab7421c2a8ca6a5bc28e05d85c11858b7bf7d8588db385a70b164c034",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of inferrail-cost-gateway.onrender.com/read/v1/page — 4/12 spec checks (deviations: version_v2, accepts_present, scheme_declared, network_caip2, asset_checksum, payto_valid, amount_atomic, timeout_declared)",
+  "subject": {
+    "url": "https://inferrail-cost-gateway.onrender.com/read/v1/page",
+    "url_normalized": "https://inferrail-cost-gateway.onrender.com/read/v1/page",
+    "kind": "x402_service",
+    "listing_id": "a2e778",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 4/12 checks pass; deterministic deviations: version_v2, accepts_present, scheme_declared, network_caip2, asset_checksum, payto_valid, amount_atomic, timeout_declared. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-22T09:40:47.081Z",
+  "result": "CONCLUSIVE_ISSUES",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": false,
+      "detail": "x402Version=undefined"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": false,
+      "detail": "0 accept entries"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": false,
+      "detail": "0 payTo values checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": true,
+      "detail": "non-EVM network, EIP-712 domain N/A"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "error": "payment_required",
+    "charged": false,
+    "price_usd": "0.002",
+    "service": "Web Page to Markdown (Inferrail)",
+    "summary": "Read one public web page as clean markdown with a content hash and receipt. Charged only when the page is delivered: a 403, 404 or 5xx from the site costs nothing, and matching paid requests can be recovered within the recovery window.",
+    "charged_only_on_delivery": true,
+    "pay": {
+      "x402": "USDC on Base: pay the offer in this response's PAYMENT-REQUIRED header with any x402 client, then repeat this request with the PAYMENT-SIGNATURE header.",
+      "mpp": "Tempo: answer the WWW-Authenticate: Payment challenge with an MPP client."
+    },
+    "start_paying": {
+      "agentcash": "npx agentcash add https://inferrail-cost-gateway.onrender.com",
+      "vercel_ai_sdk": "npm i @inferrail/ai-sdk-tools",
+      "mcp_client": "npx -y @inferrail/ai-sdk-tools (a local MCP server for Claude Code, Claude Desktop or Cursor; set INFERRAIL_WALLET_KEY and INFERRAIL_MAX_USD_PER_DAY)",
+      "wallet": "Each pays from a wallet you control and fund; none creates or funds one.",
+      "api_key": "No wallet: POST https://inferrail-cost-gateway.onrender.com/hosted/v1/workspaces for a key; fund it via the methods listed in GET https://inferrail-cost-gateway.onrender.com/hosted/pricing, then POST https://inferrail-cost-gateway.onrender.com/read/credits/v1/page with 'Authorization: Bearer irw_...' (2 credits = $0.002 per delivered page)."
+    },
+    "docs": {
+      "guide": "https://inferrail-cost-gateway.onrender.com/read/llms.txt",
+      "openapi": "https://inferrail-cost-gateway.onrender.com/openapi.json"
+    },
+    "recovery": {
+      "window_seconds": 600,
+      "requires": "Same request content, request_id and payer identity; use a new request_id for fresh evidence."
+    },
+    "prepaid": {
+      "summary": "Retrieve up to 600 supported public webpages or documents for $1 in retrieval costs. Individual reads remain available at $0.002.",
+      "buy": "POST https://inferrail-cost-gateway.onrender.com/hosted/v1/credits/x402/bundle (USDC on Base, 1,200 credits = $1.00 in one payment) from your wallet with no key: the answer includes an API key for the credits, shown once (lost it? sign in with the same wallet at POST https://inferrail-cost-gateway.onrender.com/hosted/v1/wallet/key). A smart-contract wallet sends a workspace key as 'Authorization: Bearer irw_...' (a new key: POST https://inferrail-cost-gateway.onrender.com/hosted/v1/workspaces (a new key includes 40 free trial credits))",
+      "then": "keep calling POST https://inferrail-cost-gateway.onrender.com/read/v1/page as now: a client that signs in with the paying wallet (the sign-in-with-x offer in this route's 402; AgentCash does it automatically) is served from the credits, 2 per delivered page, with no key and no payment. Or POST https://inferrail-cost-gateway.onrender.com/read/credits/v1/page with that key: 2 credits per delivered page, nothing for a page that isn't delivered",
+      "only_if": "your operator's spending policy allows prepaid purchases, or (unless that policy forbids them) the pages you still have to read in this task would cost more than $1 at $0.002 each (over 500) and $1 fits your budget: then prepaying never spends more than paying per page; the credits never expire and the paying wallet can always get a new key by signing in; unused credits aren't refunded. Otherwise keep paying per page here: nothing changes.",
+      "if_it_fails": "A purchase refused or failed before it settled charged nothing: keep paying per page here. If you can't tell whether it settled, don't pay again: sign in with the same wallet at POST https://inferrail-cost-gateway.onrender.com/hosted/v1/wallet/key for a key to its credits."
+    }
+  },
+  "error": null,
+  "evidence": [],
+  "signature": "N3k64XbiaiFLh/eTMKYlhLjTLqGe5IUsTwzNPdIjajJMud2X/CFu4U9A1UTweLv2cZA+F3HMqs1kqjfgypgZCg=="
+}

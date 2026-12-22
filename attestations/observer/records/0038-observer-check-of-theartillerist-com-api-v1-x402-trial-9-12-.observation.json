@@ -1,0 +1,124 @@
+{
+  "seq": "0038",
+  "record_id": "argus-observer-0038",
+  "issued_at": "2026-12-22T09:41:14.015Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "bc864986ce9ac09ddb5bd672bcfd14576445c0586c59fe0e59a936eb4acdc0b1",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of theartillerist.com/api/v1/x402-trial — 9/12 spec checks (deviations: version_v2, network_caip2, amount_atomic)",
+  "subject": {
+    "url": "https://theartillerist.com/api/v1/x402-trial",
+    "url_normalized": "https://theartillerist.com/api/v1/x402-trial",
+    "kind": "x402_service",
+    "listing_id": "5a56cd",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 9/12 checks pass; deterministic deviations: version_v2, network_caip2, amount_atomic. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-22T09:40:51.219Z",
+  "result": "CONCLUSIVE_ISSUES",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": false,
+      "detail": "x402Version=1"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": false,
+      "detail": "base"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": true,
+      "detail": "0x833589fC…"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": true,
+      "detail": "1 payTo value checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "detail": "60s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": true,
+      "detail": "USD Coin/2"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 1,
+    "error": "PAYMENT-SIGNATURE header is required",
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "base",
+        "maxAmountRequired": "1000",
+        "resource": "https://theartillerist.com/api/v1/x402-trial",
+        "description": "Verify an agent wallet can complete an x402 v2 Base-USDC payment before purchasing company intelligence, art research, or commission pricing.",
+        "mimeType": "application/json",
+        "payTo": "0xf69586f5E0e5B3b105A1937364D8B299877c9735",
+        "maxTimeoutSeconds": 60,
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ]
+  },
+  "error": null,
+  "evidence": [],
+  "signature": "jlc3isCzWAtzL8qHowi+oAw1ZpvhIrp3+KtRM164GNC+YClIjHwUW7RFgmCfGw/NTMENkIcdRwhj0eYzttEsDQ=="
+}

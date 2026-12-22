@@ -1,5 +1,741 @@
 [
   {
+    "id": "0dcaa8",
+    "url": "https://fomo.x4o2.com/v1/leaderboard",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 4,
+    "checks_total": 12,
+    "listing_id": "0dcaa8",
+    "records": [
+      {
+        "seq": "0030",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0030-0030.observation.json"
+      }
+    ],
+    "badge_url": "/badge/0dcaa8.svg",
+    "badge_alt": "Argus-observed: 4/12 checks · 0dcaa8 (observed, not tested)"
+  },
+  {
+    "id": "0fab13",
+    "url": "https://api.hyperextend.xyz/v1/candles/BTC/1m/latest",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 8,
+    "checks_total": 12,
+    "listing_id": "0fab13",
+    "records": [
+      {
+        "seq": "0031",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0031-0031.observation.json"
+      }
+    ],
+    "badge_url": "/badge/0fab13.svg",
+    "badge_alt": "Argus-observed: 8/12 checks · 0fab13 (observed, not tested)"
+  },
+  {
+    "id": "12bf41",
+    "url": "https://coingecko.use.x402atlas.com/price",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 11,
+    "checks_total": 12,
+    "listing_id": "12bf41",
+    "records": [
+      {
+        "seq": "0032",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0032-0032.observation.json"
+      }
+    ],
+    "badge_url": "/badge/12bf41.svg",
+    "badge_alt": "Argus-observed: 11/12 checks · 12bf41 (observed, not tested)"
+  },
+  {
+    "id": "1545fb",
+    "url": "https://api.gadgethumans.com/uuid",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "listing_id": "1545fb",
+    "records": [
+      {
+        "seq": "0033",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0033-0033.observation.json"
+      }
+    ],
+    "badge_url": "/badge/1545fb.svg",
+    "badge_alt": "Argus-observed: 12/12 checks · 1545fb (observed, not tested)"
+  },
+  {
+    "id": "1f6d37",
+    "url": "https://x402-data-api.sigrunner.workers.dev/crypto/prices",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "listing_id": "1f6d37",
+    "records": [
+      {
+        "seq": "0034",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0034-0034.observation.json"
+      }
+    ],
+    "badge_url": "/badge/1f6d37.svg",
+    "badge_alt": "Argus-observed: 12/12 checks · 1f6d37 (observed, not tested)"
+  },
+  {
+    "id": "3a6e61",
+    "url": "https://store.agentexchange.work/weather/forecast",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 9,
+    "checks_total": 12,
+    "listing_id": "3a6e61",
+    "records": [
+      {
+        "seq": "0035",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0035-0035.observation.json"
+      }
+    ],
+    "badge_url": "/badge/3a6e61.svg",
+    "badge_alt": "Argus-observed: 9/12 checks · 3a6e61 (observed, not tested)"
+  },
+  {
+    "id": "4f7db3",
+    "url": "https://news.apitoll.cloud/v1/cointelegraph/news",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 4,
+    "checks_total": 12,
+    "listing_id": "4f7db3",
+    "records": [
+      {
+        "seq": "0036",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0036-0036.observation.json"
+      }
+    ],
+    "badge_url": "/badge/4f7db3.svg",
+    "badge_alt": "Argus-observed: 4/12 checks · 4f7db3 (observed, not tested)"
+  },
+  {
+    "id": "58aff6",
+    "url": "https://laso.finance/auth",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 11,
+    "checks_total": 12,
+    "listing_id": "58aff6",
+    "records": [
+      {
+        "seq": "0037",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0037-0037.observation.json"
+      }
+    ],
+    "badge_url": "/badge/58aff6.svg",
+    "badge_alt": "Argus-observed: 11/12 checks · 58aff6 (observed, not tested)"
+  },
+  {
+    "id": "5a56cd",
+    "url": "https://theartillerist.com/api/v1/x402-trial",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 9,
+    "checks_total": 12,
+    "listing_id": "5a56cd",
+    "records": [
+      {
+        "seq": "0038",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0038-0038.observation.json"
+      }
+    ],
+    "badge_url": "/badge/5a56cd.svg",
+    "badge_alt": "Argus-observed: 9/12 checks · 5a56cd (observed, not tested)"
+  },
+  {
+    "id": "6653c9",
+    "url": "https://edgar.apitoll.cloud/v1/edgar/filings",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 4,
+    "checks_total": 12,
+    "listing_id": "6653c9",
+    "records": [
+      {
+        "seq": "0039",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0039-0039.observation.json"
+      }
+    ],
+    "badge_url": "/badge/6653c9.svg",
+    "badge_alt": "Argus-observed: 4/12 checks · 6653c9 (observed, not tested)"
+  },
+  {
+    "id": "6703a0",
+    "url": "https://agent.massive.com/v2/reference/news",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 4,
+    "checks_total": 12,
+    "listing_id": "6703a0",
+    "records": [
+      {
+        "seq": "0040",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0040-0040.observation.json"
+      }
+    ],
+    "badge_url": "/badge/6703a0.svg",
+    "badge_alt": "Argus-observed: 4/12 checks · 6703a0 (observed, not tested)"
+  },
+  {
+    "id": "7ac8b4",
+    "url": "https://api.kadec0.xyz/v1/domain-info",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "listing_id": "7ac8b4",
+    "records": [
+      {
+        "seq": "0041",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0041-0041.observation.json"
+      }
+    ],
+    "badge_url": "/badge/7ac8b4.svg",
+    "badge_alt": "Argus-observed: 12/12 checks · 7ac8b4 (observed, not tested)"
+  },
+  {
+    "id": "8a6e37",
+    "url": "https://glyphcall.com/weather/forecast",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 11,
+    "checks_total": 12,
+    "listing_id": "8a6e37",
+    "records": [
+      {
+        "seq": "0042",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0042-0042.observation.json"
+      }
+    ],
+    "badge_url": "/badge/8a6e37.svg",
+    "badge_alt": "Argus-observed: 11/12 checks · 8a6e37 (observed, not tested)"
+  },
+  {
+    "id": "8d2a7f",
+    "url": "https://agent.massive.com/v2/aggs/ticker/:stocksTicker/range/:multiplier/:timespan/:from/:to",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 4,
+    "checks_total": 12,
+    "listing_id": "8d2a7f",
+    "records": [
+      {
+        "seq": "0043",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0043-0043.observation.json"
+      }
+    ],
+    "badge_url": "/badge/8d2a7f.svg",
+    "badge_alt": "Argus-observed: 4/12 checks · 8d2a7f (observed, not tested)"
+  },
+  {
+    "id": "8d3bf3",
+    "url": "https://x402tap.com/api/weather",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 4,
+    "checks_total": 12,
+    "listing_id": "8d3bf3",
+    "records": [
+      {
+        "seq": "0044",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0044-0044.observation.json"
+      }
+    ],
+    "badge_url": "/badge/8d3bf3.svg",
+    "badge_alt": "Argus-observed: 4/12 checks · 8d3bf3 (observed, not tested)"
+  },
+  {
+    "id": "8d96ed",
+    "url": "https://x402.asterpay.io/v2/x402/agent-readiness",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "listing_id": "8d96ed",
+    "records": [
+      {
+        "seq": "0045",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0045-0045.observation.json"
+      }
+    ],
+    "badge_url": "/badge/8d96ed.svg",
+    "badge_alt": "Argus-observed: 12/12 checks · 8d96ed (observed, not tested)"
+  },
+  {
+    "id": "92f6e9",
+    "url": "https://app.fortiblox.com/api/tokens",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 4,
+    "checks_total": 12,
+    "listing_id": "92f6e9",
+    "records": [
+      {
+        "seq": "0046",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0046-0046.observation.json"
+      }
+    ],
+    "badge_url": "/badge/92f6e9.svg",
+    "badge_alt": "Argus-observed: 4/12 checks · 92f6e9 (observed, not tested)"
+  },
+  {
+    "id": "93fda0",
+    "url": "https://x402.klimalabs.com/api/catalog",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "listing_id": "93fda0",
+    "records": [
+      {
+        "seq": "0047",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0047-0047.observation.json"
+      }
+    ],
+    "badge_url": "/badge/93fda0.svg",
+    "badge_alt": "Argus-observed: 12/12 checks · 93fda0 (observed, not tested)"
+  },
+  {
+    "id": "9a78db",
+    "url": "https://brasil-dados-api.onrender.com/cambio",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 4,
+    "checks_total": 12,
+    "listing_id": "9a78db",
+    "records": [
+      {
+        "seq": "0048",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0048-0048.observation.json"
+      }
+    ],
+    "badge_url": "/badge/9a78db.svg",
+    "badge_alt": "Argus-observed: 4/12 checks · 9a78db (observed, not tested)"
+  },
+  {
+    "id": "9fc476",
+    "url": "https://web.cyberwarex.com/fetch",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "listing_id": "9fc476",
+    "records": [
+      {
+        "seq": "0049",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0049-0049.observation.json"
+      }
+    ],
+    "badge_url": "/badge/9fc476.svg",
+    "badge_alt": "Argus-observed: 12/12 checks · 9fc476 (observed, not tested)"
+  },
+  {
+    "id": "a2e778",
+    "url": "https://inferrail-cost-gateway.onrender.com/read/v1/page",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 4,
+    "checks_total": 12,
+    "listing_id": "a2e778",
+    "records": [
+      {
+        "seq": "0050",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0050-0050.observation.json"
+      }
+    ],
+    "badge_url": "/badge/a2e778.svg",
+    "badge_alt": "Argus-observed: 4/12 checks · a2e778 (observed, not tested)"
+  },
+  {
+    "id": "a62039",
+    "url": "https://api.zkrobotics.fr/x402/weather/forecast",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 2,
+    "checks_total": 12,
+    "listing_id": "a62039",
+    "records": [
+      {
+        "seq": "0051",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0051-0051.observation.json"
+      }
+    ],
+    "badge_url": "/badge/a62039.svg",
+    "badge_alt": "Argus-observed: 2/12 checks · a62039 (observed, not tested)"
+  },
+  {
+    "id": "a97bb8",
+    "url": "https://wallet-services-poc-clean-mainnet.3hz-services.workers.dev/fx-rate",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 4,
+    "checks_total": 12,
+    "listing_id": "a97bb8",
+    "records": [
+      {
+        "seq": "0052",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0052-0052.observation.json"
+      }
+    ],
+    "badge_url": "/badge/a97bb8.svg",
+    "badge_alt": "Argus-observed: 4/12 checks · a97bb8 (observed, not tested)"
+  },
+  {
+    "id": "abfb8d",
+    "url": "https://mimirapi.com/v1/ping",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "listing_id": "abfb8d",
+    "records": [
+      {
+        "seq": "0053",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0053-0053.observation.json"
+      }
+    ],
+    "badge_url": "/badge/abfb8d.svg",
+    "badge_alt": "Argus-observed: 12/12 checks · abfb8d (observed, not tested)"
+  },
+  {
+    "id": "c9b3f9",
+    "url": "https://paid-md.hihat.workers.dev/md",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 9,
+    "checks_total": 12,
+    "listing_id": "c9b3f9",
+    "records": [
+      {
+        "seq": "0054",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0054-0054.observation.json"
+      }
+    ],
+    "badge_url": "/badge/c9b3f9.svg",
+    "badge_alt": "Argus-observed: 9/12 checks · c9b3f9 (observed, not tested)"
+  },
+  {
+    "id": "cea4d2",
+    "url": "https://x402.ottoai.services/weather",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 11,
+    "checks_total": 12,
+    "listing_id": "cea4d2",
+    "records": [
+      {
+        "seq": "0055",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0055-0055.observation.json"
+      }
+    ],
+    "badge_url": "/badge/cea4d2.svg",
+    "badge_alt": "Argus-observed: 11/12 checks · cea4d2 (observed, not tested)"
+  },
+  {
+    "id": "e5cf2e",
+    "url": "https://api.kadec0.xyz/v1/weather",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "listing_id": "e5cf2e",
+    "records": [
+      {
+        "seq": "0056",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0056-0056.observation.json"
+      }
+    ],
+    "badge_url": "/badge/e5cf2e.svg",
+    "badge_alt": "Argus-observed: 12/12 checks · e5cf2e (observed, not tested)"
+  },
+  {
+    "id": "f872d2",
+    "url": "https://websearch.use.x402atlas.com/search",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 11,
+    "checks_total": 12,
+    "listing_id": "f872d2",
+    "records": [
+      {
+        "seq": "0057",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0057-0057.observation.json"
+      }
+    ],
+    "badge_url": "/badge/f872d2.svg",
+    "badge_alt": "Argus-observed: 11/12 checks · f872d2 (observed, not tested)"
+  },
+  {
+    "id": "cb5ae1",
+    "url": "https://x402-seller-pmlm.onrender.com/price",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 0,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "UNKNOWN",
+    "checks_passed": null,
+    "checks_total": null,
+    "listing_id": "cb5ae1",
+    "records": [],
+    "badge_url": "/badge/cb5ae1.svg",
+    "badge_alt": "Argus-observed: unknown · cb5ae1 (observed, not tested)"
+  },
+  {
+    "id": "7e03ae",
+    "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/simple/networks/:network/token_price/:addresses",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-22",
+    "days_checked": 0,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "UNKNOWN",
+    "checks_passed": null,
+    "checks_total": null,
+    "listing_id": "7e03ae",
+    "records": [],
+    "badge_url": "/badge/7e03ae.svg",
+    "badge_alt": "Argus-observed: unknown · 7e03ae (observed, not tested)"
+  },
+  {
     "id": "00a389",
     "url": "https://crypto.apitoll.cloud/v1/crypto/price",
     "kind": "x402_service",

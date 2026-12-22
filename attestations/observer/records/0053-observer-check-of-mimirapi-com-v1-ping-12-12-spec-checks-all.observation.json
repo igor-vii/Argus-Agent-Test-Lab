@@ -1,0 +1,219 @@
+{
+  "seq": "0053",
+  "record_id": "argus-observer-0053",
+  "issued_at": "2026-12-22T09:41:14.030Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "1a9b7f41eaa11e59f04dc4a446118580017eb6e11a80b310d9170a26a868d870",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of mimirapi.com/v1/ping — 12/12 spec checks (all pass)",
+  "subject": {
+    "url": "https://mimirapi.com/v1/ping",
+    "url_normalized": "https://mimirapi.com/v1/ping",
+    "kind": "x402_service",
+    "listing_id": "abfb8d",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 12/12 checks pass. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-22T09:39:49.498Z",
+  "result": "CONCLUSIVE_PASS",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "detail": "x402Version=2"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": true,
+      "detail": "0x833589fC…"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": true,
+      "detail": "1 payTo value checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "detail": "1000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "detail": "60s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": true,
+      "detail": "USD Coin/2"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "PAYMENT-SIGNATURE header is required",
+    "resource": {
+      "url": "https://mimirapi.com/v1/ping",
+      "description": "Paid liveness probe for the MimirAPI counter. Returns pong, the SKU id, and a server timestamp. One tenth of a cent buys a complete challenge, sign, settle, serve round trip — the cheapest possible proof that your x402 client wiring works before you spend real money on real SKUs.",
+      "mimeType": "application/json",
+      "serviceName": "MimirAPI",
+      "tags": [
+        "test",
+        "liveness",
+        "x402",
+        "micropayment"
+      ]
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1000",
+        "payTo": "0x40e5A6647803c2DD686049dcDC5F9c34817D7a7F",
+        "maxTimeoutSeconds": 60,
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {}
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "pong": true,
+              "sku": "ping",
+              "ts": "2026-07-21T00:00:00.000Z"
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "pong": {
+                      "type": "boolean"
+                    },
+                    "sku": {
+                      "type": "string"
+                    },
+                    "ts": {
+                      "type": "string",
+                      "description": "ISO-8601 server time"
+                    }
+                  },
+                  "required": [
+                    "pong",
+                    "sku",
+                    "ts"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "error": null,
+  "evidence": [],
+  "signature": "yEXNK1ljr7dfZ6xPf5oOouXmculJjUY3+r/+ist+D8/VWCa7yU3SVaoQpxgWqnBysntbfpAQCLL9U4JqQn6EBQ=="
+}

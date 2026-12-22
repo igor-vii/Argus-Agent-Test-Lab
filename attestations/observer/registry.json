@@ -623,7 +623,621 @@
       "checks_passed": 12,
       "checks_total": 12,
       "next_check_at": 1798464669622
+    },
+    "https://x402.klimalabs.com/api/catalog": {
+      "id": "93fda0",
+      "url": "https://x402.klimalabs.com/api/catalog",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932368917,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798537168918
+    },
+    "https://wallet-services-poc-clean-mainnet.3hz-services.workers.dev/fx-rate": {
+      "id": "a97bb8",
+      "url": "https://wallet-services-poc-clean-mainnet.3hz-services.workers.dev/fx-rate",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932372956,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798537172956
+    },
+    "https://glyphcall.com/weather/forecast": {
+      "id": "8a6e37",
+      "url": "https://glyphcall.com/weather/forecast",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 11,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932377098,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 11,
+      "checks_total": 12,
+      "next_check_at": 1798537177098
+    },
+    "https://laso.finance/auth": {
+      "id": "58aff6",
+      "url": "https://laso.finance/auth",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 11,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932381193,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 11,
+      "checks_total": 12,
+      "next_check_at": 1798537181193
+    },
+    "https://x402-seller-pmlm.onrender.com/price": {
+      "id": "cb5ae1",
+      "url": "https://x402-seller-pmlm.onrender.com/price",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 0,
+      "check_dates": {},
+      "last_checked_at": 1797932363790,
+      "last_result": "UNKNOWN",
+      "error_detail": "robots.txt disallow",
+      "next_check_at": 1798018763790
+    },
+    "https://pro-api.coingecko.com/api/v3/x402/onchain/simple/networks/:network/token_price/:addresses": {
+      "id": "7e03ae",
+      "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/simple/networks/:network/token_price/:addresses",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 0,
+      "check_dates": {},
+      "last_checked_at": 1797932363790,
+      "last_result": "UNKNOWN",
+      "error_detail": "robots.txt disallow",
+      "next_check_at": 1798018763790
+    },
+    "https://api.kadec0.xyz/v1/domain-info": {
+      "id": "7ac8b4",
+      "url": "https://api.kadec0.xyz/v1/domain-info",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932385457,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798537185457
+    },
+    "https://mimirapi.com/v1/ping": {
+      "id": "abfb8d",
+      "url": "https://mimirapi.com/v1/ping",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932389498,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798537189498
+    },
+    "https://brasil-dados-api.onrender.com/cambio": {
+      "id": "9a78db",
+      "url": "https://brasil-dados-api.onrender.com/cambio",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932393558,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798537193558
+    },
+    "https://store.agentexchange.work/weather/forecast": {
+      "id": "3a6e61",
+      "url": "https://store.agentexchange.work/weather/forecast",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 9,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932397849,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 9,
+      "checks_total": 12,
+      "next_check_at": 1798537197849
+    },
+    "https://api.gadgethumans.com/uuid": {
+      "id": "1545fb",
+      "url": "https://api.gadgethumans.com/uuid",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932401876,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798537201876
+    },
+    "https://web.cyberwarex.com/fetch": {
+      "id": "9fc476",
+      "url": "https://web.cyberwarex.com/fetch",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932406100,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798537206100
+    },
+    "https://agent.massive.com/v2/reference/news": {
+      "id": "6703a0",
+      "url": "https://agent.massive.com/v2/reference/news",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932410166,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798537210166
+    },
+    "https://api.zkrobotics.fr/x402/weather/forecast": {
+      "id": "a62039",
+      "url": "https://api.zkrobotics.fr/x402/weather/forecast",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 2,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932412188,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 2,
+      "checks_total": 12,
+      "next_check_at": 1798537212188
+    },
+    "https://news.apitoll.cloud/v1/cointelegraph/news": {
+      "id": "4f7db3",
+      "url": "https://news.apitoll.cloud/v1/cointelegraph/news",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932416348,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798537216348
+    },
+    "https://x402tap.com/api/weather": {
+      "id": "8d3bf3",
+      "url": "https://x402tap.com/api/weather",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932420361,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798537220361
+    },
+    "https://edgar.apitoll.cloud/v1/edgar/filings": {
+      "id": "6653c9",
+      "url": "https://edgar.apitoll.cloud/v1/edgar/filings",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932424512,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798537224512
+    },
+    "https://agent.massive.com/v2/aggs/ticker/:stocksTicker/range/:multiplier/:timespan/:from/:to": {
+      "id": "8d2a7f",
+      "url": "https://agent.massive.com/v2/aggs/ticker/:stocksTicker/range/:multiplier/:timespan/:from/:to",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932426580,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798537226580
+    },
+    "https://coingecko.use.x402atlas.com/price": {
+      "id": "12bf41",
+      "url": "https://coingecko.use.x402atlas.com/price",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 11,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932430644,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 11,
+      "checks_total": 12,
+      "next_check_at": 1798537230644
+    },
+    "https://websearch.use.x402atlas.com/search": {
+      "id": "f872d2",
+      "url": "https://websearch.use.x402atlas.com/search",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 11,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932434710,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 11,
+      "checks_total": 12,
+      "next_check_at": 1798537234710
+    },
+    "https://paid-md.hihat.workers.dev/md": {
+      "id": "c9b3f9",
+      "url": "https://paid-md.hihat.workers.dev/md",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 9,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932438737,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 9,
+      "checks_total": 12,
+      "next_check_at": 1798537238737
+    },
+    "https://fomo.x4o2.com/v1/leaderboard": {
+      "id": "0dcaa8",
+      "url": "https://fomo.x4o2.com/v1/leaderboard",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932443016,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798537243016
+    },
+    "https://inferrail-cost-gateway.onrender.com/read/v1/page": {
+      "id": "a2e778",
+      "url": "https://inferrail-cost-gateway.onrender.com/read/v1/page",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932447081,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798537247081
+    },
+    "https://theartillerist.com/api/v1/x402-trial": {
+      "id": "5a56cd",
+      "url": "https://theartillerist.com/api/v1/x402-trial",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 9,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932451219,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 9,
+      "checks_total": 12,
+      "next_check_at": 1798537251219
+    },
+    "https://x402-data-api.sigrunner.workers.dev/crypto/prices": {
+      "id": "1f6d37",
+      "url": "https://x402-data-api.sigrunner.workers.dev/crypto/prices",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932455227,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798537255227
+    },
+    "https://api.hyperextend.xyz/v1/candles/BTC/1m/latest": {
+      "id": "0fab13",
+      "url": "https://api.hyperextend.xyz/v1/candles/BTC/1m/latest",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 8,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932459362,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 8,
+      "checks_total": 12,
+      "next_check_at": 1798537259362
+    },
+    "https://api.kadec0.xyz/v1/weather": {
+      "id": "e5cf2e",
+      "url": "https://api.kadec0.xyz/v1/weather",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932461426,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798537261426
+    },
+    "https://app.fortiblox.com/api/tokens": {
+      "id": "92f6e9",
+      "url": "https://app.fortiblox.com/api/tokens",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 4,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932465730,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 4,
+      "checks_total": 12,
+      "next_check_at": 1798537265730
+    },
+    "https://x402.asterpay.io/v2/x402/agent-readiness": {
+      "id": "8d96ed",
+      "url": "https://x402.asterpay.io/v2/x402/agent-readiness",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932469766,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798537269766
+    },
+    "https://x402.ottoai.services/weather": {
+      "id": "cea4d2",
+      "url": "https://x402.ottoai.services/weather",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1797932363790,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-22": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 11,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1797932473932,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 11,
+      "checks_total": 12,
+      "next_check_at": 1798537273932
     }
   },
-  "updated_at": "2026-12-21T13:31:09.622Z"
+  "updated_at": "2026-12-22T09:41:13.932Z"
 }

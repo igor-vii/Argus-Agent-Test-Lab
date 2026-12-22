@@ -1,0 +1,506 @@
+{
+  "seq": "0042",
+  "record_id": "argus-observer-0042",
+  "issued_at": "2026-12-22T09:41:14.019Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "de349d9c929869768ad3616ea1a5c3084c89b808595ecb78c730cd3e38247b85",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of glyphcall.com/weather/forecast — 11/12 spec checks (deviations: domain_extra)",
+  "subject": {
+    "url": "https://glyphcall.com/weather/forecast",
+    "url_normalized": "https://glyphcall.com/weather/forecast",
+    "kind": "x402_service",
+    "listing_id": "8a6e37",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 11/12 checks pass; deterministic deviations: domain_extra. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-22T09:39:37.099Z",
+  "result": "CONCLUSIVE_ISSUES",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "detail": "x402Version=2"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "detail": "4 accept entries"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "detail": "exact, exact, exact, exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "detail": "eip155:8453, eip155:137, eip155:42161, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": true,
+      "detail": "0x833589fC…, 0x3c499c54…, 0xaf88d065…, EPjFWdd5Au…"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": true,
+      "detail": "4 payTo values checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "detail": "2000, 2000, 2000, 2000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "detail": "300s, 300s, 300s, 300s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": false,
+      "detail": "USD Coin/2, USD Coin/2, USD Coin/2, —/—"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "hint": "Try it free: add trial=1 to this request (3 free successful calls per caller). Paid x402 tool. x402 v2 clients: terms in the PAYMENT-REQUIRED header, pay with PAYMENT-SIGNATURE (for example @x402/fetch or AgentCash). The same terms are in this body. x402 v1 clients: add x402=1 to this request for v1 terms, then pay with X-PAYMENT. MPP clients: this 402 also carries WWW-Authenticate: Payment; answer it in Authorization: Payment to settle this call, then repeat the request.  No wallet? Pay $1 by card in one step at https://buy.stripe.com/fZufZhdSGgq3bFU5MNbII06 (1,000 credits, about 500 calls at $0.002; the key is shown right after payment; other packs at https://glyphcall.com/credits), then send the key as Authorization: Bearer adt_… or, if your client can only fetch a URL, add ?api_key=adt_… to this URL. An agent with an MPP client can buy a credit pack without a checkout page: GET /credits/buy/1 answers 402 with payment terms and returns a key on settlement. Free example output: add sample=1. Free docs: https://glyphcall.com/llms.txt",
+    "freeTrial": {
+      "what": "No key, no wallet: 3 free successful calls per caller on this tool and the other tools that only compute or look up public data. Failed calls do not count.",
+      "url": "https://glyphcall.com/weather/forecast?city=London&trial=1"
+    },
+    "payByCard": {
+      "credits": "https://glyphcall.com/credits",
+      "smallestPack": {
+        "price": "$1",
+        "credits": 1000,
+        "buy": "https://buy.stripe.com/fZufZhdSGgq3bFU5MNbII06"
+      },
+      "monthlyPlan": {
+        "name": "Starter",
+        "price": "$3 a month",
+        "credits": 3000,
+        "unusedCreditsCarryOver": true,
+        "buy": "https://buy.stripe.com/5kQ8wP7uiflZcJYejjbII0h",
+        "allPlans": "https://glyphcall.com/credits"
+      },
+      "use": "Send the key as Authorization: Bearer adt_…, or add api_key=adt_… to the URL, then re-send this exact URL."
+    },
+    "prepay": "Calling often with a wallet? Prepay once: GET https://glyphcall.com/credits/usdc/1 with your x402 client ($1 USDC for 1,000 credits; larger packs include $5 at https://glyphcall.com/credits/usdc/5; $3 or $7 or $20 at https://glyphcall.com/credits/usdc/<amount>) returns an API key. Send it as Authorization: Bearer on later calls and they need no payment each.",
+    "prepaidKey": {
+      "method": "GET",
+      "buy": "https://glyphcall.com/credits/usdc/1",
+      "payment": "x402 v2",
+      "currency": "USDC",
+      "price": "$1",
+      "credits": 1000,
+      "tool": "/weather/forecast",
+      "pricePerCall": "$0.002",
+      "successfulCalls": 500,
+      "use": "Only with spending approval, pay the pack once. Save apiKey privately. Retry your original request without trial or payment headers using Authorization: Bearer <apiKey>. The same balance works across tools."
+    },
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://glyphcall.com/weather/forecast",
+      "description": "Weather forecast by city name or coordinates: current temperature, conditions, precipitation, wind, humidity, cloud cover and pressure, plus an hourly forecast up to 48 hours ahead, for any city on Earth (MET Norway data). Give a city such as London or Tokyo, or lat and lon. Use when an agent needs today's weather or tomorrow's forecast for travel, events, logistics or a daily brief.",
+      "mimeType": "application/json",
+      "serviceName": "Weather forecast by city",
+      "tags": [
+        "weather-forecast",
+        "weather",
+        "forecast",
+        "city-weather",
+        "temperature"
+      ],
+      "iconUrl": "https://glyphcall.com/logo.png"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x6293ded2684F1A76E26bEcef87c137D691Fbf800",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:137",
+        "amount": "2000",
+        "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+        "payTo": "0x6293ded2684F1A76E26bEcef87c137D691Fbf800",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:42161",
+        "amount": "2000",
+        "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+        "payTo": "0x6293ded2684F1A76E26bEcef87c137D691Fbf800",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "amount": "2000",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "82wfSCZhCmZA7zwqqt6Q3FG8nqYBwUvbThP6M97fa9Q6",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "queryParams": {
+              "city": "London"
+            },
+            "method": "GET"
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "latitude": 59.33,
+              "longitude": 18.07,
+              "elevationM": 23,
+              "current": {
+                "time": "2026-10-13T09:00:00Z",
+                "temperatureC": 7.5,
+                "conditions": "cloudy",
+                "conditionsText": "Cloudy",
+                "precipitationMm": 0,
+                "windSpeedMs": 1.1,
+                "windFromDegrees": 317,
+                "humidityPercent": 85.9,
+                "cloudCoverPercent": 94.6,
+                "pressureHpa": 1024.2
+              },
+              "summary": {
+                "hoursCovered": 24,
+                "minTemperatureC": 5.1,
+                "maxTemperatureC": 9.4,
+                "precipitationMm": 0.4,
+                "rainyHours": 2,
+                "maxWindSpeedMs": 4.6
+              },
+              "forecast": [
+                {
+                  "time": "2026-10-13T10:00:00Z",
+                  "temperatureC": 8.5,
+                  "conditions": "partlycloudy_day",
+                  "conditionsText": "Partly cloudy (day)",
+                  "precipitationMm": 0,
+                  "windSpeedMs": 1.2,
+                  "windFromDegrees": 335,
+                  "humidityPercent": 83.9,
+                  "cloudCoverPercent": 73,
+                  "pressureHpa": 1023.8
+                }
+              ],
+              "forecastUpdatedAt": "2026-10-13T08:30:57Z",
+              "source": "MET Norway (api.met.no), licensed CC BY 4.0",
+              "checkedAt": "2026-10-13T09:12:00.000Z"
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string",
+                      "description": "City or place name, e.g. London or Tokyo (used when lat and lon are not given; with no place at all, or a place that cannot be located, the answer is for London and the answer's note says so)",
+                      "examples": [
+                        "London"
+                      ]
+                    },
+                    "lat": {
+                      "type": "number",
+                      "description": "Latitude in decimal degrees, -90 to 90 (with lon, instead of city)",
+                      "examples": [
+                        59.33
+                      ]
+                    },
+                    "lon": {
+                      "type": "number",
+                      "description": "Longitude in decimal degrees, -180 to 180 (with lat, instead of city)",
+                      "examples": [
+                        18.07
+                      ]
+                    },
+                    "hours": {
+                      "type": "integer",
+                      "description": "Hours of hourly forecast to return, 1-48 (default 12; 48 covers tomorrow)",
+                      "examples": [
+                        12
+                      ]
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "latitude": {
+                      "type": "number"
+                    },
+                    "longitude": {
+                      "type": "number"
+                    },
+                    "elevationM": {
+                      "type": "number"
+                    },
+                    "current": {
+                      "type": "object",
+                      "properties": {
+                        "time": {
+                          "type": "string"
+                        },
+                        "temperatureC": {
+                          "type": "number"
+                        },
+                        "conditions": {
+                          "type": "string"
+                        },
+                        "conditionsText": {
+                          "type": "string"
+                        },
+                        "precipitationMm": {
+                          "type": "number"
+                        },
+                        "windSpeedMs": {
+                          "type": "number"
+                        },
+                        "windFromDegrees": {
+                          "type": "number"
+                        },
+                        "humidityPercent": {
+                          "type": "number"
+                        },
+                        "cloudCoverPercent": {
+                          "type": "number"
+                        },
+                        "pressureHpa": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "hoursCovered": {
+                          "type": "number"
+                        },
+                        "minTemperatureC": {
+                          "type": "number"
+                        },
+                        "maxTemperatureC": {
+                          "type": "number"
+                        },
+                        "precipitationMm": {
+                          "type": "number"
+                        },
+                        "rainyHours": {
+                          "type": "number"
+                        },
+                        "maxWindSpeedMs": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "forecast": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "time": {
+                            "type": "string"
+                          },
+                          "temperatureC": {
+                            "type": "number"
+                          },
+                          "conditions": {
+                            "type": "string"
+                          },
+                          "conditionsText": {
+                            "type": "string"
+                          },
+                          "precipitationMm": {
+                            "type": "number"
+                          },
+                          "windSpeedMs": {
+                            "type": "number"
+                          },
+                          "windFromDegrees": {
+                            "type": "number"
+                          },
+                          "humidityPercent": {
+                            "type": "number"
+                          },
+                          "cloudCoverPercent": {
+                            "type": "number"
+                          },
+                          "pressureHpa": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "forecastUpdatedAt": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "checkedAt": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      },
+      "builder-code": {
+        "info": {
+          "a": "bc_09e30bdm"
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,32}$",
+              "description": "App builder code"
+            },
+            "w": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,32}$",
+              "description": "Wallet builder code"
+            },
+            "s": {
+              "type": "array",
+              "maxItems": 11,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]{1,32}$"
+              },
+              "description": "Service builder codes"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "related": [
+      {
+        "url": "https://glyphcall.com/batch/weather",
+        "name": "Weather forecast for several",
+        "price": "$0.01"
+      },
+      {
+        "url": "https://glyphcall.com/weather/alerts",
+        "name": "Weather alerts",
+        "price": "$0.002"
+      },
+      {
+        "url": "https://glyphcall.com/air-quality",
+        "name": "Air quality now",
+        "price": "$0.002"
+      }
+    ]
+  },
+  "error": null,
+  "evidence": [],
+  "signature": "d9S7m/k6a2GcMaL7oRc8ngVzVJYqyLklfmX8Tn0tZ4VM/ujN1eVMdSuBk+BggqO3FynSAabnuq6Pxg5o/7OlBw=="
+}

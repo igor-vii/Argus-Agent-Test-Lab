@@ -1,0 +1,722 @@
+{
+  "seq": "0047",
+  "record_id": "argus-observer-0047",
+  "issued_at": "2026-12-22T09:41:14.024Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "d1282443ea4fe213d891fdffd52be7ed64b107324189bf778d8dd56598b69e93",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of x402.klimalabs.com/api/catalog — 12/12 spec checks (all pass)",
+  "subject": {
+    "url": "https://x402.klimalabs.com/api/catalog",
+    "url_normalized": "https://x402.klimalabs.com/api/catalog",
+    "kind": "x402_service",
+    "listing_id": "93fda0",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 12/12 checks pass. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-22T09:39:28.918Z",
+  "result": "CONCLUSIVE_PASS",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "detail": "x402Version=2"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": true,
+      "detail": "0x833589fC…"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": true,
+      "detail": "1 payTo value checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "detail": "1000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "detail": "300s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": true,
+      "detail": "USD Coin/2"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "payment_required",
+    "resource": {
+      "url": "https://x402.klimalabs.com/api/catalog",
+      "description": "Entry point to the x402 Carbon Retirement API on Base. Returns every endpoint you need plus a live snapshot of the top 3 carbon classes and marketplace listings by liquidity. Discover, quote and certificate are free. Retiring is paid: each retirement costs the credit price plus a fee, sent from your own wallet (prepare/retire) or relayed from a signed USDC authorization (prepare-auth + POST actions/retire). Full spec at /openapi.json.",
+      "mimeType": "application/json",
+      "serviceName": "x402 Carbon Retirement API",
+      "tags": [
+        "carbon",
+        "climate",
+        "base"
+      ]
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0xf624f9Fe1D3165c5Ca32c7Fbdbf82f4a5b1D2d0e",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "queryParams": {},
+            "method": "GET"
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "asOf": "2026-09-15T00:00:00.000Z",
+              "endpoints": {
+                "note": "Start here: every carbon retirement goes through these endpoints. discover, quote and certificate are free. Retiring is paid: each retirement costs the credit price plus a fee (and executor gas when relayed through actions/retire), sent from your own wallet via prepare/retire or authorized by signature via prepare-auth. Full request and response schemas: https://x402.carbonmark.com/openapi.json",
+                "discover": {
+                  "url": "https://x402.carbonmark.com/api/discover",
+                  "method": "GET"
+                },
+                "quote": {
+                  "url": "https://x402.carbonmark.com/api/quote",
+                  "method": "GET"
+                },
+                "prepareRetire": {
+                  "url": "https://x402.carbonmark.com/api/prepare/retire",
+                  "method": "GET"
+                },
+                "prepareAuth": {
+                  "url": "https://x402.carbonmark.com/api/prepare-auth",
+                  "method": "GET"
+                },
+                "actionsRetire": {
+                  "url": "https://x402.carbonmark.com/api/actions/retire",
+                  "method": "POST"
+                },
+                "certificate": {
+                  "url": "https://x402.carbonmark.com/api/certificate",
+                  "method": "GET"
+                },
+                "openapi": {
+                  "url": "https://x402.carbonmark.com/openapi.json",
+                  "method": "GET"
+                },
+                "manifest": {
+                  "url": "https://x402.carbonmark.com/.well-known/x402.json",
+                  "method": "GET"
+                }
+              },
+              "classes": [
+                {
+                  "carbonClassId": "0x0008f35758a4318942ecb5d5414116ce7b1ede2d",
+                  "name": "Wind Energy - Small Scale",
+                  "category": "Wind Energy",
+                  "country": "India",
+                  "priceUsdcPerTonne": "40352",
+                  "priceUsdcPerTonneFormatted": "0.040352",
+                  "priceBasis": "indicative",
+                  "liquidityTonnes": "228436",
+                  "creditCount": 6
+                },
+                {
+                  "carbonClassId": "0x1ff9bd464155d32fd2f9d302008d38544c0ae371",
+                  "name": "Solar PV - Small Scale",
+                  "category": "Solar Energy",
+                  "country": "India",
+                  "priceUsdcPerTonne": "16412",
+                  "priceUsdcPerTonneFormatted": "0.016412",
+                  "priceBasis": "indicative",
+                  "liquidityTonnes": "76646",
+                  "creditCount": 13
+                },
+                {
+                  "carbonClassId": "0xf4699531e0a5f6e9351a36de3753deaad329bf45",
+                  "name": "Regen Network - City Forest Credits",
+                  "category": "City Forest Credits",
+                  "country": "United States",
+                  "priceUsdcPerTonne": "4449127",
+                  "priceUsdcPerTonneFormatted": "4.449127",
+                  "priceBasis": "indicative",
+                  "liquidityTonnes": "6919",
+                  "creditCount": 3
+                }
+              ],
+              "listings": [
+                {
+                  "listingId": "0x06ae1ad6472fe406bfc6ec9d20f0060a90ae4911ba482f93fa4a6dceab5e40ca",
+                  "projectName": "Foz Do Chapecó Project",
+                  "creditId": "VCS-896-2011",
+                  "registry": "VCS",
+                  "vintage": 2011,
+                  "country": "Brazil",
+                  "category": "Renewable Energy",
+                  "priceUsdcPerTonne": "410000",
+                  "priceUsdcPerTonneFormatted": "0.41",
+                  "priceBasis": "firm",
+                  "leftToSellTonnes": "367811.2",
+                  "minFillTonnes": "0.001",
+                  "expiresAt": "2031-08-16T20:51:26.000Z"
+                },
+                {
+                  "listingId": "0xea39b91a16003213b195a75476ea8277df1754309074437c9be72ae714ed1100",
+                  "projectName": "The Hyundai Waste Energy Recovery Co-Generation Project Phase II",
+                  "creditId": "VCS-1146-2015",
+                  "registry": "VCS",
+                  "vintage": 2015,
+                  "country": "South Korea",
+                  "category": "Energy Efficiency",
+                  "priceUsdcPerTonne": "730000",
+                  "priceUsdcPerTonneFormatted": "0.73",
+                  "priceBasis": "firm",
+                  "leftToSellTonnes": "298147",
+                  "minFillTonnes": "0.001",
+                  "expiresAt": "2031-09-03T13:48:30.000Z"
+                },
+                {
+                  "listingId": "0xd33885ac05bd66888963bab0b6b32248bcdc0501ce8152bafc854059b86d12e3",
+                  "projectName": "Inner Mongolia Jingneng Saihan Wind Farm Phase I Project",
+                  "creditId": "VCS-850-2016",
+                  "registry": "VCS",
+                  "vintage": 2016,
+                  "country": "China",
+                  "category": "Renewable Energy",
+                  "priceUsdcPerTonne": "520000",
+                  "priceUsdcPerTonneFormatted": "0.52",
+                  "priceBasis": "firm",
+                  "leftToSellTonnes": "74959",
+                  "minFillTonnes": "0.001",
+                  "expiresAt": "2031-08-16T14:22:45.000Z"
+                }
+              ],
+              "catalogNote": "Prices are USDC per tonne before the fee. Class prices are indicative live quotes; listing prices are the seller's firm ask. To retire: GET quote, then either GET prepare/retire and send the transactions from your own wallet, or GET prepare-auth, sign its typedData and POST actions/retire. Either way the retirement costs the credit price plus a fee. GET discover returns the full catalog for free."
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "asOf": {
+                      "type": "string"
+                    },
+                    "endpoints": {
+                      "type": "object",
+                      "properties": {
+                        "note": {
+                          "type": "string"
+                        },
+                        "discover": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "GET",
+                                "POST"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "url",
+                            "method"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "quote": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "GET",
+                                "POST"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "url",
+                            "method"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "prepareRetire": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "GET",
+                                "POST"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "url",
+                            "method"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "prepareAuth": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "GET",
+                                "POST"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "url",
+                            "method"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "actionsRetire": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "GET",
+                                "POST"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "url",
+                            "method"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "certificate": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "GET",
+                                "POST"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "url",
+                            "method"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "openapi": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "GET",
+                                "POST"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "url",
+                            "method"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "manifest": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "GET",
+                                "POST"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "url",
+                            "method"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "note",
+                        "discover",
+                        "quote",
+                        "prepareRetire",
+                        "prepareAuth",
+                        "actionsRetire",
+                        "certificate",
+                        "openapi",
+                        "manifest"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "classes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "carbonClassId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "category": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "country": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "priceUsdcPerTonne": {
+                            "type": "string"
+                          },
+                          "priceUsdcPerTonneFormatted": {
+                            "type": "string"
+                          },
+                          "priceBasis": {
+                            "type": "string",
+                            "const": "indicative"
+                          },
+                          "liquidityTonnes": {
+                            "type": "string"
+                          },
+                          "creditCount": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "carbonClassId",
+                          "name",
+                          "category",
+                          "country",
+                          "priceUsdcPerTonne",
+                          "priceUsdcPerTonneFormatted",
+                          "priceBasis",
+                          "liquidityTonnes",
+                          "creditCount"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "listings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "listingId": {
+                            "type": "string"
+                          },
+                          "projectName": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "creditId": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "registry": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "vintage": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "country": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "category": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "priceUsdcPerTonne": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "priceUsdcPerTonneFormatted": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "priceBasis": {
+                            "type": "string",
+                            "const": "firm"
+                          },
+                          "leftToSellTonnes": {
+                            "type": "string"
+                          },
+                          "minFillTonnes": {
+                            "type": "string"
+                          },
+                          "expiresAt": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "listingId",
+                          "projectName",
+                          "creditId",
+                          "registry",
+                          "vintage",
+                          "country",
+                          "category",
+                          "priceUsdcPerTonne",
+                          "priceUsdcPerTonneFormatted",
+                          "priceBasis",
+                          "leftToSellTonnes",
+                          "minFillTonnes",
+                          "expiresAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "catalogNote": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "asOf",
+                    "endpoints",
+                    "classes",
+                    "listings",
+                    "catalogNote"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    },
+    "price": {
+      "amount": "0.001",
+      "currency": "USD",
+      "asset": "USDC on Base"
+    },
+    "paymentHeader": "PAYMENT-SIGNATURE",
+    "instructions": "Pay with an x402 client: sign accepts[0] (an EIP-3009 USDC authorization on Base) and repeat this request with the PAYMENT-SIGNATURE header. The same terms are in the PAYMENT-REQUIRED response header.",
+    "free": {
+      "note": "Finding and pricing carbon is free. Retiring is paid: each retirement costs the credit price plus a fee (and executor gas when relayed). The OpenAPI spec lists the retirement endpoints.",
+      "discover": "https://x402.klimalabs.com/api/discover",
+      "quote": "https://x402.klimalabs.com/api/quote",
+      "openapi": "https://x402.klimalabs.com/openapi.json",
+      "manifest": "https://x402.klimalabs.com/.well-known/x402.json",
+      "llms": "https://x402.klimalabs.com/llms.txt"
+    }
+  },
+  "error": null,
+  "evidence": [],
+  "signature": "7MStqONij6SbsteW4S9RtlvDGW+DL7kue7oR7NcqP/0hafvs8mJv/MzrZrnEFeORWvdPBOe++4Ps1OwJkC42BQ=="
+}

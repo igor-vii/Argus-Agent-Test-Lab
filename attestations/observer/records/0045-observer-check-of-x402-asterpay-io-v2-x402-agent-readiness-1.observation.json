@@ -1,0 +1,512 @@
+{
+  "seq": "0045",
+  "record_id": "argus-observer-0045",
+  "issued_at": "2026-12-22T09:41:14.022Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "4689357691c6699f3b1772e0cfc12b49ccda37d1bd2b2ffbe90b1d2e4ca600ae",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of x402.asterpay.io/v2/x402/agent-readiness — 12/12 spec checks (all pass)",
+  "subject": {
+    "url": "https://x402.asterpay.io/v2/x402/agent-readiness",
+    "url_normalized": "https://x402.asterpay.io/v2/x402/agent-readiness",
+    "kind": "x402_service",
+    "listing_id": "8d96ed",
+    "source": "bazaar"
+  },
+  "summary": "Passive unpaid GET under CHECK-SPEC v1: 12/12 checks pass. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-22T09:41:09.766Z",
+  "result": "CONCLUSIVE_PASS",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 1,
+    "sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "detail": "x402Version=2"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "detail": "6 accept entries"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "detail": "exact, exact, exact, exact, exact, exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "detail": "eip155:8453, eip155:137, eip155:42161, eip155:10, eip155:1, eip155:1187947933"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset address well-formed",
+      "pass": true,
+      "detail": "0x833589fC…, 0x3c499c54…, 0xaf88d065…, 0x0b2C639c…, 0xA0b86991…, 0x85889c8c…"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo address well-formed",
+      "pass": true,
+      "detail": "6 payTo values checked (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "detail": "30000, 30000, 30000, 30000, 30000, 30000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "detail": "300s, 300s, 300s, 300s, 300s, 300s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM only)",
+      "pass": true,
+      "detail": "USD Coin/2, USD Coin/2, USD Coin/2, USD Coin/2, USD Coin/2, USDC/1"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": true,
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "resource": {
+      "url": "https://x402.asterpay.io/v2/x402/agent-readiness",
+      "description": "Agent-readiness scan of any public website: scores 0-100 on MCP server, /.well-known/agent.json, llms.txt, OpenAPI validity, JSON-LD catalog and x402/MPP payability. Same published methodology as the asterpay.io checker. Paid via x402.",
+      "mimeType": "application/json",
+      "serviceName": "AsterPay",
+      "tags": [
+        "Payments",
+        "EUR",
+        "SEPA",
+        "KYA",
+        "Trust"
+      ],
+      "iconUrl": "https://asterpay.io/assets/asterpay-icon.svg"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "30000",
+        "maxAmountRequired": "30000",
+        "resource": "https://x402.asterpay.io/v2/x402/agent-readiness",
+        "description": "Agent-readiness scan of any public website: scores 0-100 on MCP server, /.well-known/agent.json, llms.txt, OpenAPI validity, JSON-LD catalog and x402/MPP payability. Same published methodology as the asterpay.io checker. Paid via x402.",
+        "mimeType": "application/json",
+        "payTo": "0xd5f8481D8F25d3966d2010DBf9B47fFbdf745A9E",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        },
+        "outputSchema": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "url": "example.com"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "description": "Public website hostname or URL to scan (private/loopback hosts rejected)"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "url": "https://example.com/",
+              "score": 60,
+              "bucket": "partial",
+              "signals": {
+                "discoverable": {
+                  "earned": 25,
+                  "weight": 25
+                },
+                "llms": {
+                  "earned": 15,
+                  "weight": 15
+                }
+              },
+              "top_gaps": [
+                {
+                  "label": "Agents can't pay you yet"
+                }
+              ],
+              "mcp": {
+                "detected": false,
+                "verified": false,
+                "via": []
+              },
+              "openapi": {
+                "valid": true,
+                "security_schemes": false
+              }
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "bucket": {
+                  "type": "string",
+                  "enum": [
+                    "invisible",
+                    "partial",
+                    "agent-ready"
+                  ]
+                },
+                "signals": {
+                  "type": "object"
+                },
+                "top_gaps": {
+                  "type": "array"
+                }
+              },
+              "required": [
+                "score",
+                "bucket"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:137",
+        "amount": "30000",
+        "maxAmountRequired": "30000",
+        "resource": "https://x402.asterpay.io/v2/x402/agent-readiness",
+        "description": "Agent-readiness scan of any website (MCP, agent.json, llms.txt, OpenAPI, JSON-LD, x402)",
+        "mimeType": "application/json",
+        "payTo": "0xd5f8481D8F25d3966d2010DBf9B47fFbdf745A9E",
+        "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:42161",
+        "amount": "30000",
+        "maxAmountRequired": "30000",
+        "resource": "https://x402.asterpay.io/v2/x402/agent-readiness",
+        "description": "Agent-readiness scan of any website (MCP, agent.json, llms.txt, OpenAPI, JSON-LD, x402)",
+        "mimeType": "application/json",
+        "payTo": "0xd5f8481D8F25d3966d2010DBf9B47fFbdf745A9E",
+        "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:10",
+        "amount": "30000",
+        "maxAmountRequired": "30000",
+        "resource": "https://x402.asterpay.io/v2/x402/agent-readiness",
+        "description": "Agent-readiness scan of any website (MCP, agent.json, llms.txt, OpenAPI, JSON-LD, x402)",
+        "mimeType": "application/json",
+        "payTo": "0xd5f8481D8F25d3966d2010DBf9B47fFbdf745A9E",
+        "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:1",
+        "amount": "30000",
+        "maxAmountRequired": "30000",
+        "resource": "https://x402.asterpay.io/v2/x402/agent-readiness",
+        "description": "Agent-readiness scan of any website (MCP, agent.json, llms.txt, OpenAPI, JSON-LD, x402)",
+        "mimeType": "application/json",
+        "payTo": "0xd5f8481D8F25d3966d2010DBf9B47fFbdf745A9E",
+        "asset": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:1187947933",
+        "amount": "30000",
+        "maxAmountRequired": "30000",
+        "resource": "https://x402.asterpay.io/v2/x402/agent-readiness",
+        "description": "Agent-readiness scan of any website (MCP, agent.json, llms.txt, OpenAPI, JSON-LD, x402)",
+        "mimeType": "application/json",
+        "payTo": "0xd5f8481D8F25d3966d2010DBf9B47fFbdf745A9E",
+        "asset": "0x85889c8c714505E0c94b30fcfcF64fE3Ac8FCb20",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USDC",
+          "version": "1"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "url": "example.com"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "url": "https://example.com/",
+              "score": 60,
+              "bucket": "partial",
+              "signals": {
+                "discoverable": {
+                  "earned": 25,
+                  "weight": 25
+                },
+                "llms": {
+                  "earned": 15,
+                  "weight": 15
+                }
+              },
+              "top_gaps": [
+                {
+                  "label": "Agents can't pay you yet"
+                }
+              ],
+              "mcp": {
+                "detected": false,
+                "verified": false,
+                "via": []
+              },
+              "openapi": {
+                "valid": true,
+                "security_schemes": false
+              }
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Public website hostname or URL to scan (private/loopback hosts rejected)"
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ]
+                },
+                "headers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      },
+      "payment-identifier": {
+        "info": {
+          "required": false
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          },
+          "required": [
+            "required"
+          ]
+        }
+      }
+    },
+    "description": "Agent-readiness scan of any public website: scores 0-100 on MCP server, /.well-known/agent.json, llms.txt, OpenAPI validity, JSON-LD catalog and x402/MPP payability. Same published methodology as the asterpay.io checker. Paid via x402.",
+    "example_response": {
+      "url": "https://example.com/",
+      "score": 60,
+      "bucket": "partial",
+      "signals": {
+        "discoverable": 25,
+        "llms": 15,
+        "catalog": 20,
+        "api": 0,
+        "payable": 0
+      },
+      "top_gaps": [
+        {
+          "label": "No machine-callable API"
+        },
+        {
+          "label": "Agents can't pay you yet"
+        }
+      ]
+    },
+    "first_call_free": {
+      "eligible_endpoint": true,
+      "how": "Retry with a normally signed PAYMENT-SIGNATURE. If your wallet has never paid AsterPay before, the authorization is verified but NOT settled — your first call costs $0. No opt-in needed.",
+      "max_price_usd": 0.03,
+      "one_per_wallet": true,
+      "requires_balance": true,
+      "requires_balance_note": "Your wallet must hold at least the endpoint price for your x402/MPP client to sign the authorization. AsterPay verifies but does not settle it, so nothing is deducted. Clients that pre-check balance will refuse to sign below the price.",
+      "zero_balance_alternative": "No wallet balance at all? Every endpoint under freeEndpoints below answers with no payment and no signature."
+    },
+    "mpp": {
+      "supported": true,
+      "methods": [
+        "evm",
+        "asterpay"
+      ],
+      "howToPay": [
+        "1. Read the WWW-Authenticate: Payment challenges (method=\"evm\" is the standard one)",
+        "2. evm: sign an EIP-3009 USDC (Base) authorization whose nonce binds the challenge; mppx evm.charge does this",
+        "3. Retry with Authorization: Payment <credential>; we settle it on-chain and answer with Payment-Receipt",
+        "asterpay (legacy): send USDC on Base yourself and put the txHash in the credential"
+      ],
+      "sdk": "npm install mppx — or pip install pympp",
+      "spec": "https://mpp.dev"
+    },
+    "howToPay": {
+      "protocols": [
+        "x402",
+        "mpp"
+      ],
+      "x402": {
+        "steps": [
+          "1. Read accepts[0] for payment details (network, asset, amount, payTo)",
+          "2. Send USDC on Base via transferWithAuthorization (EIP-3009)",
+          "3. Base64-encode the signed payment payload",
+          "4. Retry with header: PAYMENT-SIGNATURE: <base64-payload>"
+        ],
+        "sdk": "npm install @x402/fetch — or pip install x402"
+      },
+      "mpp": {
+        "steps": [
+          "1. Read WWW-Authenticate: Payment header for challenge",
+          "2. method=\"evm\": sign an EIP-3009 USDC (Base) authorization (mppx evm.charge); method=\"asterpay\": send USDC on Base and pass the txHash",
+          "3. Retry with header: Authorization: Payment <base64url-credential>"
+        ],
+        "sdk": "npm install mppx — or pip install pympp"
+      },
+      "price": "$0.03 USDC",
+      "networks": "Base, Polygon, Arbitrum, Optimism, Ethereum",
+      "asset": "USDC (native on each chain)",
+      "freeEndpoints": [
+        "GET /v2/x402/offramp/estimate?amount={usdc} — free (EUR settlement estimate)",
+        "GET /v2/x402/market/rates — free",
+        "GET /v1/agent/trust-score/{address} — free",
+        "GET /v1/agent/discovery — free",
+        "GET /v1/settlement/estimate?amount={usdc} — free",
+        "GET /v1/probe/trust-score?address={addr} — free",
+        "GET /v1/probe/agents — free",
+        "GET /v1/probe/stats — free"
+      ],
+      "docs": "https://x402.asterpay.io/docs"
+    }
+  },
+  "error": null,
+  "evidence": [],
+  "signature": "Wr5Sun6M9zH1T6Dcts7XYQfbPKDzXIUV4qtUUrsiASSC8xwaGGPH060yISxRi5uJRHqHJ/n5HxRdzW4PzGmeBg=="
+}
