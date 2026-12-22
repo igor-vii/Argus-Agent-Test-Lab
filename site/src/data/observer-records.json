@@ -801,6 +801,371 @@
     }
   },
   {
+    "listing_id": "252433",
+    "record": {
+      "seq": "0059",
+      "record_id": "argus-observer-0059",
+      "issued_at": "2026-12-22T18:29:03.078Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "225cf00375e50b8dc36bfe0c8b08c3c467c241813d714180eadd1838232eb999",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Re-observation of api.bitrefill.com/x402/gift-cards/search — 12/12 spec checks under CHECK-SPEC v2 (supersedes #0004)",
+      "summary": "Re-observation of the endpoint first recorded in #0004 under CHECK-SPEC v1. This record pins CHECK-SPEC v2 and supersedes the v1 record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-22T18:27:44.642Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": true,
+          "status": "pass",
+          "detail": "x402Version=2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": true,
+          "status": "pass",
+          "detail": "7 accept entries"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": true,
+          "status": "pass",
+          "detail": "exact, exact, exact, exact, exact, exact, exact"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": true,
+          "status": "pass",
+          "detail": "eip155:8453, eip155:42161, eip155:42161, eip155:137, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, lnbtc:000000000019d6689c085ae165831e93"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "asset well-formed for family: evm, evm, evm, evm, solana, solana, lightning"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "7 payTo values well-formed for family (format only, no ownership inference)"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": true,
+          "status": "pass",
+          "detail": "2000, 2000, 2000, 2000, 2000, 2000, 5000"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": true,
+          "status": "pass",
+          "detail": "300s, 300s, 300s, 300s, 300s, 300s, 300s"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": true,
+          "status": "pass",
+          "detail": "4/4 EIP-155 entries carry EIP-712 domain (3 non-EVM out of scope)"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": true,
+          "status": "pass",
+          "detail": "no /info endpoint (absence is not a defect)"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://api.bitrefill.com/x402/gift-cards/search",
+          "description": "Search 10,000+ gift card & voucher brands across 180+ countries by name and country. Pay in USDC via x402, no account.",
+          "mimeType": "application/json",
+          "serviceName": "Bitrefill",
+          "tags": [
+            "gift-cards",
+            "vouchers",
+            "search",
+            "usdc",
+            "base",
+            "solana"
+          ],
+          "iconUrl": "https://www.bitrefill.com/android-chrome-512x512.png"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:42161",
+            "amount": "2000",
+            "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+            "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:42161",
+            "amount": "2000",
+            "asset": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+            "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD₮0",
+              "version": "1"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:137",
+            "amount": "2000",
+            "asset": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "amount": "2000",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "payTo": "5yASLjtNssGXDv6bR9e71WXKxRymDiUzbgkGPqkQNgRn",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "amount": "2000",
+            "asset": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+            "payTo": "5yASLjtNssGXDv6bR9e71WXKxRymDiUzbgkGPqkQNgRn",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "lnbtc:000000000019d6689c085ae165831e93",
+            "amount": "5000",
+            "asset": "BTC",
+            "payTo": "03c913d061dfe0adbfd87c0e98e66033be0dbbb2413de26bd363c63970480a9a80",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "assetTransferMethod": "bolt11",
+              "paymentFlow": "upfront",
+              "requestHash": "8cbf8039b72b4b99680ffa9a7faa12fe094d24dac3f404035bb39af1bb41fbe1",
+              "requestBindingProfile": "http:1",
+              "requestBindingParams": {
+                "headers": []
+              },
+              "invoice": "lnbc50n1p4j4sgupp5kgtvsn5fpqp9x3k7404xq6635easvg0439gg2fd34u6w4wt0xyxqhp53jlcqwdh9d9ej6q0l2d8l2sjlcy56fx6c06qgq6mkwd0rw6pl0sscqzxgxqzfvsp5nr35twg0ysu89zwe225du923gugrw549888hvfkdl9h0ulw4hz9q9qxpqysgqmkzcxdldjflg6ukt9pepgzvqfalmcfs820qgr4ulgj9jdzcxjdph6xa9emjjj88ylwkpsqw5ct3l8uk53d4q3n9t8q8hzua48pem6xqq7gqc6g"
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "queryParams": {
+                  "q": "amazon",
+                  "country": "US"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "products": [
+                    {
+                      "slug": "amazon-us",
+                      "name": "Amazon",
+                      "country": "US",
+                      "recipient_type": "none",
+                      "in_stock": true
+                    },
+                    {
+                      "slug": "steam",
+                      "name": "Steam",
+                      "country": "US",
+                      "recipient_type": "none",
+                      "in_stock": true
+                    }
+                  ],
+                  "next_step": {
+                    "url": "/x402/products/detail",
+                    "body": {
+                      "slug": "<product slug from results>"
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {
+                        "q": {
+                          "type": "string",
+                          "description": "Search query (brand or product name). A name search also returns out-of-stock matches, marked in_stock: false; among equally good matches, in-stock products come first. Out-of-stock products cannot be bought now."
+                        },
+                        "country": {
+                          "type": "string",
+                          "description": "Optional ISO 3166-1 alpha-2 country code filter; omit for all countries (global results)"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          },
+          "builder-code": {
+            "info": {
+              "a": "bc_suil8bdj"
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,32}$",
+                  "description": "App builder code"
+                },
+                "w": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,32}$",
+                  "description": "Wallet builder code"
+                },
+                "s": {
+                  "type": "array",
+                  "maxItems": 11,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{1,32}$"
+                  },
+                  "description": "Service builder codes"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_PASS",
+      "subject": {
+        "url": "https://api.bitrefill.com/x402/gift-cards/search",
+        "url_normalized": "https://api.bitrefill.com/x402/gift-cards/search",
+        "kind": "x402_service",
+        "source": "reobservation"
+      },
+      "supersedes": [
+        {
+          "seq": "0004",
+          "record_sha256": "53d41d9318a78c835b496bee58aafb8ab3e0d46fdaa5d97bf6083c99f7a77511"
+        }
+      ],
+      "signature": "67fhsQENjGVO2ww7Yt1IN0gyoomvrg/4k9pk3YMo1uzz0q0rBwDhX42+PnvrmDzeMSEMVT3gcemmvTg32KGZAw=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
     "listing_id": "36b5c3",
     "record": {
       "seq": "0005",
@@ -3309,6 +3674,439 @@
     }
   },
   {
+    "listing_id": "94976d",
+    "record": {
+      "seq": "0060",
+      "record_id": "argus-observer-0060",
+      "issued_at": "2026-12-22T18:29:03.083Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "7c33c55d9fc61dd7e75823ed11c3a909a08de3824573769f90f42b0b8fde641e",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Re-observation of api.stablecoingateways.com/v1/fx/rates — 11/12 spec checks under CHECK-SPEC v2 (supersedes #0016)",
+      "summary": "Re-observation of the endpoint first recorded in #0016 under CHECK-SPEC v1. This record pins CHECK-SPEC v2 and supersedes the v1 record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-22T18:27:58.668Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": true,
+          "status": "pass",
+          "detail": "x402Version=2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": true,
+          "status": "pass",
+          "detail": "3 accept entries"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": true,
+          "status": "pass",
+          "detail": "exact, exact, exact"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": true,
+          "status": "pass",
+          "detail": "eip155:8453, xrpl:0, xrpl:0"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "asset well-formed for family: evm, xrpl, xrpl"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "3 payTo values well-formed for family (format only, no ownership inference)"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": false,
+          "status": "fail",
+          "detail": "not atomic integer strings: xrpl:0:0.001 (decimal on XRPL issued token; x402 v2 requires atomic integer strings on every network)"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": true,
+          "status": "pass",
+          "detail": "600s, 600s, 600s"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": true,
+          "status": "pass",
+          "detail": "1/1 EIP-155 entries carry EIP-712 domain (2 non-EVM out of scope)"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": true,
+          "status": "pass",
+          "detail": "no /info endpoint (absence is not a defect)"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "x402Version": 2,
+        "error": "PAYMENT-SIGNATURE header is required",
+        "resource": {
+          "url": "https://api.stablecoingateways.com/v1/fx/rates",
+          "description": "ECB euro reference rates: currency exchange rates (euro foreign exchange reference rates) from the European Central Bank for 29 currencies plus EUR (USD, GBP, JPY, CHF, CNY...), latest or historical for any day in the last 90 days, with cross rates for any base and optional amount conversion (e.g. 100 USD to EUR). For invoicing, pricing and reporting. Reference rates, not transaction rates. Source: ECB; free at ecb.europa.eu. Signed receipt.",
+          "mimeType": "application/json",
+          "serviceName": "ECB Currency Exchange Rates",
+          "tags": [
+            "fx",
+            "exchange-rates",
+            "euro-reference-rates",
+            "currency-conversion",
+            "ecb"
+          ]
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x39BF4378b74f9E19c5113b00b01f57d94537bad1",
+            "maxTimeoutSeconds": 600,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2",
+              "invoiceId": "1797964675-760cf93b371b4375-d1397-dacc5b6bf09fb07bb6dcd0c1"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "xrpl:0",
+            "amount": "1397",
+            "asset": "XRP",
+            "payTo": "r3BsahzSMtF4HiJuL8HMf1se6T1JtMB6hg",
+            "maxTimeoutSeconds": 600,
+            "extra": {
+              "invoiceId": "1797964675-760cf93b371b4375-d1397-dacc5b6bf09fb07bb6dcd0c1",
+              "sourceTag": 26100007
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "xrpl:0",
+            "amount": "0.001",
+            "asset": "524C555344000000000000000000000000000000",
+            "payTo": "r3BsahzSMtF4HiJuL8HMf1se6T1JtMB6hg",
+            "maxTimeoutSeconds": 600,
+            "extra": {
+              "issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
+              "invoiceId": "1797964675-760cf93b371b4375-d1397-dacc5b6bf09fb07bb6dcd0c1",
+              "sourceTag": 804681468
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "queryParams": {
+                  "base": "USD",
+                  "symbols": "EUR,GBP,JPY"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "data": {
+                    "base": "USD",
+                    "rate_date": "2026-10-23",
+                    "requested_date": null,
+                    "rates": {
+                      "EUR": 0.89341553,
+                      "GBP": 0.74803895,
+                      "JPY": 156.80335924
+                    },
+                    "cross_rates_derived": true,
+                    "window": [
+                      "2026-07-27"
+                    ],
+                    "source": "European Central Bank euro foreign exchange reference rates. Source: ECB. This informat...",
+                    "note": "ECB reference rates are for information only and are not transaction rates.",
+                    "provenance": {
+                      "schema": "sg-provenance/1",
+                      "evidence_only": true,
+                      "data_timestamp": "2026-10-24T08:00:15.145Z",
+                      "facts": [
+                        {
+                          "id": "fx.ecb_reference_rates",
+                          "fact": "Our copy of the ECB euro foreign exchange reference rates holds a r...",
+                          "source": "European Central Bank euro foreign exchange reference rates (eurofx...",
+                          "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
+                          "retrieved_at": "2026-10-24T08:00:15.145Z",
+                          "source_as_of": "2026-10-23",
+                          "limits": [
+                            "ECB reference rates are published once per work..."
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "receipt": {
+                    "v": 1,
+                    "endpoint_id": "fx-reference-rates-v1",
+                    "ts": "2026-10-22T09:00:00Z",
+                    "price": {
+                      "amount": "1000",
+                      "asset": "USDC",
+                      "network": "eip155:84532"
+                    },
+                    "tx_hash": "0x..",
+                    "request_hash": "hex",
+                    "response_hash": "hex",
+                    "log_seq": 1,
+                    "evidence": {
+                      "service_version": "<version>",
+                      "data_timestamp": "2026-10-24T09:00:00Z",
+                      "validation": "input=pass;freshness=pass;output=pass;provenance=pass",
+                      "terms_version": "<label>",
+                      "terms_hash": "<sha256>",
+                      "provenance_hash": "<sha256>"
+                    },
+                    "sig": "hex"
+                  }
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": [
+                "input"
+              ],
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {
+                        "base": {
+                          "type": "string",
+                          "description": "Base currency (ISO 4217), default EUR",
+                          "pattern": "^[A-Za-z]{3}$"
+                        },
+                        "symbols": {
+                          "type": "string",
+                          "description": "Comma-separated ISO 4217 codes; default all"
+                        },
+                        "date": {
+                          "type": "string",
+                          "description": "Rate date YYYY-MM-DD within the last 90 days; default latest",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                        },
+                        "amount": {
+                          "type": "string",
+                          "description": "Optional amount to convert",
+                          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "headers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "output": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object",
+                      "required": [
+                        "data",
+                        "receipt"
+                      ],
+                      "properties": {
+                        "data": {
+                          "$schema": "https://json-schema.org/draft/2020-12/schema",
+                          "description": "ECB reference rates for the base currency on the rate date, optional converted amounts",
+                          "type": "object",
+                          "properties": {
+                            "base": {
+                              "type": "string"
+                            },
+                            "rate_date": {
+                              "type": "string"
+                            },
+                            "requested_date": {},
+                            "rates": {
+                              "type": "object",
+                              "properties": {
+                                "EUR": {
+                                  "type": "number"
+                                },
+                                "GBP": {
+                                  "type": "number"
+                                },
+                                "JPY": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "cross_rates_derived": {
+                              "type": "boolean"
+                            },
+                            "window": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "source": {
+                              "type": "string"
+                            },
+                            "note": {
+                              "type": "string"
+                            },
+                            "provenance": {
+                              "type": "object",
+                              "description": "Additive evidence block (sg-provenance/1): per-fact source, retrieval time, limits; no score or verdict. Full schema in OpenAPI."
+                            }
+                          }
+                        },
+                        "receipt": {
+                          "type": "object",
+                          "description": "Ed25519-signed receipt; verify free at POST /v1/verify-receipt. New receipts also carry a signed `evidence` object.",
+                          "required": [
+                            "v",
+                            "endpoint_id",
+                            "ts",
+                            "price",
+                            "tx_hash",
+                            "request_hash",
+                            "response_hash",
+                            "log_seq",
+                            "sig"
+                          ],
+                          "properties": {
+                            "evidence": {
+                              "type": "object",
+                              "description": "Signed evidence (see llms.txt)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "price_usd": "0.001",
+          "xrp_quote": {
+            "available": true,
+            "usd": "0.001",
+            "xrp_drops": "1397",
+            "usd_per_xrp": 0.737306,
+            "source": "xrpl:amm XRP/RLUSD (RLUSD=1 USD) ledger 109167366",
+            "quoted_at": "2026-12-22T18:25:46.842Z",
+            "age_s": 128,
+            "state": "last_good",
+            "margin_pct": 3,
+            "max_age_s": 900,
+            "note": "XRP amount = ceil(USD / quote x 1e6 x (1+margin)); bound into the invoice MAC"
+          },
+          "receipts": "https://api.stablecoingateways.com/v1/verify-receipt",
+          "status": "https://api.stablecoingateways.com/status",
+          "docs": "https://api.stablecoingateways.com/openapi.json",
+          "params": {
+            "base": "EUR (default) or any ECB currency",
+            "symbols": "comma list",
+            "date": "YYYY-MM-DD (optional)",
+            "amount": "optional"
+          },
+          "source": "European Central Bank euro foreign exchange reference rates. Source: ECB. This information may be obtained free of charge at https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+        }
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_ISSUES",
+      "subject": {
+        "url": "https://api.stablecoingateways.com/v1/fx/rates",
+        "url_normalized": "https://api.stablecoingateways.com/v1/fx/rates",
+        "kind": "x402_service",
+        "source": "reobservation"
+      },
+      "supersedes": [
+        {
+          "seq": "0016",
+          "record_sha256": "0cff1cb6b0e1d10c9812c08f2f55c661df2aefc993048c0d906e6aecea1512a5"
+        }
+      ],
+      "signature": "EmD+c6Zd8qIf4L7llcVcoozfPwsHrmNWzTdoQpaQKmj1CPDyfy4X1W32GQozPrd3g2fMV+vp++KBRRp2QDwVCA=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
     "listing_id": "9c86ca",
     "record": {
       "seq": "0017",
@@ -3449,6 +4247,171 @@
       "error": null,
       "evidence": [],
       "signature": "lftZM3aeFGplSHh//ShHIdeT84C7qxT2LAJ3O78ZHifJ81AfbMlqWmzCL0EjoLBWUMkdioeYSdE/RCS46vBMCA=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
+    "listing_id": "9c86ca",
+    "record": {
+      "seq": "0061",
+      "record_id": "argus-observer-0061",
+      "issued_at": "2026-12-22T18:29:03.084Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "a8a4347fb6d963328011d1cda39c9a24b765fdb81045a9f5dfe34ddad4006dbc",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Re-observation of tariffmonkee.com/paid/ping — 7/12 spec checks under CHECK-SPEC v2 (supersedes #0017)",
+      "summary": "Re-observation of the endpoint first recorded in #0017 under CHECK-SPEC v1. This record pins CHECK-SPEC v2 and supersedes the v1 record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-22T18:28:02.701Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": false,
+          "status": "fail",
+          "detail": "x402Version=1 — must be 2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": true,
+          "status": "pass",
+          "detail": "2 accept entries"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": true,
+          "status": "pass",
+          "detail": "exact, exact"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": false,
+          "status": "fail",
+          "detail": "not valid CAIP-2: base, solana-mainnet"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": false,
+          "status": "unknown",
+          "detail": "family not in spec table (asset not judged): base, solana-mainnet"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": false,
+          "status": "unknown",
+          "detail": "family not in spec table (payTo not judged): base, solana-mainnet"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": true,
+          "status": "pass",
+          "detail": "1000, 1000"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": true,
+          "status": "pass",
+          "detail": "300s, 300s"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "no EIP-155 (EVM) entries — EIP-712 domain N/A (2 non-EVM out of scope)"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": true,
+          "status": "pass",
+          "detail": "no /info endpoint (absence is not a defect)"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "x402Version": 1,
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "base",
+            "maxAmountRequired": "1000",
+            "resource": "https://tariffmonkee.com/paid/ping",
+            "description": "Health and payment-path check. Returns server time and confirms the x402 payment settled. The cheapest endpoint in the catalog at $0.001, intended for testing a client's payment flow.",
+            "mimeType": "application/json",
+            "payTo": "0x0FAD15c9f4C38f439fd56C4d4e4Bc8fC71c42767",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            },
+            "amount": "1000"
+          },
+          {
+            "scheme": "exact",
+            "network": "solana-mainnet",
+            "maxAmountRequired": "1000",
+            "resource": "https://tariffmonkee.com/paid/ping",
+            "description": "Health and payment-path check. Returns server time and confirms the x402 payment settled. The cheapest endpoint in the catalog at $0.001, intended for testing a client's payment flow.",
+            "mimeType": "application/json",
+            "payTo": "EjwKsavtpL4MeboquZgFerQy6voUbKqJv5TyukEH8vPN",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+            },
+            "amount": "1000"
+          }
+        ],
+        "error": "Payment required"
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_ISSUES",
+      "subject": {
+        "url": "https://tariffmonkee.com/paid/ping",
+        "url_normalized": "https://tariffmonkee.com/paid/ping",
+        "kind": "x402_service",
+        "source": "reobservation"
+      },
+      "supersedes": [
+        {
+          "seq": "0017",
+          "record_sha256": "9176970764fff2827fe0b80592305d57619d46b491eced019189a705c81a6a94"
+        }
+      ],
+      "signature": "FmFxvyPi9/29TCRrO4g1NOu15xc8nRY26XFKOJSuOynY1EGEOGB25unoRkh/alvxcihJhItbojKpTaOjpHpZCQ=="
     },
     "public_jwk": {
       "kty": "OKP",
@@ -5077,6 +6040,405 @@
       "error": null,
       "evidence": [],
       "signature": "KQ9UWJe5rcX9RmCJCDx1ztrMKJjsQEOlMvz5LMs7fdoSpHHB0VwabV2GGMeWpuZUtAgQG7oCnOK6U2YaQgY5Bw=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
+    "listing_id": "d44dc5",
+    "record": {
+      "seq": "0062",
+      "record_id": "argus-observer-0062",
+      "issued_at": "2026-12-22T18:29:03.085Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "08ae42dc424e708ad431e43d17002eb304bb3716deb04f838791e34eb7a246d8",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Re-observation of api.agents-trust.com/recommend — 10/12 spec checks under CHECK-SPEC v2 (supersedes #0025)",
+      "summary": "Re-observation of the endpoint first recorded in #0025 under CHECK-SPEC v1. This record pins CHECK-SPEC v2 and supersedes the v1 record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-22T18:28:07.153Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": true,
+          "status": "pass",
+          "detail": "x402Version=2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": true,
+          "status": "pass",
+          "detail": "3 accept entries"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": true,
+          "status": "pass",
+          "detail": "exact, exact, exact"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": true,
+          "status": "pass",
+          "detail": "eip155:8453, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": false,
+          "status": "unknown",
+          "detail": "family not in spec table (asset not judged): algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": false,
+          "status": "unknown",
+          "detail": "family not in spec table (payTo not judged): algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": true,
+          "status": "pass",
+          "detail": "10000, 10000, 10000"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": true,
+          "status": "pass",
+          "detail": "300s, 300s, 300s"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": true,
+          "status": "pass",
+          "detail": "1/1 EIP-155 entries carry EIP-712 domain (2 non-EVM out of scope)"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": true,
+          "status": "pass",
+          "detail": "no /info endpoint (absence is not a defect)"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://api.agents-trust.com/recommend",
+          "description": "API recommendation and x402 discovery for your task. Required query: need. Which API should I call? Recommends which x402 API to use for any task, with evidence. Describe a task in plain words. Compare up to five paid APIs, URLs, prices, payment networks and invocation details. Includes paid delivery evidence and risk flags. Provider calls are paid separately. No picks / non-2xx is never charged. Required: need=. Discovery quote only; signed requests without need are rejected.",
+          "mimeType": "application/json",
+          "serviceName": "Agents Trust",
+          "tags": [
+            "recommendation",
+            "trust score x402",
+            "find paid api",
+            "compare paid APIs",
+            "recommend x402 service"
+          ]
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "amount": "10000",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "payTo": "4syngecZXG1XeiVffWC1vLxpwxHyZnZj8gtBZyJt5DRX",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k",
+            "asset": "31566704",
+            "amount": "10000",
+            "payTo": "N6PN2Z6Q2JZV6SKWRN7WO334NPUBEPDPBABOZTRRVN5GAPKQGDZQ6VWW6Q",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "feePayer": "ZMFK2OI7ZBD2U27ISERZC4S6LKM6WMFJPZQ4MYNJDZ2VNBNMBA67RA22AA"
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "category": "search",
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "queryParams": {
+                  "need": "weather forecast",
+                  "view": "compact"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "picks": [
+                    {
+                      "url": "https://api.ideafactorylab.org/x402/weather",
+                      "description": "Current weather for any city. Pass ?city=London",
+                      "risk_flags": [
+                        "SELLER_DESCRIPTION_UNVERIFIED",
+                        "REQUIRED_INPUT_UNKNOWN"
+                      ],
+                      "selected_offer": {
+                        "price_usd": 0.001,
+                        "network": "eip155:8453"
+                      },
+                      "delivery_verification": {
+                        "status": "verified",
+                        "delivery_result": "delivered"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": [
+                "input"
+              ],
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "method",
+                    "queryParams"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "http"
+                    },
+                    "method": {
+                      "const": "GET"
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "need"
+                      ],
+                      "properties": {
+                        "need": {
+                          "type": "string",
+                          "minLength": 2,
+                          "maxLength": 300,
+                          "description": "A phrase describing the required work, with at least two letters or digits. The limit counts Unicode characters in the original input, including whitespace. Accepted text is normalized without truncation and matched against indexed endpoint descriptions."
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 5,
+                          "default": 3,
+                          "description": "Maximum number of picks. Fewer results are returned when evidence is insufficient."
+                        },
+                        "live": {
+                          "type": "integer",
+                          "enum": [
+                            1
+                          ],
+                          "default": 1,
+                          "description": "Only live=1 is supported. See OpenAPI for the liveness policy."
+                        },
+                        "max_price_usd": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "Maximum nominal USD price of the selected provider offer. Separate from the 0.01 USDC recommendation fee. The provider challenge at call time is authoritative."
+                        },
+                        "chain": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9-]{2,16}:[A-Za-z0-9_=-]{1,64}$",
+                          "description": "Provider payment network in CAIP-2 form, such as eip155:8453. This does not identify the blockchain analyzed by the service."
+                        },
+                        "view": {
+                          "type": "string",
+                          "enum": [
+                            "legacy",
+                            "compact",
+                            "evidence",
+                            "debug"
+                          ],
+                          "default": "legacy",
+                          "description": "Legacy preserves successful-response fields and types. The other views use recommend.v2. Compact includes routing facts, evidence adds measurements, and debug adds bounded retrieval diagnostics."
+                        }
+                      }
+                    }
+                  }
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "json"
+                    },
+                    "example": {
+                      "type": "object",
+                      "required": [
+                        "picks"
+                      ],
+                      "properties": {
+                        "picks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "url",
+                              "description",
+                              "selected_offer",
+                              "risk_flags",
+                              "delivery_verification"
+                            ],
+                            "properties": {
+                              "url": {
+                                "type": "string"
+                              },
+                              "description": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "selected_offer": {
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "required": [
+                                      "price_usd",
+                                      "network"
+                                    ],
+                                    "properties": {
+                                      "price_usd": {
+                                        "type": [
+                                          "number",
+                                          "null"
+                                        ]
+                                      },
+                                      "network": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "risk_flags": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "delivery_verification": {
+                                "type": "object",
+                                "required": [
+                                  "status"
+                                ],
+                                "properties": {
+                                  "status": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "enum": [
+                                      "not_tested",
+                                      "verified",
+                                      "quality_issue",
+                                      "failed_delivery",
+                                      null
+                                    ]
+                                  },
+                                  "delivery_result": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "access": {
+          "mode": "free",
+          "notice": "Free trial until 2026-12-23T12:00:00.000Z: sign an x402 payment of $0; no funds move. Normally 0.01 USDC.",
+          "free_trial_until": "2026-12-23T12:00:00.000Z",
+          "normally": "0.01 USDC"
+        }
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_PASS",
+      "subject": {
+        "url": "https://api.agents-trust.com/recommend",
+        "url_normalized": "https://api.agents-trust.com/recommend",
+        "kind": "x402_service",
+        "source": "reobservation"
+      },
+      "supersedes": [
+        {
+          "seq": "0025",
+          "record_sha256": "55175369cfb2e0574df2ff1c5ee1bb1fbbe1b9d55684590453c4c73534a7746f"
+        }
+      ],
+      "signature": "MxHtpPS9fbmdg6suNwFLCVlIDPvzQBjdbR0/bvNcRd14GgCAvO7QDDtGZwKgOtpsF+BZemUE9mhJAM1Npv7PBA=="
     },
     "public_jwk": {
       "kty": "OKP",
@@ -8718,6 +10080,359 @@
     }
   },
   {
+    "listing_id": "58aff6",
+    "record": {
+      "seq": "0063",
+      "record_id": "argus-observer-0063",
+      "issued_at": "2026-12-22T18:29:03.085Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "18cbbe1cf89f352bef23954892b632cba3726ec956b2a373c7cfb93c54854bca",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Re-observation of laso.finance/auth — 12/12 spec checks under CHECK-SPEC v2 (supersedes #0037)",
+      "summary": "Re-observation of the endpoint first recorded in #0037 under CHECK-SPEC v1. This record pins CHECK-SPEC v2 and supersedes the v1 record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-22T18:28:31.376Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": true,
+          "status": "pass",
+          "detail": "x402Version=2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": true,
+          "status": "pass",
+          "detail": "2 accept entries"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": true,
+          "status": "pass",
+          "detail": "exact, exact"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": true,
+          "status": "pass",
+          "detail": "eip155:8453, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "asset well-formed for family: evm, solana"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "2 payTo values well-formed for family (format only, no ownership inference)"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": true,
+          "status": "pass",
+          "detail": "1000, 1000"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": true,
+          "status": "pass",
+          "detail": "300s, 300s"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": true,
+          "status": "pass",
+          "detail": "1/1 EIP-155 entries carry EIP-712 domain (1 non-EVM out of scope)"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": true,
+          "status": "pass",
+          "detail": "no /info endpoint (absence is not a defect)"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://laso.finance/auth",
+          "description": "Get a Firebase ID token for authenticating with the callable APIs",
+          "mimeType": "application/json",
+          "serviceName": "Laso Finance",
+          "tags": [
+            "auth",
+            "sign-in",
+            "wallet"
+          ],
+          "iconUrl": "https://laso.finance/android-chrome-512x512.png"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x3291e96b3bff7ed56e3ca8364273c5b4654b2b37",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "amount": "1000",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "payTo": "3MZVk97x9SeRxbYpc3jhzRfU2fyA3emYutnqfn9kNfYX",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+            }
+          }
+        ],
+        "extensions": {
+          "sign-in-with-x": {
+            "info": {
+              "domain": "laso.finance",
+              "uri": "https://laso.finance/auth",
+              "version": "1",
+              "nonce": "a8a9ca3f3d30791472f88e3252891140",
+              "issuedAt": "2026-12-22T18:28:27.299Z",
+              "resources": [
+                "https://laso.finance/auth"
+              ],
+              "expirationTime": "2026-12-22T18:33:27.299Z",
+              "statement": "Sign in to Laso Finance"
+            },
+            "supportedChains": [
+              {
+                "chainId": "eip155:8453",
+                "type": "eip191"
+              },
+              {
+                "chainId": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+                "type": "ed25519"
+              }
+            ],
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "string"
+                },
+                "statement": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "chainId": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "nonce": {
+                  "type": "string"
+                },
+                "issuedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "expirationTime": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "notBefore": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "requestId": {
+                  "type": "string"
+                },
+                "resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "signature": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain",
+                "address",
+                "uri",
+                "version",
+                "chainId",
+                "type",
+                "nonce",
+                "issuedAt",
+                "signature"
+              ]
+            }
+          },
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "queryParams": {},
+                "method": "GET"
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "auth": {
+                    "id_token": "eyJ...",
+                    "refresh_token": "AMf...",
+                    "expires_in": "3600"
+                  },
+                  "user_id": "0xabc...",
+                  "callable_base_url": "https://laso.finance"
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "auth": {
+                          "type": "object",
+                          "properties": {
+                            "id_token": {
+                              "type": "string",
+                              "description": "Firebase ID token for the callable APIs"
+                            },
+                            "refresh_token": {
+                              "type": "string"
+                            },
+                            "expires_in": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "user_id": {
+                          "type": "string"
+                        },
+                        "callable_base_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        }
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_PASS",
+      "subject": {
+        "url": "https://laso.finance/auth",
+        "url_normalized": "https://laso.finance/auth",
+        "kind": "x402_service",
+        "source": "reobservation"
+      },
+      "supersedes": [
+        {
+          "seq": "0037",
+          "record_sha256": "bc864986ce9ac09ddb5bd672bcfd14576445c0586c59fe0e59a936eb4acdc0b1"
+        }
+      ],
+      "signature": "jo+2I1+CjD54HEiryvRnhX49HDfGw0IX+IKt/OaxbW+5WIvXNtbhBFYmO/3GWNUbC87cfMlrCwgvFc9riNLKAQ=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
     "listing_id": "5a56cd",
     "record": {
       "seq": "0038",
@@ -9824,6 +11539,538 @@
       "error": null,
       "evidence": [],
       "signature": "d9S7m/k6a2GcMaL7oRc8ngVzVJYqyLklfmX8Tn0tZ4VM/ujN1eVMdSuBk+BggqO3FynSAabnuq6Pxg5o/7OlBw=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
+    "listing_id": "8a6e37",
+    "record": {
+      "seq": "0064",
+      "record_id": "argus-observer-0064",
+      "issued_at": "2026-12-22T18:29:03.087Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "c3bacb79c63b84b06831e7dfaec5255a0b9c64ef840b54da9f6d7f032bb394d7",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Re-observation of glyphcall.com/weather/forecast — 12/12 spec checks under CHECK-SPEC v2 (supersedes #0042)",
+      "summary": "Re-observation of the endpoint first recorded in #0042 under CHECK-SPEC v1. This record pins CHECK-SPEC v2 and supersedes the v1 record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-22T18:28:35.649Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": true,
+          "status": "pass",
+          "detail": "x402Version=2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": true,
+          "status": "pass",
+          "detail": "4 accept entries"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": true,
+          "status": "pass",
+          "detail": "exact, exact, exact, exact"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": true,
+          "status": "pass",
+          "detail": "eip155:8453, eip155:137, eip155:42161, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "asset well-formed for family: evm, evm, evm, solana"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "4 payTo values well-formed for family (format only, no ownership inference)"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": true,
+          "status": "pass",
+          "detail": "2000, 2000, 2000, 2000"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": true,
+          "status": "pass",
+          "detail": "300s, 300s, 300s, 300s"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": true,
+          "status": "pass",
+          "detail": "3/3 EIP-155 entries carry EIP-712 domain (1 non-EVM out of scope)"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": true,
+          "status": "pass",
+          "detail": "no /info endpoint (absence is not a defect)"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "hint": "Try it free: add trial=1 to this request (3 free successful calls per caller). Paid x402 tool. x402 v2 clients: terms in the PAYMENT-REQUIRED header, pay with PAYMENT-SIGNATURE (for example @x402/fetch or AgentCash). The same terms are in this body. x402 v1 clients: add x402=1 to this request for v1 terms, then pay with X-PAYMENT. MPP clients: this 402 also carries WWW-Authenticate: Payment; answer it in Authorization: Payment to settle this call, then repeat the request.  No wallet? Pay $1 by card in one step at https://buy.stripe.com/fZufZhdSGgq3bFU5MNbII06 (1,000 credits, about 500 calls at $0.002; the key is shown right after payment; other packs at https://glyphcall.com/credits), then send the key as Authorization: Bearer adt_… or, if your client can only fetch a URL, add ?api_key=adt_… to this URL. An agent with an MPP client can buy a credit pack without a checkout page: GET /credits/buy/1 answers 402 with payment terms and returns a key on settlement. Free example output: add sample=1. Free docs: https://glyphcall.com/llms.txt",
+        "freeTrial": {
+          "what": "No key, no wallet: 3 free successful calls per caller on this tool and the other tools that only compute or look up public data. Failed calls do not count.",
+          "url": "https://glyphcall.com/weather/forecast?city=London&trial=1"
+        },
+        "payByCard": {
+          "credits": "https://glyphcall.com/credits",
+          "smallestPack": {
+            "price": "$1",
+            "credits": 1000,
+            "buy": "https://buy.stripe.com/fZufZhdSGgq3bFU5MNbII06"
+          },
+          "monthlyPlan": {
+            "name": "Starter",
+            "price": "$3 a month",
+            "credits": 3000,
+            "unusedCreditsCarryOver": true,
+            "estimate": "https://glyphcall.com/api-budget?tool=%2Fweather%2Fforecast&calls=1000",
+            "buy": "https://buy.stripe.com/5kQ8wP7uiflZcJYejjbII0h",
+            "allPlans": "https://glyphcall.com/credits"
+          },
+          "use": "Send the key as Authorization: Bearer adt_…, or add api_key=adt_… to the URL, then re-send this exact URL."
+        },
+        "prepay": "Calling often with a wallet? Prepay once: GET https://glyphcall.com/credits/usdc/1 with your x402 client ($1 USDC for 1,000 credits; larger packs include $5 at https://glyphcall.com/credits/usdc/5; $3 or $7 or $20 at https://glyphcall.com/credits/usdc/<amount>) returns an API key. Send it as Authorization: Bearer on later calls and they need no payment each.",
+        "prepaidKey": {
+          "method": "GET",
+          "buy": "https://glyphcall.com/credits/usdc/1",
+          "payment": "x402 v2",
+          "currency": "USDC",
+          "price": "$1",
+          "credits": 1000,
+          "tool": "/weather/forecast",
+          "pricePerCall": "$0.002",
+          "successfulCalls": 500,
+          "use": "Only with spending approval, pay the pack once. Save apiKey privately. Retry your original request without trial or payment headers using Authorization: Bearer <apiKey>. The same balance works across tools."
+        },
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://glyphcall.com/weather/forecast",
+          "description": "Weather forecast by city name or coordinates: current temperature, conditions, precipitation, wind, humidity, cloud cover and pressure, plus an hourly forecast up to 48 hours ahead, for any city on Earth (MET Norway data). Give a city such as London or Tokyo, or lat and lon. Use when an agent needs today's weather or tomorrow's forecast for travel, events, logistics or a daily brief.",
+          "mimeType": "application/json",
+          "serviceName": "Weather forecast by city",
+          "tags": [
+            "weather-forecast",
+            "weather",
+            "forecast",
+            "city-weather",
+            "temperature"
+          ],
+          "iconUrl": "https://glyphcall.com/logo.png"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x6293ded2684F1A76E26bEcef87c137D691Fbf800",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:137",
+            "amount": "2000",
+            "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+            "payTo": "0x6293ded2684F1A76E26bEcef87c137D691Fbf800",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:42161",
+            "amount": "2000",
+            "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+            "payTo": "0x6293ded2684F1A76E26bEcef87c137D691Fbf800",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "amount": "2000",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "payTo": "82wfSCZhCmZA7zwqqt6Q3FG8nqYBwUvbThP6M97fa9Q6",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "queryParams": {
+                  "city": "London"
+                },
+                "method": "GET"
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "latitude": 59.33,
+                  "longitude": 18.07,
+                  "elevationM": 23,
+                  "current": {
+                    "time": "2026-10-13T09:00:00Z",
+                    "temperatureC": 7.5,
+                    "conditions": "cloudy",
+                    "conditionsText": "Cloudy",
+                    "precipitationMm": 0,
+                    "windSpeedMs": 1.1,
+                    "windFromDegrees": 317,
+                    "humidityPercent": 85.9,
+                    "cloudCoverPercent": 94.6,
+                    "pressureHpa": 1024.2
+                  },
+                  "summary": {
+                    "hoursCovered": 24,
+                    "minTemperatureC": 5.1,
+                    "maxTemperatureC": 9.4,
+                    "precipitationMm": 0.4,
+                    "rainyHours": 2,
+                    "maxWindSpeedMs": 4.6
+                  },
+                  "forecast": [
+                    {
+                      "time": "2026-10-13T10:00:00Z",
+                      "temperatureC": 8.5,
+                      "conditions": "partlycloudy_day",
+                      "conditionsText": "Partly cloudy (day)",
+                      "precipitationMm": 0,
+                      "windSpeedMs": 1.2,
+                      "windFromDegrees": 335,
+                      "humidityPercent": 83.9,
+                      "cloudCoverPercent": 73,
+                      "pressureHpa": 1023.8
+                    }
+                  ],
+                  "forecastUpdatedAt": "2026-10-13T08:30:57Z",
+                  "source": "MET Norway (api.met.no), licensed CC BY 4.0",
+                  "checkedAt": "2026-10-13T09:12:00.000Z"
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {
+                        "city": {
+                          "type": "string",
+                          "description": "City or place name, e.g. London or Tokyo (used when lat and lon are not given; with no place at all, or a place that cannot be located, the answer is for London and the answer's note says so)",
+                          "examples": [
+                            "London"
+                          ]
+                        },
+                        "lat": {
+                          "type": "number",
+                          "description": "Latitude in decimal degrees, -90 to 90 (with lon, instead of city)",
+                          "examples": [
+                            59.33
+                          ]
+                        },
+                        "lon": {
+                          "type": "number",
+                          "description": "Longitude in decimal degrees, -180 to 180 (with lat, instead of city)",
+                          "examples": [
+                            18.07
+                          ]
+                        },
+                        "hours": {
+                          "type": "integer",
+                          "description": "Hours of hourly forecast to return, 1-48 (default 12; 48 covers tomorrow)",
+                          "examples": [
+                            12
+                          ]
+                        }
+                      },
+                      "required": [
+                        "city"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "latitude": {
+                          "type": "number"
+                        },
+                        "longitude": {
+                          "type": "number"
+                        },
+                        "elevationM": {
+                          "type": "number"
+                        },
+                        "current": {
+                          "type": "object",
+                          "properties": {
+                            "time": {
+                              "type": "string"
+                            },
+                            "temperatureC": {
+                              "type": "number"
+                            },
+                            "conditions": {
+                              "type": "string"
+                            },
+                            "conditionsText": {
+                              "type": "string"
+                            },
+                            "precipitationMm": {
+                              "type": "number"
+                            },
+                            "windSpeedMs": {
+                              "type": "number"
+                            },
+                            "windFromDegrees": {
+                              "type": "number"
+                            },
+                            "humidityPercent": {
+                              "type": "number"
+                            },
+                            "cloudCoverPercent": {
+                              "type": "number"
+                            },
+                            "pressureHpa": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "summary": {
+                          "type": "object",
+                          "properties": {
+                            "hoursCovered": {
+                              "type": "number"
+                            },
+                            "minTemperatureC": {
+                              "type": "number"
+                            },
+                            "maxTemperatureC": {
+                              "type": "number"
+                            },
+                            "precipitationMm": {
+                              "type": "number"
+                            },
+                            "rainyHours": {
+                              "type": "number"
+                            },
+                            "maxWindSpeedMs": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "forecast": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "time": {
+                                "type": "string"
+                              },
+                              "temperatureC": {
+                                "type": "number"
+                              },
+                              "conditions": {
+                                "type": "string"
+                              },
+                              "conditionsText": {
+                                "type": "string"
+                              },
+                              "precipitationMm": {
+                                "type": "number"
+                              },
+                              "windSpeedMs": {
+                                "type": "number"
+                              },
+                              "windFromDegrees": {
+                                "type": "number"
+                              },
+                              "humidityPercent": {
+                                "type": "number"
+                              },
+                              "cloudCoverPercent": {
+                                "type": "number"
+                              },
+                              "pressureHpa": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        },
+                        "forecastUpdatedAt": {
+                          "type": "string"
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "checkedAt": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          },
+          "builder-code": {
+            "info": {
+              "a": "bc_09e30bdm"
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,32}$",
+                  "description": "App builder code"
+                },
+                "w": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,32}$",
+                  "description": "Wallet builder code"
+                },
+                "s": {
+                  "type": "array",
+                  "maxItems": 11,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{1,32}$"
+                  },
+                  "description": "Service builder codes"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "related": [
+          {
+            "url": "https://glyphcall.com/batch/weather",
+            "name": "Weather forecast for several",
+            "price": "$0.01"
+          },
+          {
+            "url": "https://glyphcall.com/weather/alerts",
+            "name": "Weather alerts",
+            "price": "$0.002"
+          },
+          {
+            "url": "https://glyphcall.com/air-quality",
+            "name": "Air quality now",
+            "price": "$0.002"
+          }
+        ]
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_PASS",
+      "subject": {
+        "url": "https://glyphcall.com/weather/forecast",
+        "url_normalized": "https://glyphcall.com/weather/forecast",
+        "kind": "x402_service",
+        "source": "reobservation"
+      },
+      "supersedes": [
+        {
+          "seq": "0042",
+          "record_sha256": "a7ef1b2986174b864a4de20f6241846d90c38d237001fd86bd97c3ca38114c8c"
+        }
+      ],
+      "signature": "8zOSOu7am1TItBQ/6VBrHO5GmSKw6CCteym/LblczQivbPqQtTDjjI/ILwN/QlPvmT37yfmWjpC3fl8d/p7DDw=="
     },
     "public_jwk": {
       "kty": "OKP",
@@ -12878,6 +15125,172 @@
       "error": null,
       "evidence": [],
       "signature": "XyhsMZarvpkU/dgXQRLcQu9D9WbR8olL82tpl8YpcgQBSfLJhuHfqSi1AkRUZljOksSLCcmnmtZCGiGR7/coBQ=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
+    "listing_id": "cea4d2",
+    "record": {
+      "seq": "0065",
+      "record_id": "argus-observer-0065",
+      "issued_at": "2026-12-22T18:29:03.088Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "702536c9bdeded92048c33f61524d23a0cd3f242d8632ef5975b1958e05ce635",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Re-observation of x402.ottoai.services/weather — 12/12 spec checks under CHECK-SPEC v2 (supersedes #0055)",
+      "summary": "Re-observation of the endpoint first recorded in #0055 under CHECK-SPEC v1. This record pins CHECK-SPEC v2 and supersedes the v1 record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-22T18:28:39.851Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": true,
+          "status": "pass",
+          "detail": "x402Version=2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": true,
+          "status": "pass",
+          "detail": "2 accept entries"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": true,
+          "status": "pass",
+          "detail": "exact, exact"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": true,
+          "status": "pass",
+          "detail": "eip155:8453, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "asset well-formed for family: evm, solana"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "2 payTo values well-formed for family (format only, no ownership inference)"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": true,
+          "status": "pass",
+          "detail": "2000, 2000"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": true,
+          "status": "pass",
+          "detail": "300s, 300s"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": true,
+          "status": "pass",
+          "detail": "1/1 EIP-155 entries carry EIP-712 domain (1 non-EVM out of scope)"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": true,
+          "status": "pass",
+          "detail": "no /info endpoint (absence is not a defect)"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "error": "payment_required",
+        "hint": "This is a pay-per-call x402 endpoint. The payment terms are the accepts[] array in this body -- mirrored verbatim from the base64 PAYMENT-REQUIRED response header, which remains the x402 v2 protocol contract. Pay one of them with an x402 client, then retry to receive the data.",
+        "price": "$0.002",
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x0E84dDEdAaE6A779c462C22a59F301EC31B6b808",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "amount": "2000",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "payTo": "6XcSfqJHr9vNW2vbiRaMqUYVm7shDgLepca54wUTDPN5",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+            }
+          }
+        ],
+        "docs": "https://docs.useotto.xyz/getting-started/agent-quickstart",
+        "contact": {
+          "email": "admin@useotto.xyz",
+          "telegram": "https://t.me/DeFAI_Capital",
+          "twitter": "https://twitter.com/useOttoAI",
+          "feedback": "POST https://x402.ottoai.services/feedback ($0.001) -- money-back guarantee on Otto-recommended services and Full Auto; feature requests welcome (email/Telegram are free)."
+        },
+        "x402Version": 2
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_PASS",
+      "subject": {
+        "url": "https://x402.ottoai.services/weather",
+        "url_normalized": "https://x402.ottoai.services/weather",
+        "kind": "x402_service",
+        "source": "reobservation"
+      },
+      "supersedes": [
+        {
+          "seq": "0055",
+          "record_sha256": "7c0c5d60599be572a05810fd99852b7ba9d77cc246af2bfac3feb2d94999725b"
+        }
+      ],
+      "signature": "zQLsnRHGalp2UUzSarSO9d/hm2XbU2/PlhDD0DNIvvVbt+GZrHrkzJyhmIPysfoXO1hF47m0wm6xx9ayKEscDg=="
     },
     "public_jwk": {
       "kty": "OKP",
