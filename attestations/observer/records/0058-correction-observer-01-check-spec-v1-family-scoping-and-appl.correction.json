@@ -1,0 +1,425 @@
+{
+  "seq": "0058",
+  "record_id": "argus-observer-0058",
+  "issued_at": "2026-12-22T18:26:48.148Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "0df19849361eb673d6555303360d2cb98a36b8af3347a46e3dd66d87d194893c",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "correction",
+  "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+  "summary": "CHECK-SPEC v1 produced rig-artifact verdicts in two classes, both confirmed by re-running the real v1 code over every stored raw_402 of all 57 signed records (zero stored-vs-recomputed mismatches — the rig did exactly what v1 said, which is the defect). CLASS 1 — family scoping (11 records): domain_extra required EIP-712 extra.name/version on EVERY entry of an accepts[] once any entry carried a 0x asset, so non-EVM entries in mixed accepts[] (solana, xrpl, lnbtc, and the malformed-namespace entries base / solana-mainnet / algorand / hyperliquid) were judged by a rule they cannot satisfy; asset_checksum and payto_valid used a single EVM-hex-or-base58 grammar for every entry, so valid XRPL native (XRP) and 40-hex issued-currency codes, Lightning BTC assets and 66-char compressed public keys were reported as deterministic failures (XRPL r-addresses and Solana base58 strings passed only accidentally). CLASS 2 — missing applicability model (22 records): with an empty or unparsable 402 body, or a non-402 response, v1 cascaded deterministic FAILs across every body-level check it could not run (scheme_declared … timeout_declared reported as failures with \"none\" details), so one root cause was counted as up to eight deviations; a 403 response produced the same cascade. CHECK-SPEC v2 fixes both: an explicit per-check status model (pass | fail | not_applicable | unknown) and a per-family format table — unknown network families render \"unknown\", never a fabricated fail, and a check whose precondition does not hold reports not_applicable. A third, purely presentational v1 artifact (domain_extra reporting \"non-EVM network, EIP-712 domain N/A\" on an EMPTY 402 body) was a vacuous pass with a wrong detail string; v1 pass statuses are not superseded here — v2 reports not_applicable in that situation. v1 records remain unchanged byte-for-byte; the superseded checks are re-observed under CHECK-SPEC v2 in follow-up records that reference the superseded v1 record by hash (supersedes).",
+  "run_ts": null,
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 2,
+    "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+  },
+  "checks": [],
+  "http_status": null,
+  "raw_402": null,
+  "error": null,
+  "evidence": [],
+  "corrects": {
+    "spec_id": "argus-observer-check-spec",
+    "spec_version": 1,
+    "spec_sha256": "d0ed414ba6cc594f76d3f709512cc5f04a189bb36b8cb51938e2ba77f6f5992a"
+  },
+  "defects": [
+    {
+      "check": "domain_extra",
+      "scope_error": "EVM-only EIP-712 requirement applied to non-EVM entries of mixed accepts[]",
+      "families": [
+        "solana",
+        "xrpl",
+        "lnbtc",
+        "base",
+        "solana-mainnet",
+        "algorand",
+        "hyperliquid"
+      ]
+    },
+    {
+      "check": "asset_checksum",
+      "scope_error": "single EVM-hex-or-base58 grammar applied regardless of network family",
+      "families": [
+        "xrpl",
+        "lnbtc",
+        "algorand",
+        "hyperliquid"
+      ]
+    },
+    {
+      "check": "payto_valid",
+      "scope_error": "same grammar applied regardless of network family; Lightning node pubkeys rejected",
+      "families": [
+        "lnbtc",
+        "algorand",
+        "hyperliquid"
+      ]
+    },
+    {
+      "check": "version_v2,accepts_present,scheme_declared,network_caip2,asset_checksum,payto_valid,amount_atomic,timeout_declared,domain_extra",
+      "scope_error": "no applicability model: with an empty/unparsable 402 body or a non-402 response, every body-level check cascaded a deterministic FAIL although it had nothing to judge; under v2 these report not_applicable and the deviation is owned by the check that can judge it (version_v2 / accepts_present / returns_402)",
+      "families": []
+    }
+  ],
+  "affected_records": [
+    {
+      "seq": "0001",
+      "record_sha256": "0fddb211ed8128720dfc050025132815ee87594e8a43f9d7790656a3cf450753",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0002",
+      "record_sha256": "0c9d72baf8aaa5436f9f67bf002b9d5d850255afa63c742b2a3fe541253a6405",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0004",
+      "record_sha256": "53d41d9318a78c835b496bee58aafb8ab3e0d46fdaa5d97bf6083c99f7a77511",
+      "checks": [
+        "asset_checksum",
+        "payto_valid",
+        "domain_extra"
+      ]
+    },
+    {
+      "seq": "0005",
+      "record_sha256": "c44d5f637d9aab1260afb88ec7b309babd86c905d9d9230cd47af6b23fcdad29",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0006",
+      "record_sha256": "54d567838af1b33d3125df20b5eda9f3d8cf4172db60ff74e11ea2068110142c",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0007",
+      "record_sha256": "7fd28c31b312f6d8fcbd8ada8c3bc8a2fe104b24b8275b62d22ad81b45bb90a5",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0009",
+      "record_sha256": "d1d9df0466c99e686e3012ea340ac1d5c8b048350fcf3559abb3729e3736ed2c",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0012",
+      "record_sha256": "a1cd91066fd506715e250a55ff8601d9bea11c0b11d4433e06ab7f09d43fee26",
+      "checks": [
+        "domain_extra"
+      ]
+    },
+    {
+      "seq": "0013",
+      "record_sha256": "81615230d9b094733b8d80a103197337d1c72d7b5e29c794170f7bc7035cf76b",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0014",
+      "record_sha256": "0c529a25e8584f0d5e690030d04424bf675c9422be6ba071ffc9c65e092a61df",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0016",
+      "record_sha256": "0cff1cb6b0e1d10c9812c08f2f55c661df2aefc993048c0d906e6aecea1512a5",
+      "checks": [
+        "asset_checksum",
+        "domain_extra"
+      ]
+    },
+    {
+      "seq": "0017",
+      "record_sha256": "9176970764fff2827fe0b80592305d57619d46b491eced019189a705c81a6a94",
+      "checks": [
+        "domain_extra"
+      ]
+    },
+    {
+      "seq": "0020",
+      "record_sha256": "785269e36301c517ba97b82fcc00cb56f808d522ce1dd9f6dff24eee30d2ab48",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0021",
+      "record_sha256": "121f925ec472b4cc5c9241344548106a0aaf18b8ac1ca3dfb22273fea1a7c5a0",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0023",
+      "record_sha256": "6526b4f3bd697ddbe840d6f2a5ed37401552400540b8f70067a375d09397dffc",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0025",
+      "record_sha256": "55175369cfb2e0574df2ff1c5ee1bb1fbbe1b9d55684590453c4c73534a7746f",
+      "checks": [
+        "asset_checksum",
+        "payto_valid",
+        "domain_extra"
+      ]
+    },
+    {
+      "seq": "0030",
+      "record_sha256": "287c5ef924ae0ea479d3a87eacf54635f4c5356fae55288c5fb13f95f3b6980e",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0031",
+      "record_sha256": "bc4aa23bd6791ed30c06cc02d3fbe6df822e51dbf66a9688442a80d0df39be80",
+      "checks": [
+        "asset_checksum",
+        "domain_extra"
+      ]
+    },
+    {
+      "seq": "0032",
+      "record_sha256": "09fe9fab0f5bf0357f58c8f3ca6ac24fcdadd35a947c66a1d512db8fbfae20d3",
+      "checks": [
+        "domain_extra"
+      ]
+    },
+    {
+      "seq": "0036",
+      "record_sha256": "9f720e40fc749e6292e12c3aa257570d35405e8fe68ea488b0a2f7da71a2250c",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0037",
+      "record_sha256": "bc864986ce9ac09ddb5bd672bcfd14576445c0586c59fe0e59a936eb4acdc0b1",
+      "checks": [
+        "domain_extra"
+      ]
+    },
+    {
+      "seq": "0039",
+      "record_sha256": "b421d967d6d1d6f5f0fb1671035aad80cae41b724f1864615c355f5f2d301754",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0040",
+      "record_sha256": "775ef82d0cb88ee146a88f24852b56680a162639a358bbf34417e2d6b7fb17b7",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0042",
+      "record_sha256": "a7ef1b2986174b864a4de20f6241846d90c38d237001fd86bd97c3ca38114c8c",
+      "checks": [
+        "domain_extra"
+      ]
+    },
+    {
+      "seq": "0043",
+      "record_sha256": "b924dcd48364799a3c916471323fb7d63d3169aa531f3dceb3c3a9d0ce13a017",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0044",
+      "record_sha256": "4689357691c6699f3b1772e0cfc12b49ccda37d1bd2b2ffbe90b1d2e4ca600ae",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0046",
+      "record_sha256": "d1282443ea4fe213d891fdffd52be7ed64b107324189bf778d8dd56598b69e93",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0048",
+      "record_sha256": "8990c0b11f1c075ec49ac3821c58cbdfff2b99a2906941284cac02f44b811db2",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0050",
+      "record_sha256": "a16399c6c28fd9c908aaa5ddefbd700967c4a6b18e0a8146498cd6d52c230b85",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0051",
+      "record_sha256": "ef098ab9618b39eac353c1b08f2520c675c2a14e1dbf1f00b99cd28942bf3f62",
+      "checks": [
+        "version_v2",
+        "accepts_present",
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared",
+        "domain_extra"
+      ]
+    },
+    {
+      "seq": "0052",
+      "record_sha256": "1a9b7f41eaa11e59f04dc4a446118580017eb6e11a80b310d9170a26a868d870",
+      "checks": [
+        "scheme_declared",
+        "network_caip2",
+        "asset_checksum",
+        "payto_valid",
+        "amount_atomic",
+        "timeout_declared"
+      ]
+    },
+    {
+      "seq": "0055",
+      "record_sha256": "7c0c5d60599be572a05810fd99852b7ba9d77cc246af2bfac3feb2d94999725b",
+      "checks": [
+        "domain_extra"
+      ]
+    },
+    {
+      "seq": "0057",
+      "record_sha256": "0df19849361eb673d6555303360d2cb98a36b8af3347a46e3dd66d87d194893c",
+      "checks": [
+        "domain_extra"
+      ]
+    }
+  ],
+  "attribution": "rig defect — Argus observer checker under CHECK-SPEC v1. The superseded v1 verdicts were artifacts of family scoping / missing applicability rules, not findings about the affected services. Non-superseded failed checks (version_v2, accepts_present, returns_402, network_caip2, amount_atomic where re-confirmed under v2) stand unchanged; corrected verdicts come from re-observations under CHECK-SPEC v2, not from this record.",
+  "supersedes_spec": {
+    "version": 2,
+    "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+  },
+  "boundary": "Correction of observation scope only. No claim about service safety, settlement correctness, or production readiness. v1 records are preserved byte-for-byte; the site catalog stops counting superseded checks toward the 3-day public flagging ladder by deriving that from this signed record, not by mutating anything.",
+  "signature": "EiMaMKB/CdwqXtFNVp45oDiyfGSeXMSxGSCKTZcM0hiWql+aPsSHYKp2dJuVj11VXfzdfR473d5CaigrDkW8DA=="
+}
