@@ -108,17 +108,21 @@ function TopBar() {
         <div className="flex items-center gap-2">
           {/* sticky funnel CTA (ТЗ §2.2): the header is sticky, so this stays
               visible while scrolling — "Find your badge" leads to the /listed
-              observer catalog where an owner locates their own endpoint */}
+              observer catalog where an owner locates their own endpoint.
+              Owner request (2026-12-24): both CTAs share one fixed width
+              (sm:w-40 + justify-center) so neither visually crowds the other,
+              and both carry solid fills in different badge colors —
+              amber-400 = the "hold" badge yellow, al-accent = the "pass" green. */}
           <a
             href="/listed"
-            className="hidden items-center gap-1.5 rounded-md bg-al-accent px-3 py-1.5 font-mono text-xs font-semibold text-al-bg transition-colors hover:opacity-85 sm:flex"
+            className="hidden items-center justify-center gap-1.5 rounded-md bg-amber-400 px-3 py-1.5 font-mono text-xs font-semibold text-al-bg transition-colors hover:opacity-85 sm:flex sm:w-40"
           >
             <Search className="h-3.5 w-3.5" aria-hidden />
             {t.nav.findBadge}
           </a>
           <a
             href={CONSOLE_URL}
-            className="hidden items-center gap-1.5 rounded-md border border-al-accent/40 bg-al-accent/10 px-3 py-1.5 font-mono text-xs font-semibold text-al-accent transition-colors hover:bg-al-accent/20 sm:flex"
+            className="hidden items-center justify-center gap-1.5 rounded-md bg-al-accent px-3 py-1.5 font-mono text-xs font-semibold text-al-bg transition-colors hover:opacity-85 sm:flex sm:w-40"
           >
             <LayoutDashboard className="h-3.5 w-3.5" aria-hidden />
             {t.nav.console}
