@@ -800,6 +800,7 @@ function Footer() {
             <FooterLink href="https://sealkeeper.run" external>{t.footer.links.listingSealkeeper}</FooterLink>
             <FooterLink href="https://registry.modelcontextprotocol.io" external>{t.footer.links.listingMcpRegistry}</FooterLink>
             <FooterLink href="https://glama.ai/mcp/connectors/io.github.igor-vii/argus-console" external>{t.footer.links.listingGlama}</FooterLink>
+            <FooterLink href="https://serverdex.io/server/io-github-igor-vii-argus-console" external>{t.footer.links.listingServerdex}</FooterLink>
             <li className="pt-1 font-mono text-[11px] text-al-muted">{t.footer.links.infra}</li>
             <li className="pt-1 font-mono text-[11px] leading-relaxed text-al-muted">
               {t.footer.notes.upstream}
@@ -911,6 +912,25 @@ function Footer() {
                   height={20}
                   className="h-5 w-auto"
                   src="https://glama.ai/mcp/connectors/io.github.igor-vii/argus-console/badges/score.svg"
+                />
+              </a>
+              {/* Serverdex — MCP registry mirror directory listing; the dofollow
+               * badge link is what Serverdex's hourly check looks for to hand the
+               * listing page over to the owner (claim flow, 2026-12-24) */}
+              <a
+                href="https://serverdex.io/server/io-github-igor-vii-argus-console?utm_source=badge"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Argus Console — AI Agent Test Lab — listed on Serverdex"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt="Argus Console — AI Agent Test Lab — listed on Serverdex"
+                  width={123}
+                  height={40}
+                  loading="lazy"
+                  className="h-10 w-auto"
+                  src="https://serverdex.io/brand/badge.svg"
                 />
               </a>
             </div>

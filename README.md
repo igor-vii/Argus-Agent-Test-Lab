@@ -1,6 +1,6 @@
 # Argus Agent Test Lab
 
-[![Registry verification](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml/badge.svg)](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/igor-vii/Argus-Agent-Test-Lab/badge)](https://scorecard.dev/viewer/?uri=github.com/igor-vii/Argus-Agent-Test-Lab) [![Argus-tested: 30/30 PASS · sealed #0039](https://argus-lab.tech/badges/argus-tested-0039.svg)](https://argus-lab.tech/seal/0039)
+[![Registry verification](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml/badge.svg)](https://github.com/igor-vii/Argus-Agent-Test-Lab/actions/workflows/latest-seal.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/igor-vii/Argus-Agent-Test-Lab/badge)](https://scorecard.dev/viewer/?uri=github.com/igor-vii/Argus-Agent-Test-Lab) [![Argus-tested: 30/30 PASS · sealed #0039](https://argus-lab.tech/badges/argus-tested-0039.svg)](https://argus-lab.tech/seal/0039) [![Argus Console — AI Agent Test Lab — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-igor-vii-argus-console?utm_source=badge)
 
 **Independent black-box failure-behavior testing for AI agents and payment-enabled systems.**
 
