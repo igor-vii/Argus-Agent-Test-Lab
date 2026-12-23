@@ -91,44 +91,40 @@ function TopBar() {
   ];
   return (
     <header className="sticky top-0 z-50 border-b border-al-line bg-al-bg/85 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="/" className="flex items-center gap-2.5" aria-label="Argus Lab — home">
+      {/* Owner request (2026-12-24): the single packed row overflowed — CTA
+          labels wrapped, buttons looked unequal and collided with the nav.
+          Split into two blocks: row 1 = logo + CTAs + language + burger,
+          row 2 = section nav. Both CTAs are h-8 w-44 flex-none with
+          justify-center, so they are always exactly the same size; the
+          amber-400 fill matches the "hold" badge yellow, al-accent is the
+          "pass" green. */}
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Argus Lab — home">
           <LogoMark className="h-7 w-7 text-al-ink" />
           <span className="font-mono text-sm font-semibold tracking-widest text-al-text">
             ARGUS<span className="text-al-muted">·</span>LAB
           </span>
         </a>
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Sections">
-          {navLinks.map((l) => (
-            <a key={l.label} href={l.href} className="text-sm text-al-muted transition-colors hover:text-al-text">
-              {l.label}
-            </a>
-          ))}
-        </nav>
         <div className="flex items-center gap-2">
           {/* sticky funnel CTA (ТЗ §2.2): the header is sticky, so this stays
               visible while scrolling — "Find your badge" leads to the /listed
-              observer catalog where an owner locates their own endpoint.
-              Owner request (2026-12-24): both CTAs share one fixed width
-              (sm:w-40 + justify-center) so neither visually crowds the other,
-              and both carry solid fills in different badge colors —
-              amber-400 = the "hold" badge yellow, al-accent = the "pass" green. */}
+              observer catalog where an owner locates their own endpoint */}
           <a
             href="/listed"
-            className="hidden items-center justify-center gap-1.5 rounded-md bg-amber-400 px-3 py-1.5 font-mono text-xs font-semibold text-al-bg transition-colors hover:opacity-85 sm:flex sm:w-40"
+            className="hidden h-8 w-44 flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-amber-400 px-3 font-mono text-xs font-semibold text-al-bg transition-colors hover:opacity-85 sm:flex"
           >
             <Search className="h-3.5 w-3.5" aria-hidden />
             {t.nav.findBadge}
           </a>
           <a
             href={CONSOLE_URL}
-            className="hidden items-center justify-center gap-1.5 rounded-md bg-al-accent px-3 py-1.5 font-mono text-xs font-semibold text-al-bg transition-colors hover:opacity-85 sm:flex sm:w-40"
+            className="hidden h-8 w-44 flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-al-accent px-3 font-mono text-xs font-semibold text-al-bg transition-colors hover:opacity-85 sm:flex"
           >
             <LayoutDashboard className="h-3.5 w-3.5" aria-hidden />
             {t.nav.console}
           </a>
           <div
-            className="flex items-center rounded-md border border-al-line font-mono text-[11px]"
+            className="flex h-8 shrink-0 items-center rounded-md border border-al-line font-mono text-[11px]"
             role="group"
             aria-label="Language"
           >
@@ -137,7 +133,7 @@ function TopBar() {
                 key={l}
                 onClick={() => setLang(l)}
                 aria-pressed={lang === l}
-                className={`px-2 py-1.5 uppercase transition-colors ${
+                className={`h-full px-2.5 uppercase transition-colors ${
                   lang === l
                     ? "rounded-md bg-al-panel2 text-al-ink"
                     : "text-al-muted hover:text-al-text"
@@ -147,36 +143,48 @@ function TopBar() {
               </button>
             ))}
           </div>
-          <a
-            href={ONE_PAGER_PATH}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-md border border-al-line px-3 py-1.5 font-mono text-xs text-al-text transition-colors hover:border-al-muted sm:inline-flex"
-          >
-            <FileDown className="h-3.5 w-3.5" aria-hidden />
-            One-pager (PDF)
-          </a>
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-md border border-al-line px-3 py-1.5 font-mono text-xs text-al-text transition-colors hover:border-al-muted sm:flex"
-          >
-            <GitBranch className="h-3.5 w-3.5" aria-hidden />
-            repo
-          </a>
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="flex h-8 w-8 items-center justify-center rounded-md border border-al-line text-al-text transition-colors hover:border-al-muted md:hidden"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-al-line text-al-text transition-colors hover:border-al-muted md:hidden"
           >
             {menuOpen ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
           </button>
         </div>
       </div>
+      {/* row 2 — section nav on its own line, so nothing ever competes with
+          the CTAs for width (md+); One-pager and repo live here now */}
+      <nav className="hidden border-t border-al-line md:block" aria-label="Sections">
+        <div className="mx-auto flex max-w-6xl items-center gap-6 overflow-x-auto px-4 py-2.5 sm:px-6">
+          {navLinks
+            .filter((l) => l.href !== CONSOLE_URL)
+            .map((l) => (
+              <a key={l.label} href={l.href} className="shrink-0 text-sm text-al-muted transition-colors hover:text-al-text">
+                {l.label}
+              </a>
+            ))}
+          <a
+            href={ONE_PAGER_PATH}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 text-sm text-al-muted transition-colors hover:text-al-text"
+          >
+            One-pager (PDF)
+          </a>
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm text-al-muted transition-colors hover:text-al-text"
+          >
+            <GitBranch className="h-3.5 w-3.5" aria-hidden />
+            repo
+          </a>
+        </div>
+      </nav>
       {menuOpen && (
         <nav
           id="mobile-nav"
@@ -204,6 +212,17 @@ function TopBar() {
                 className="block rounded-md px-2 py-2.5 text-sm text-al-muted transition-colors hover:bg-al-panel2 hover:text-al-text"
               >
                 One-pager (PDF)
+              </a>
+            </li>
+            <li>
+              <a
+                href={REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="block rounded-md px-2 py-2.5 text-sm text-al-muted transition-colors hover:bg-al-panel2 hover:text-al-text"
+              >
+                GitHub repo
               </a>
             </li>
           </ul>
