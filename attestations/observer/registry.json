@@ -493,10 +493,10 @@
       "first_seen_at": 1797859752483,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1797859752483,
+      "last_checked_at": 1798017474242,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1797946152483
+      "next_check_at": 1798103874242
     },
     "https://api.kadec0.xyz/v1/token-price": {
       "id": "cb803a",
@@ -1237,7 +1237,167 @@
       "checks_passed": 11,
       "checks_total": 12,
       "next_check_at": 1798537273932
+    },
+    "https://rubric-protocol.com/v1/x402/hedera-facts/exchange-rate": {
+      "id": "632a31",
+      "url": "https://rubric-protocol.com/v1/x402/hedera-facts/exchange-rate",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798017474242,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-23": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 9,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1798017478556,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 9,
+      "checks_total": 12,
+      "next_check_at": 1798622278556
+    },
+    "https://x402.botsmith.dev/x/search": {
+      "id": "d32381",
+      "url": "https://x402.botsmith.dev/x/search",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798017474242,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-23": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 2,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1798017482781,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 2,
+      "checks_total": 12,
+      "next_check_at": 1798622282781
+    },
+    "https://api.crawlwitness.com/v1/can-use": {
+      "id": "e6009d",
+      "url": "https://api.crawlwitness.com/v1/can-use",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798017474242,
+      "consecutive_failures": 0,
+      "check_dates": {},
+      "last_checked_at": 1798017474242,
+      "last_result": "UNKNOWN",
+      "error_detail": "robots.txt disallow",
+      "next_check_at": 1798103874242
+    },
+    "https://vibesprings.net/api/price/btc-usd": {
+      "id": "0b6c89",
+      "url": "https://vibesprings.net/api/price/btc-usd",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798017474242,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-23": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 2,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1798017487217,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 2,
+      "checks_total": 12,
+      "next_check_at": 1798622287217
+    },
+    "https://api.financialdatasets.ai/prices": {
+      "id": "0f2583",
+      "url": "https://api.financialdatasets.ai/prices",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798017474242,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-23": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 2,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1798017491283,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 2,
+      "checks_total": 12,
+      "next_check_at": 1798622291283
+    },
+    "https://onchainpulse.theaslangroupllc.com/api/facet/honeypot": {
+      "id": "9c035f",
+      "url": "https://onchainpulse.theaslangroupllc.com/api/facet/honeypot",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798017474242,
+      "consecutive_failures": 1,
+      "check_dates": {
+        "2026-12-23": {
+          "result": "CONCLUSIVE_ISSUES",
+          "checks_passed": 8,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1798017495293,
+      "last_result": "CONCLUSIVE_ISSUES",
+      "error_detail": null,
+      "checks_passed": 8,
+      "checks_total": 12,
+      "next_check_at": 1798622295293
+    },
+    "https://ontarioprotocol.com/api/x402/base/gas": {
+      "id": "cc361c",
+      "url": "https://ontarioprotocol.com/api/x402/base/gas",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798017474242,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-23": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1798017499377,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798622299377
+    },
+    "https://signals.edge.report/v1/gas": {
+      "id": "39722d",
+      "url": "https://signals.edge.report/v1/gas",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798017474242,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-23": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1798017503382,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798622303382
     }
   },
-  "updated_at": "2026-12-22T09:41:13.932Z"
+  "updated_at": "2026-12-23T09:18:23.480Z"
 }

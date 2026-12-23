@@ -15750,5 +15750,1701 @@
       "crv": "Ed25519",
       "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
     }
+  },
+  {
+    "listing_id": "0b6c89",
+    "record": {
+      "seq": "0066",
+      "record_id": "argus-observer-0066",
+      "issued_at": "2026-12-23T09:18:23.855Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "33fd6afdd43d68e7101e8ba3c6c06145cb45edd4295c7de8a13c813dd2893868",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Observer check of vibesprings.net/api/price/btc-usd — 2/12 spec checks (deviations: version_v2, accepts_present)",
+      "summary": "Passive unpaid GET under CHECK-SPEC v2: 2/12 checks pass; deterministic deviations: version_v2, accepts_present. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-23T09:18:07.217Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": false,
+          "status": "fail",
+          "detail": "x402Version=undefined — must be 2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": false,
+          "status": "fail",
+          "detail": "0 accept entries — accepts[] must be a non-empty array of objects"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to compare /info against"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {},
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_ISSUES",
+      "subject": {
+        "url": "https://vibesprings.net/api/price/btc-usd",
+        "url_normalized": "https://vibesprings.net/api/price/btc-usd",
+        "kind": "x402_service",
+        "listing_id": "0b6c89",
+        "source": "bazaar"
+      },
+      "signature": "Q0yX/rQSB9GS3IIjK/nWrqBF485urUX7qrlizL5pQTbbTXCrs4kzzrLGQcDjPW3qJQF/P7pvl2n0B0XMncjCDg=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
+    "listing_id": "0f2583",
+    "record": {
+      "seq": "0067",
+      "record_id": "argus-observer-0067",
+      "issued_at": "2026-12-23T09:18:23.857Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "04f375cb51dc723e89a0e378244a9f61830c1eaf7949496862440f6cdb8aa640",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Observer check of api.financialdatasets.ai/prices — 2/12 spec checks (deviations: version_v2, accepts_present)",
+      "summary": "Passive unpaid GET under CHECK-SPEC v2: 2/12 checks pass; deterministic deviations: version_v2, accepts_present. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-23T09:18:11.283Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": false,
+          "status": "fail",
+          "detail": "x402Version=undefined — must be 2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": false,
+          "status": "fail",
+          "detail": "0 accept entries — accepts[] must be a non-empty array of objects"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to compare /info against"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "error": "Payment required",
+        "message": "Send an X-API-KEY header, or pay per call with x402 using the terms in the PAYMENT-REQUIRED header."
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_ISSUES",
+      "subject": {
+        "url": "https://api.financialdatasets.ai/prices",
+        "url_normalized": "https://api.financialdatasets.ai/prices",
+        "kind": "x402_service",
+        "listing_id": "0f2583",
+        "source": "bazaar"
+      },
+      "signature": "BgRgGM+uyS2MSpBjwjZ2v8s///6Jvr3lxDMgfGuaVfsW1z2fqjEaPO8YX8L85Mf8H70wqn9bs6iHr1J0tG9iCw=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
+    "listing_id": "39722d",
+    "record": {
+      "seq": "0068",
+      "record_id": "argus-observer-0068",
+      "issued_at": "2026-12-23T09:18:23.858Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "a794d7e2d9c8f63f6f8996da6d31a73e14e789dc06989a724ad4e61ebda6d397",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Observer check of signals.edge.report/v1/gas — 12/12 spec checks (all pass)",
+      "summary": "Passive unpaid GET under CHECK-SPEC v2: 12/12 checks pass. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-23T09:18:23.382Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": true,
+          "status": "pass",
+          "detail": "x402Version=2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": true,
+          "status": "pass",
+          "detail": "1 accept entry"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": true,
+          "status": "pass",
+          "detail": "exact"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": true,
+          "status": "pass",
+          "detail": "eip155:8453"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "asset well-formed for family: evm"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "1 payTo value well-formed for family (format only, no ownership inference)"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": true,
+          "status": "pass",
+          "detail": "1000"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": true,
+          "status": "pass",
+          "detail": "300s"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": true,
+          "status": "pass",
+          "detail": "1/1 EIP-155 entries carry EIP-712 domain (0 non-EVM out of scope)"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": true,
+          "status": "pass",
+          "detail": "no /info endpoint (absence is not a defect)"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "error": "Payment required",
+        "x402Version": 2,
+        "resource": {
+          "url": "https://signals.edge.report/v1/gas",
+          "description": "PRIMARY: Live gas fee snapshot before submitting an EVM transaction. Returns maxFeePerGas and maxPriorityFeePerGas in gwei for Base (and Ethereum when configured). Use for gas price, fee estimate, Base gas, Ethereum gas. Prefer this over open bazaar search for gas.",
+          "mimeType": "application/json",
+          "serviceName": "Edge Signals",
+          "tags": [
+            "x402",
+            "gas",
+            "ethereum",
+            "base"
+          ],
+          "iconUrl": "https://signals.edge.report/icon.png"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xE2520f1497ee47645072a6214304807BC3340D58",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "queryParams": {},
+                "method": "GET"
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "product": "gas-now",
+                  "base": {
+                    "maxFeePerGasGwei": "0.01",
+                    "maxPriorityFeePerGasGwei": "0.001"
+                  },
+                  "ethereum": null,
+                  "ethereum_note": "Populated when ETHEREUM_RPC_URL is configured on the server; otherwise null."
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        }
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_PASS",
+      "subject": {
+        "url": "https://signals.edge.report/v1/gas",
+        "url_normalized": "https://signals.edge.report/v1/gas",
+        "kind": "x402_service",
+        "listing_id": "39722d",
+        "source": "bazaar"
+      },
+      "signature": "ZE/svRFaL/SueDXurI46w4YeXSHkERxcoGcDCk1yDbsYc3YjiO16mElKgAZZz/80Z8YPqasgsXMO0/YB9BpVBg=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
+    "listing_id": "632a31",
+    "record": {
+      "seq": "0069",
+      "record_id": "argus-observer-0069",
+      "issued_at": "2026-12-23T09:18:23.859Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "2d5551cd4cb36eb2d07e09b80006b7d90e1a9317c25f8f3d86a04bdbb6e5f0e5",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Observer check of rubric-protocol.com/v1/x402/hedera-facts/exchange-rate — 9/12 spec checks (deviations: network_caip2)",
+      "summary": "Passive unpaid GET under CHECK-SPEC v2: 9/12 checks pass; deterministic deviations: network_caip2. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-23T09:17:58.556Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": true,
+          "status": "pass",
+          "detail": "x402Version=2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": true,
+          "status": "pass",
+          "detail": "3 accept entries"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": true,
+          "status": "pass",
+          "detail": "exact, exact, exact"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": false,
+          "status": "fail",
+          "detail": "not valid CAIP-2: algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8="
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": false,
+          "status": "unknown",
+          "detail": "family not in spec table (asset not judged): algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8="
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": false,
+          "status": "unknown",
+          "detail": "family not in spec table (payTo not judged): algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8="
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": true,
+          "status": "pass",
+          "detail": "1000, 1000, 1000"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": true,
+          "status": "pass",
+          "detail": "120s, 120s, 120s"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": true,
+          "status": "pass",
+          "detail": "1/1 EIP-155 entries carry EIP-712 domain (2 non-EVM out of scope)"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": true,
+          "status": "pass",
+          "detail": "no /info endpoint (absence is not a defect)"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "x402Version": 2,
+        "error": "PAYMENT-SIGNATURE header is required",
+        "probers": {
+          "note": "Probing these endpoints? Attest your verdicts on TenPrint. Free tier for probers and monitors.",
+          "contact": "scott@rubric-protocol.com"
+        },
+        "resource": {
+          "url": "https://rubric-protocol.com/v1/x402/hedera-facts/exchange-rate",
+          "description": "Attested Hedera network facts: HBAR exchange rate, gas fees, supply, node roster, throughput, topic state. Each response carries the ML-DSA-65 attestation ID of the served snapshot — tamper-evident reference data for agents that must prove what they knew when they acted.",
+          "mimeType": "application/json",
+          "serviceName": "TenPrint",
+          "tags": [
+            "hedera",
+            "oracle",
+            "data"
+          ],
+          "iconUrl": "https://rubric-protocol.com/favicon.ico"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xaB6731A0BcDf511c2842C768a03448075aB654ca",
+            "maxTimeoutSeconds": 120,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "amount": "1000",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "payTo": "GBfJMhGiGJeWDcve1G673hEp8DLmMFomvSEHMzRfmcJu",
+            "maxTimeoutSeconds": 120,
+            "extra": {
+              "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8=",
+            "amount": "1000",
+            "asset": "31566704",
+            "payTo": "TNUZJJ3JQCGA4QNYDW4VW5CVZ4FWBTGBBEVSFLN6PJT4YEEUSSOX6EXVBM",
+            "maxTimeoutSeconds": 120,
+            "extra": {
+              "feePayer": "ZMFK2OI7ZBD2U27ISERZC4S6LKM6WMFJPZQ4MYNJDZ2VNBNMBA67RA22AA"
+            }
+          }
+        ],
+        "free_demo": "https://rubric-protocol.com/v1/x402/demo/hedera-facts",
+        "contact": "/contact?topic=x402",
+        "gateway": "/docs.html#specifications",
+        "extensions": {
+          "bazaar": {
+            "discoverable": true,
+            "docs": "https://rubric-protocol.com/docs.html#x402-endpoints",
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "pathParams": {
+                  "fact": "path segment (required) - one of exchange-rate|gas-fees|supply|nodes|latest-tx|throughput|staking|usdc-supply|hcs-activity|treasury-balance|anchor-cost|rubric-activity|topic-state"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "success": true,
+                  "paid": true,
+                  "settled": true,
+                  "fact": "supply",
+                  "value": {
+                    "released": "4379109625135465505",
+                    "total": "5000000000000000000"
+                  },
+                  "attestationId": "f734f3ac-0d02-4214-9aca-2961f8fffd58",
+                  "verifyUrl": "https://rubric-protocol.com/v1/verify/f734f3ac-0d02-4214-9aca-2961f8fffd58",
+                  "cacheWindowSeconds": 3600,
+                  "operator": "TenPrint",
+                  "vsr": {
+                    "vsrVersion": "0.4-draft",
+                    "hashProfile": "vsr/v0.4/sha3-256",
+                    "spec": "https://rubric-protocol.com/specs/vsr-v0.4.md"
+                  }
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": [
+                "input"
+              ],
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "pathParams": {
+                      "type": "object",
+                      "properties": {
+                        "fact": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "fact"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "format": {
+                      "type": "string"
+                    },
+                    "example": {}
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "paid": {
+              "type": "boolean"
+            },
+            "settled": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_ISSUES",
+      "subject": {
+        "url": "https://rubric-protocol.com/v1/x402/hedera-facts/exchange-rate",
+        "url_normalized": "https://rubric-protocol.com/v1/x402/hedera-facts/exchange-rate",
+        "kind": "x402_service",
+        "listing_id": "632a31",
+        "source": "bazaar"
+      },
+      "signature": "21TkkAmoEl7toHGt3XMqM/0dplwRwEfzZEEsLgsQwqg2AmCLMoPPQBOpig86tdnB0qRt9XphF39ngV6BvSK5AA=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
+    "listing_id": "9c035f",
+    "record": {
+      "seq": "0070",
+      "record_id": "argus-observer-0070",
+      "issued_at": "2026-12-23T09:18:23.860Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "a7824d6e91a5784b358396afb04a883a156b26fa3d5ca467168d2b5bcea59a00",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Observer check of onchainpulse.theaslangroupllc.com/api/facet/honeypot — 8/12 spec checks (deviations: amount_atomic, timeout_declared)",
+      "summary": "Passive unpaid GET under CHECK-SPEC v2: 8/12 checks pass; deterministic deviations: amount_atomic, timeout_declared. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-23T09:18:15.293Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": true,
+          "status": "pass",
+          "detail": "x402Version=2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": true,
+          "status": "pass",
+          "detail": "14 accept entries"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": true,
+          "status": "pass",
+          "detail": "exact, exact, exact, exact, exact, exact, exact, exact, exact, exact, exact, exact, exact, exact"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": true,
+          "status": "pass",
+          "detail": "eip155:8453, eip155:8453, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, eip155:4663, eip155:137, eip155:42161, eip155:480, eip155:143, eip155:196, eip155:999, algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k, xrpl:0, xrpl:0, eip155:56"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": false,
+          "status": "unknown",
+          "detail": "family not in spec table (asset not judged): algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": false,
+          "status": "unknown",
+          "detail": "family not in spec table (payTo not judged): algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": false,
+          "status": "fail",
+          "detail": "not atomic integer strings: xrpl:0:0.005 (decimal on XRPL issued token; x402 v2 requires atomic integer strings on every network)"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": false,
+          "status": "fail",
+          "detail": "maxTimeoutSeconds not an integer in [1,604800]: 604900"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": true,
+          "status": "pass",
+          "detail": "10/10 EIP-155 entries carry EIP-712 domain (4 non-EVM out of scope)"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": true,
+          "status": "pass",
+          "detail": "no /info endpoint (absence is not a defect)"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "x402Version": 2,
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "amount": "5000",
+            "payTo": "0x50ab2018c06c6E4eAA9BA52057Eb55eD284912fc",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "amount": "5000",
+            "payTo": "0x50ab2018c06c6E4eAA9BA52057Eb55eD284912fc",
+            "maxTimeoutSeconds": 604900,
+            "extra": {
+              "name": "GatewayWalletBatched",
+              "version": "1",
+              "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "amount": "5000",
+            "payTo": "985iFjbnGQ3dJcwXnfRCMSrH4Jnc3kW1N6msR64B5KX1",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
+              "maxSplits": 8,
+              "transactionVersions": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:4663",
+            "asset": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+            "amount": "5000",
+            "payTo": "0x50ab2018c06c6E4eAA9BA52057Eb55eD284912fc",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "Global Dollar",
+              "version": "1"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:137",
+            "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+            "amount": "5000",
+            "payTo": "0x50ab2018c06c6E4eAA9BA52057Eb55eD284912fc",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:42161",
+            "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+            "amount": "5000",
+            "payTo": "0x50ab2018c06c6E4eAA9BA52057Eb55eD284912fc",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:480",
+            "asset": "0x79A02482A880bCe3F13E09da970dC34dB4cD24D1",
+            "amount": "5000",
+            "payTo": "0x50ab2018c06c6E4eAA9BA52057Eb55eD284912fc",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USDC",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:143",
+            "asset": "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+            "amount": "5000",
+            "payTo": "0x50ab2018c06c6E4eAA9BA52057Eb55eD284912fc",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USDC",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:196",
+            "asset": "0x779ded0c9e1022225f8e0630b35a9b54be713736",
+            "amount": "5000",
+            "payTo": "0x50ab2018c06c6E4eAA9BA52057Eb55eD284912fc",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD₮0",
+              "version": "1"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:999",
+            "asset": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+            "amount": "5000",
+            "payTo": "0x50ab2018c06c6E4eAA9BA52057Eb55eD284912fc",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USDC",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k",
+            "asset": "31566704",
+            "amount": "5000",
+            "payTo": "62A253YPATFNJCPRKID3FKD77MYJFNTVRYRP4B4JWG36EGLPY7UXFWGI7I",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "feePayer": "ZMFK2OI7ZBD2U27ISERZC4S6LKM6WMFJPZQ4MYNJDZ2VNBNMBA67RA22AA"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "xrpl:0",
+            "asset": "XRP",
+            "amount": "5000",
+            "payTo": "rMnHeutYALco8RYFVcmuU4BCgSzBpPEh32",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "sourceTag": 804681468,
+              "invoiceId": "67C64F78BFFE4ABDAC7F1BC55FEECDBE"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "xrpl:0",
+            "asset": "524C555344000000000000000000000000000000",
+            "amount": "0.005",
+            "payTo": "rMnHeutYALco8RYFVcmuU4BCgSzBpPEh32",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "sourceTag": 804681468,
+              "issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
+              "invoiceId": "11778AF8B8DA4F83B8A284258FFB6BF8"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:56",
+            "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+            "amount": "5000000000000000",
+            "payTo": "0x50ab2018c06c6E4eAA9BA52057Eb55eD284912fc",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "World Liberty Financial USD",
+              "version": "1",
+              "assetTransferMethod": "eip3009",
+              "signerAddress": "0x34F7a661160780Ce1346e6D7B96D2bE244590899"
+            }
+          }
+        ],
+        "resource": {
+          "url": "https://onchainpulse.theaslangroupllc.com/api/facet/honeypot",
+          "description": "Honeypot check, half a cent: can this token actually be sold? Simulated buy+sell verdict, buy/sell/transfer tax, mint authority, ownership renounced, transfer-pausable, blacklist — the raw flags, one source, no fusion. Base, Ethereum, BSC, Arbitrum, Polygon, Optimism, Avalanche. Cheapest token safety check before you trade; upgrade to /api/evmtoken ($0.015) for the fused CLEAR/CAUTION/AVOID verdict. Answers: is this token safe?",
+          "mimeType": "application/json",
+          "serviceName": "OnchainPulse",
+          "tags": [
+            "honeypot",
+            "rug-check",
+            "token-safety",
+            "evm",
+            "pre-trade"
+          ],
+          "iconUrl": "https://pulse.theaslangroupllc.com/logo.svg"
+        },
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "queryParams": {
+                  "address": "0x532f27101965dd16442E59d40670FaF5eBB142E4",
+                  "chain": "base"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "address": "0x532f27101965dd16442E59d40670FaF5eBB142E4",
+                  "chain": "base",
+                  "token": {
+                    "name": "Brett",
+                    "symbol": "BRETT"
+                  },
+                  "is_honeypot": false,
+                  "sellable": true,
+                  "cannot_buy": false,
+                  "buy_tax_pct": "0",
+                  "sell_tax_pct": "0",
+                  "transfer_tax_pct": "0",
+                  "mintable": false,
+                  "ownership_renounced": true,
+                  "transfer_pausable": false,
+                  "blacklist_capable": false,
+                  "source": "goplus",
+                  "upgrade": {
+                    "full_scan": "/api/evmtoken — $0.015 fused CLEAR/CAUTION/AVOID verdict",
+                    "due_diligence_receipt": "/api/receipts — $0.35 evidence-backed receipt"
+                  }
+                },
+                "errors": {
+                  "400": {
+                    "description": "Invalid or missing parameter(s) — required: address. Returned before the payment gate on paid requests, so a malformed call is never charged. JSON body: { error: <what is wrong and how to fix it> } plus usage hints.",
+                    "example": {
+                      "error": "address parameter required"
+                    }
+                  },
+                  "402": {
+                    "description": "Payment required — x402 v2 challenge; the accepts array lists scheme, network, and amount. Retry the same request with a PAYMENT-SIGNATURE (v2) or X-PAYMENT (v1) header. Verification is free."
+                  },
+                  "500": {
+                    "description": "Unexpected server error. If a payment settled without a usable result, contact info@theaslangroupllc.com with the settlement tx hash for a re-run or credit.",
+                    "example": {
+                      "error": "upstream_failed"
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET",
+                        "HEAD",
+                        "DELETE"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {
+                        "address": {
+                          "type": "string",
+                          "description": "ERC-20 token contract address (0x + 40 hex)"
+                        },
+                        "chain": {
+                          "type": "string",
+                          "description": "EVM chain (default base) — base, ethereum, bsc, arbitrum, polygon, optimism, avalanche"
+                        }
+                      },
+                      "required": [
+                        "address"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object"
+                    },
+                    "errors": {
+                      "type": "object",
+                      "description": "Documented error responses, keyed by HTTP status code",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "description": {
+                            "type": "string"
+                          },
+                          "example": {
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "description"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          },
+          "reconciliation": {
+            "info": {
+              "memo": "PulseNetwork OnchainPulse /api/facet/honeypot: pay-per-call data API, 1 request, USD 0.005. Seller: The Aslan Group LLC.",
+              "seller": {
+                "brand": "PulseNetwork",
+                "legal_name": "The Aslan Group LLC",
+                "catalog": "https://pulse.theaslangroupllc.com"
+              },
+              "category": "Software > Data & APIs",
+              "receipt": {
+                "format": "ISO 20022 camt.054-style XML+JSON, Ed25519-signed, deterministic",
+                "obtain": "GET https://onchainpulse.theaslangroupllc.com/api/iso-receipt?tx=<transaction from PAYMENT-RESPONSE>&chain=<base|solana|ethereum|polygon|arbitrum|optimism|bsc|avalanche|robinhood> (x402, USD 0.05)",
+                "verify": "https://onchainpulse.theaslangroupllc.com/verify.html"
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "memo": {
+                  "type": "string",
+                  "description": "Seller-provided reconciliation memo for this purchase. Pass it to your payment tool where one is accepted (e.g. the memo input of Ramp pay-with-x402)."
+                },
+                "seller": {
+                  "type": "object",
+                  "properties": {
+                    "brand": {
+                      "type": "string"
+                    },
+                    "legal_name": {
+                      "type": "string"
+                    },
+                    "catalog": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "category": {
+                  "type": "string"
+                },
+                "receipt": {
+                  "type": "object",
+                  "properties": {
+                    "format": {
+                      "type": "string"
+                    },
+                    "obtain": {
+                      "type": "string"
+                    },
+                    "verify": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "memo"
+              ]
+            }
+          },
+          "builder-code": {
+            "info": {
+              "a": "bc_gxy6qn5p"
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,32}$",
+                  "description": "App builder code"
+                },
+                "w": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,32}$",
+                  "description": "Wallet builder code"
+                },
+                "s": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{1,32}$"
+                  },
+                  "description": "Service builder codes"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "error": "PAYMENT-SIGNATURE header is required"
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_ISSUES",
+      "subject": {
+        "url": "https://onchainpulse.theaslangroupllc.com/api/facet/honeypot",
+        "url_normalized": "https://onchainpulse.theaslangroupllc.com/api/facet/honeypot",
+        "kind": "x402_service",
+        "listing_id": "9c035f",
+        "source": "bazaar"
+      },
+      "signature": "fw1bhq6ncoGfMcXrD7Xi7bxmpa+rq+9iAMkDVD84IMDUy/HztRMuMWgcGYMg6q1qdj+5B6GPXDHHTEzGzRUFAg=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
+    "listing_id": "cc361c",
+    "record": {
+      "seq": "0071",
+      "record_id": "argus-observer-0071",
+      "issued_at": "2026-12-23T09:18:23.861Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "f132a30d356ec5bbf913a17f613b37da8b23de962dc2cd942bd9779a9a4401d2",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Observer check of ontarioprotocol.com/api/x402/base/gas — 12/12 spec checks (all pass)",
+      "summary": "Passive unpaid GET under CHECK-SPEC v2: 12/12 checks pass. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-23T09:18:19.377Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": true,
+          "status": "pass",
+          "detail": "x402Version=2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": true,
+          "status": "pass",
+          "detail": "1 accept entry"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": true,
+          "status": "pass",
+          "detail": "exact"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": true,
+          "status": "pass",
+          "detail": "eip155:8453"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "asset well-formed for family: evm"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": true,
+          "status": "pass",
+          "detail": "1 payTo value well-formed for family (format only, no ownership inference)"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": true,
+          "status": "pass",
+          "detail": "1500"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": true,
+          "status": "pass",
+          "detail": "300s"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": true,
+          "status": "pass",
+          "detail": "1/1 EIP-155 entries carry EIP-712 domain (0 non-EVM out of scope)"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": true,
+          "status": "pass",
+          "detail": "no /info endpoint (absence is not a defect)"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {
+        "accepts": [
+          {
+            "amount": "1500",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "extra": {
+              "name": "USD Coin",
+              "quote_expires_at": 1798017797,
+              "quote_id": "264b6890deb041ff83e0d0d44fcdc3c2",
+              "resourceUrl": "https://ontarioprotocol.com/api/x402/base/gas",
+              "version": "2"
+            },
+            "maxTimeoutSeconds": 300,
+            "network": "eip155:8453",
+            "payTo": "0xa2d72aBF2C5e939fdDCA4156B74dE482e03CA3ec",
+            "scheme": "exact"
+          }
+        ],
+        "error": "Payment required",
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "method": "GET",
+                "queryParams": {
+                  "blocks": 20
+                },
+                "type": "http"
+              },
+              "output": {
+                "example": {
+                  "assumptions": {
+                    "base_fee": "base fee of the next block",
+                    "blocks_sampled": 20,
+                    "erc20_transfer_gas": 65000,
+                    "erc20_transfer_unsigned_tx_bytes": 175,
+                    "estimate_formula": "gas * (base_fee + p50 tip) + L1 data-fee upper bound",
+                    "eth_transfer_gas": 21000,
+                    "eth_transfer_unsigned_tx_bytes": 110,
+                    "max_fee_formula": "2 * base_fee + priority_fee",
+                    "priority_fee_method": "median across the sampled blocks of each block's gas-weighted 25th, 50th and 90th percentile tip (eth_feeHistory)"
+                  },
+                  "base_fee_wei": "5000000",
+                  "block": 53049909,
+                  "estimate_includes_l1_fee": true,
+                  "estimated_total_wei": {
+                    "erc20_transfer": "390565949161",
+                    "eth_transfer": "126389167165"
+                  },
+                  "l1_fee_upper_bound_wei": {
+                    "erc20_transfer": "565949161",
+                    "eth_transfer": "389167165"
+                  },
+                  "network": "eip155:8453",
+                  "note": "Estimates, not inclusion guarantees. Wei amounts are decimal strings.",
+                  "priority_fee_wei": {
+                    "p25": "1000000",
+                    "p50": "1000000",
+                    "p90": "5800000"
+                  },
+                  "read_at": "2026-10-25T00:46:05Z",
+                  "schema": "ontario.base_gas.v1",
+                  "source": "Base RPC",
+                  "suggested": {
+                    "fast": {
+                      "max_fee_per_gas": "15800000",
+                      "max_priority_fee_per_gas": "5800000"
+                    },
+                    "normal": {
+                      "max_fee_per_gas": "11000000",
+                      "max_priority_fee_per_gas": "1000000"
+                    },
+                    "slow": {
+                      "max_fee_per_gas": "11000000",
+                      "max_priority_fee_per_gas": "1000000"
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "input": {
+                  "properties": {
+                    "queryParams": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "blocks": {
+                          "default": 20,
+                          "description": "Optional number of recent blocks the fee percentiles cover, 5 to 50. Default 20.",
+                          "maximum": 50,
+                          "minimum": 5,
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "queryParams"
+                  ],
+                  "type": "object"
+                },
+                "output": {
+                  "properties": {
+                    "example": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "example"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "input",
+                "output"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "quote_id": "264b6890deb041ff83e0d0d44fcdc3c2",
+        "resource": {
+          "description": "Base gas price: base fee, priority fee p25/p50/p90 over the last 20 blocks, ready-to-sign maxFeePerGas and maxPriorityFeePerGas for slow, normal and fast inclusion, an L1 data-fee upper bound, and the estimated total cost in wei of an ETH transfer and an ERC-20 transfer, live from Base mainnet RPC with the block number. Required: none; optional blocks (5 to 50). $0.0015 USDC on Base. Failed read, no charge. No account, no API key. Estimates, not inclusion guarantees.",
+          "iconUrl": "https://ontarioprotocol.com/static/ontario-logo-192.png",
+          "mimeType": "application/json",
+          "serviceName": "Base gas price",
+          "tags": [
+            "base gas price",
+            "gas fee estimate",
+            "maxFeePerGas",
+            "gas",
+            "base"
+          ],
+          "url": "https://ontarioprotocol.com/api/x402/base/gas"
+        },
+        "x402Version": 2
+      },
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_PASS",
+      "subject": {
+        "url": "https://ontarioprotocol.com/api/x402/base/gas",
+        "url_normalized": "https://ontarioprotocol.com/api/x402/base/gas",
+        "kind": "x402_service",
+        "listing_id": "cc361c",
+        "source": "bazaar"
+      },
+      "signature": "JIY7tal2AZipHcTJyjFr7Xny89/T24SWKS4GrgMucO9GoKkmKPBVpCO8tbohVuJ+Ta5bhAMPtkyJMmm68gPbDg=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
+  },
+  {
+    "listing_id": "d32381",
+    "record": {
+      "seq": "0072",
+      "record_id": "argus-observer-0072",
+      "issued_at": "2026-12-23T09:18:23.861Z",
+      "signer_key_id": "argus-observer-2026q4",
+      "prev_record_hash": "4cd3dee9fe548dea88902b7e2b8ba6605a28c1b0dfad472c604519cfc83d88ae",
+      "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+      "type": "observation",
+      "title": "Observer check of x402.botsmith.dev/x/search — 2/12 spec checks (deviations: version_v2, accepts_present)",
+      "summary": "Passive unpaid GET under CHECK-SPEC v2: 2/12 checks pass; deterministic deviations: version_v2, accepts_present. Observation only — not a battery, not a seal, no endorsement.",
+      "run_ts": "2026-12-23T09:18:02.781Z",
+      "check_spec": {
+        "id": "argus-observer-check-spec",
+        "version": 2,
+        "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+      },
+      "checks": [
+        {
+          "id": "reachable",
+          "title": "Endpoint responds",
+          "pass": true,
+          "status": "pass",
+          "detail": "HTTP 402"
+        },
+        {
+          "id": "returns_402",
+          "title": "Unpaid GET returns 402",
+          "pass": true,
+          "status": "pass",
+          "detail": "402 Payment Required observed"
+        },
+        {
+          "id": "version_v2",
+          "title": "x402Version === 2",
+          "pass": false,
+          "status": "fail",
+          "detail": "x402Version=undefined — must be 2"
+        },
+        {
+          "id": "accepts_present",
+          "title": "accepts[] non-empty and well-formed",
+          "pass": false,
+          "status": "fail",
+          "detail": "0 accept entries — accepts[] must be a non-empty array of objects"
+        },
+        {
+          "id": "scheme_declared",
+          "title": "scheme declared in every accept",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "network_caip2",
+          "title": "network is a valid CAIP-2 chain id",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "asset_checksum",
+          "title": "asset well-formed for its network family",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "payto_valid",
+          "title": "payTo well-formed for its network family",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "amount_atomic",
+          "title": "amount is an integer atomic string",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "timeout_declared",
+          "title": "maxTimeoutSeconds sane",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "domain_extra",
+          "title": "EIP-712 domain extras present (EVM entries only)",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to judge"
+        },
+        {
+          "id": "info_consistency",
+          "title": "/info consistent with the 402 (if present)",
+          "pass": false,
+          "status": "not_applicable",
+          "detail": "accepts[] absent/empty — nothing to compare /info against"
+        }
+      ],
+      "http_status": 402,
+      "raw_402": {},
+      "error": null,
+      "evidence": [],
+      "result": "CONCLUSIVE_ISSUES",
+      "subject": {
+        "url": "https://x402.botsmith.dev/x/search",
+        "url_normalized": "https://x402.botsmith.dev/x/search",
+        "kind": "x402_service",
+        "listing_id": "d32381",
+        "source": "bazaar"
+      },
+      "signature": "hCY8QP11qtrzpDeT84h2vmH9de2FHlOLPNgRfbc7AvV8jzfx0HQfViHQ+yTJGQpdOLgAZ+QdvtWMDZC8DvayDw=="
+    },
+    "public_jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "My__5_f1gJ7Yp7bjzAEnQ-hCJmolQTKVGyTd7gJwH80"
+    }
   }
 ]

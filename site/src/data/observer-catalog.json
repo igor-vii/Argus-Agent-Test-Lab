@@ -1,5 +1,251 @@
 [
   {
+    "id": "0b6c89",
+    "url": "https://vibesprings.net/api/price/btc-usd",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-23",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 2,
+    "checks_total": 12,
+    "checks_failed": 2,
+    "checks_na": 8,
+    "checks_unknown": 0,
+    "checks_summary": "2 fail · 8 n/a · 2 pass",
+    "listing_id": "0b6c89",
+    "corrections": [],
+    "records": [
+      {
+        "seq": "0066",
+        "date": "2026-12-23",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0066-observer-check-of-vibesprings-net-api-price-btc-usd-2-12-spe.observation.json"
+      }
+    ],
+    "badge_url": "/badge/0b6c89.svg",
+    "badge_alt": "Argus-observed: 2 fail · 8 n/a · 2 pass · 0b6c89 (observed, not tested)"
+  },
+  {
+    "id": "0f2583",
+    "url": "https://api.financialdatasets.ai/prices",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-23",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 2,
+    "checks_total": 12,
+    "checks_failed": 2,
+    "checks_na": 8,
+    "checks_unknown": 0,
+    "checks_summary": "2 fail · 8 n/a · 2 pass",
+    "listing_id": "0f2583",
+    "corrections": [],
+    "records": [
+      {
+        "seq": "0067",
+        "date": "2026-12-23",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0067-observer-check-of-api-financialdatasets-ai-prices-2-12-spec-.observation.json"
+      }
+    ],
+    "badge_url": "/badge/0f2583.svg",
+    "badge_alt": "Argus-observed: 2 fail · 8 n/a · 2 pass · 0f2583 (observed, not tested)"
+  },
+  {
+    "id": "39722d",
+    "url": "https://signals.edge.report/v1/gas",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-23",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "39722d",
+    "corrections": [],
+    "records": [
+      {
+        "seq": "0068",
+        "date": "2026-12-23",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0068-observer-check-of-signals-edge-report-v1-gas-12-12-spec-chec.observation.json"
+      }
+    ],
+    "badge_url": "/badge/39722d.svg",
+    "badge_alt": "Argus-observed: 12 pass · 39722d (observed, not tested)"
+  },
+  {
+    "id": "632a31",
+    "url": "https://rubric-protocol.com/v1/x402/hedera-facts/exchange-rate",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-23",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 9,
+    "checks_total": 12,
+    "checks_failed": 1,
+    "checks_na": 0,
+    "checks_unknown": 2,
+    "checks_summary": "1 fail · 2 unknown · 9 pass",
+    "listing_id": "632a31",
+    "corrections": [],
+    "records": [
+      {
+        "seq": "0069",
+        "date": "2026-12-23",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0069-observer-check-of-rubric-protocol-com-v1-x402-hedera-facts-e.observation.json"
+      }
+    ],
+    "badge_url": "/badge/632a31.svg",
+    "badge_alt": "Argus-observed: 1 fail · 2 unknown · 9 pass · 632a31 (observed, not tested)"
+  },
+  {
+    "id": "9c035f",
+    "url": "https://onchainpulse.theaslangroupllc.com/api/facet/honeypot",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-23",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 8,
+    "checks_total": 12,
+    "checks_failed": 2,
+    "checks_na": 0,
+    "checks_unknown": 2,
+    "checks_summary": "2 fail · 2 unknown · 8 pass",
+    "listing_id": "9c035f",
+    "corrections": [],
+    "records": [
+      {
+        "seq": "0070",
+        "date": "2026-12-23",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0070-observer-check-of-onchainpulse-theaslangroupllc-com-api-face.observation.json"
+      }
+    ],
+    "badge_url": "/badge/9c035f.svg",
+    "badge_alt": "Argus-observed: 2 fail · 2 unknown · 8 pass · 9c035f (observed, not tested)"
+  },
+  {
+    "id": "cc361c",
+    "url": "https://ontarioprotocol.com/api/x402/base/gas",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-23",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "cc361c",
+    "corrections": [],
+    "records": [
+      {
+        "seq": "0071",
+        "date": "2026-12-23",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0071-observer-check-of-ontarioprotocol-com-api-x402-base-gas-12-1.observation.json"
+      }
+    ],
+    "badge_url": "/badge/cc361c.svg",
+    "badge_alt": "Argus-observed: 12 pass · cc361c (observed, not tested)"
+  },
+  {
+    "id": "d32381",
+    "url": "https://x402.botsmith.dev/x/search",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-23",
+    "days_checked": 1,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 2,
+    "checks_total": 12,
+    "checks_failed": 2,
+    "checks_na": 8,
+    "checks_unknown": 0,
+    "checks_summary": "2 fail · 8 n/a · 2 pass",
+    "listing_id": "d32381",
+    "corrections": [],
+    "records": [
+      {
+        "seq": "0072",
+        "date": "2026-12-23",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0072-observer-check-of-x402-botsmith-dev-x-search-2-12-spec-check.observation.json"
+      }
+    ],
+    "badge_url": "/badge/d32381.svg",
+    "badge_alt": "Argus-observed: 2 fail · 8 n/a · 2 pass · d32381 (observed, not tested)"
+  },
+  {
+    "id": "cdd6ba",
+    "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-23",
+    "days_checked": 0,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "UNKNOWN",
+    "checks_passed": null,
+    "checks_total": null,
+    "listing_id": "cdd6ba",
+    "records": [],
+    "badge_url": "/badge/cdd6ba.svg",
+    "badge_alt": "Argus-observed: unknown · cdd6ba (observed, not tested)"
+  },
+  {
+    "id": "e6009d",
+    "url": "https://api.crawlwitness.com/v1/can-use",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-23",
+    "days_checked": 0,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "UNKNOWN",
+    "checks_passed": null,
+    "checks_total": null,
+    "listing_id": "e6009d",
+    "records": [],
+    "badge_url": "/badge/e6009d.svg",
+    "badge_alt": "Argus-observed: unknown · e6009d (observed, not tested)"
+  },
+  {
     "id": "252433",
     "url": "https://api.bitrefill.com/x402/gift-cards/search",
     "kind": "x402_service",
@@ -1984,23 +2230,5 @@
     ],
     "badge_url": "/badge/f6d883.svg",
     "badge_alt": "Argus-observed: 12 pass · f6d883 (observed, not tested)"
-  },
-  {
-    "id": "cdd6ba",
-    "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 0,
-    "issues_days": 0,
-    "flagged_issues": false,
-    "last_result": "UNKNOWN",
-    "checks_passed": null,
-    "checks_total": null,
-    "listing_id": "cdd6ba",
-    "records": [],
-    "badge_url": "/badge/cdd6ba.svg",
-    "badge_alt": "Argus-observed: unknown · cdd6ba (observed, not tested)"
   }
 ]

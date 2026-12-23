@@ -1,0 +1,116 @@
+{
+  "seq": "0072",
+  "record_id": "argus-observer-0072",
+  "issued_at": "2026-12-23T09:18:23.861Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "4cd3dee9fe548dea88902b7e2b8ba6605a28c1b0dfad472c604519cfc83d88ae",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of x402.botsmith.dev/x/search — 2/12 spec checks (deviations: version_v2, accepts_present)",
+  "summary": "Passive unpaid GET under CHECK-SPEC v2: 2/12 checks pass; deterministic deviations: version_v2, accepts_present. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-23T09:18:02.781Z",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 2,
+    "sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": false,
+      "status": "fail",
+      "detail": "x402Version=undefined — must be 2"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": false,
+      "status": "fail",
+      "detail": "0 accept entries — accepts[] must be a non-empty array of objects"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": false,
+      "status": "not_applicable",
+      "detail": "accepts[] absent/empty — nothing to judge"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": false,
+      "status": "not_applicable",
+      "detail": "accepts[] absent/empty — nothing to judge"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": false,
+      "status": "not_applicable",
+      "detail": "accepts[] absent/empty — nothing to judge"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": false,
+      "status": "not_applicable",
+      "detail": "accepts[] absent/empty — nothing to judge"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": false,
+      "status": "not_applicable",
+      "detail": "accepts[] absent/empty — nothing to judge"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": false,
+      "status": "not_applicable",
+      "detail": "accepts[] absent/empty — nothing to judge"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": false,
+      "status": "not_applicable",
+      "detail": "accepts[] absent/empty — nothing to judge"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 (if present)",
+      "pass": false,
+      "status": "not_applicable",
+      "detail": "accepts[] absent/empty — nothing to compare /info against"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {},
+  "error": null,
+  "evidence": [],
+  "result": "CONCLUSIVE_ISSUES",
+  "subject": {
+    "url": "https://x402.botsmith.dev/x/search",
+    "url_normalized": "https://x402.botsmith.dev/x/search",
+    "kind": "x402_service",
+    "listing_id": "d32381",
+    "source": "bazaar"
+  },
+  "signature": "hCY8QP11qtrzpDeT84h2vmH9de2FHlOLPNgRfbc7AvV8jzfx0HQfViHQ+yTJGQpdOLgAZ+QdvtWMDZC8DvayDw=="
+}
