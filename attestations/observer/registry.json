@@ -493,10 +493,10 @@
       "first_seen_at": 1797859752483,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1798017474242,
+      "last_checked_at": 1798104890922,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798103874242
+      "next_check_at": 1798191290922
     },
     "https://api.kadec0.xyz/v1/token-price": {
       "id": "cb803a",
@@ -716,10 +716,10 @@
       "first_seen_at": 1797932363790,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1797932363790,
+      "last_checked_at": 1798104890922,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798018763790
+      "next_check_at": 1798191290922
     },
     "https://pro-api.coingecko.com/api/v3/x402/onchain/simple/networks/:network/token_price/:addresses": {
       "id": "7e03ae",
@@ -729,10 +729,10 @@
       "first_seen_at": 1797932363790,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1797932363790,
+      "last_checked_at": 1798104890922,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798018763790
+      "next_check_at": 1798191290922
     },
     "https://api.kadec0.xyz/v1/domain-info": {
       "id": "7ac8b4",
@@ -1288,10 +1288,10 @@
       "first_seen_at": 1798017474242,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1798017474242,
+      "last_checked_at": 1798104890922,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798103874242
+      "next_check_at": 1798191290922
     },
     "https://vibesprings.net/api/price/btc-usd": {
       "id": "0b6c89",
@@ -1399,5 +1399,5 @@
       "next_check_at": 1798622303382
     }
   },
-  "updated_at": "2026-12-23T09:18:23.480Z"
+  "updated_at": "2026-12-24T09:34:51.995Z"
 }
