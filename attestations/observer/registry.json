@@ -493,10 +493,10 @@
       "first_seen_at": 1797859752483,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1798104890922,
+      "last_checked_at": 1798191507524,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798191290922
+      "next_check_at": 1798277907524
     },
     "https://api.kadec0.xyz/v1/token-price": {
       "id": "cb803a",
@@ -716,10 +716,10 @@
       "first_seen_at": 1797932363790,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1798104890922,
+      "last_checked_at": 1798191507524,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798191290922
+      "next_check_at": 1798277907524
     },
     "https://pro-api.coingecko.com/api/v3/x402/onchain/simple/networks/:network/token_price/:addresses": {
       "id": "7e03ae",
@@ -729,10 +729,10 @@
       "first_seen_at": 1797932363790,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1798104890922,
+      "last_checked_at": 1798191507524,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798191290922
+      "next_check_at": 1798277907524
     },
     "https://api.kadec0.xyz/v1/domain-info": {
       "id": "7ac8b4",
@@ -1288,10 +1288,10 @@
       "first_seen_at": 1798017474242,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1798104890922,
+      "last_checked_at": 1798191507524,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798191290922
+      "next_check_at": 1798277907524
     },
     "https://vibesprings.net/api/price/btc-usd": {
       "id": "0b6c89",
@@ -1397,7 +1397,33 @@
       "checks_passed": 12,
       "checks_total": 12,
       "next_check_at": 1798622303382
+    },
+    "https://gas.apitoll.cloud/v1/base/gas": {
+      "id": "5daa8d",
+      "url": "https://gas.apitoll.cloud/v1/base/gas",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798191507524,
+      "consecutive_failures": 0,
+      "check_dates": {},
+      "last_checked_at": 1798191528082,
+      "last_result": "UNKNOWN",
+      "error_detail": "timeout after 10000ms",
+      "next_check_at": 1798277928082
+    },
+    "https://blockrun.ai/api/v1/pm/polymarket/markets": {
+      "id": "8a972c",
+      "url": "https://blockrun.ai/api/v1/pm/polymarket/markets",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798191507524,
+      "consecutive_failures": 0,
+      "check_dates": {},
+      "last_checked_at": 1798191507524,
+      "last_result": "UNKNOWN",
+      "error_detail": "robots.txt disallow",
+      "next_check_at": 1798277907524
     }
   },
-  "updated_at": "2026-12-24T09:34:51.995Z"
+  "updated_at": "2026-12-25T09:38:49.051Z"
 }
