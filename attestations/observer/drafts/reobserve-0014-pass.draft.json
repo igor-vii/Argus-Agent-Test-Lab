@@ -1,0 +1,213 @@
+{
+  "spec_version": 3,
+  "title": "Re-observation of keyring-agent.blockchhub.link/api/send-token — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0014)",
+  "subject": {
+    "url": "https://keyring-agent.blockchhub.link/api/send-token",
+    "url_normalized": "https://keyring-agent.blockchhub.link/api/send-token",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
+  "summary": "Re-observation of the endpoint first recorded in #0014 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:50:18.496Z",
+  "result": "CONCLUSIVE_PASS",
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 payTo value well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "50000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "3600s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": true,
+      "status": "pass",
+      "detail": "1/1 EIP-155 entries carry EIP-712 domain (0 non-EVM out of scope)"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://keyring-agent.blockchhub.link/api/send-token",
+      "description": "Pay the send-token execution fee (ERC-20 transfer)",
+      "mimeType": ""
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "50000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x17cd53C04D707eF0Dd615EF56c633f02915a7905",
+        "maxTimeoutSeconds": 3600,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "eip2612GasSponsoring": {},
+      "erc20ApprovalGasSponsoring": {},
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "queryParams": {},
+            "method": "GET"
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "status": "ok"
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok"
+                      ],
+                      "description": "ok once the execution fee is settled"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "challenge_source": "header",
+  "error": null,
+  "evidence": [],
+  "supersedes": [
+    {
+      "seq": "0014",
+      "record_sha256": "0c529a25e8584f0d5e690030d04424bf675c9422be6ba071ffc9c65e092a61df"
+    }
+  ]
+}

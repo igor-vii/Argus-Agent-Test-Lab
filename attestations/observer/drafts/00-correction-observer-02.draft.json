@@ -1,0 +1,202 @@
+{
+  "type": "correction",
+  "spec_version": 3,
+  "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+  "summary": "CHECK-SPEC v1/v2 resolved the x402 payment challenge from the 402 response body only. x402 v2 transports the challenge object (x402Version, accepts[], …) in the base64-encoded JSON PAYMENT-REQUIRED response header; a server may legitimately return an empty ({}) or hint-only body (e.g. {\"message\":\"See the PAYMENT-REQUIRED header for the payment terms.\"}). The rig scored those responses against the body, so 21 signed records across 13 hosts report deterministic deviations (commonly 2/12, 4/12, 7/12 or 9/12) that do not exist on the wire: version_v2 and accepts_present failed on empty/hint bodies; on v1-style bodies network_caip2 and amount_atomic failed against legacy body terms while the authoritative header carried a clean v2 challenge. Confirmed on 2026-12-25 by one passive GET per host and re-running the v3 header-aware resolver: 19 of the 21 affected records now pass 12/12 under CHECK-SPEC v3; record #0067 (api.financialdatasets.ai/prices) now passes 11/12 with a single re-confirmed domain_extra deviation on an EVM accept entry whose extra carries only assetTransferMethod=permit2 (no EIP-712 name/version) — its version_v2/accepts_present body verdicts are superseded, the domain_extra deviation stands; records not listed here were either already rig-corrected by CORRECTION-OBSERVER-01 (v1 family scoping / applicability), or their remaining deviations were re-confirmed under the header challenge (#0031 hyperextend: hyperliquid:mainnet is not valid CAIP-2 and amount 0.002 is not an atomic integer string; #0070 onchainpulse: amount 0.005 on xrpl:0 and maxTimeoutSeconds 604900 out of range) and stand unchanged. CHECK-SPEC v3 reads PAYMENT-REQUIRED when present (authoritative, standard or URL-safe base64, padding optional) and falls back to the body only when the header is absent; a present-but-undecodable header is fail-closed as UNKNOWN (no draft, no record, no email). v1/v2 records remain byte-for-byte intact; superseded checks come from the re-observations under CHECK-SPEC v3 that reference each affected record by hash (supersedes).",
+  "corrects": {
+    "spec_id": "argus-observer-check-spec",
+    "spec_version": 2,
+    "spec_sha256": "831f9ab5118367a79e790c8c5cdd25690a75b0cb03d8f5e3ea21d55fca87afdd"
+  },
+  "defects": [
+    {
+      "check": "version_v2,accepts_present",
+      "scope_error": "challenge resolution read the 402 body only; an empty {} or hint-only body on a server whose PAYMENT-REQUIRED header carries a valid x402 v2 challenge was reported as two deterministic deviations",
+      "families": []
+    },
+    {
+      "check": "network_caip2,amount_atomic",
+      "scope_error": "v1-style body terms (not the authoritative PAYMENT-REQUIRED header challenge) were judged; legacy body namespaces and decimal amounts no longer present in the header challenge were reported as deterministic deviations",
+      "families": []
+    }
+  ],
+  "affected_records": [
+    {
+      "seq": "0002",
+      "record_sha256": "0c9d72baf8aaa5436f9f67bf002b9d5d850255afa63c742b2a3fe541253a6405",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0005",
+      "record_sha256": "c44d5f637d9aab1260afb88ec7b309babd86c905d9d9230cd47af6b23fcdad29",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0006",
+      "record_sha256": "54d567838af1b33d3125df20b5eda9f3d8cf4172db60ff74e11ea2068110142c",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0007",
+      "record_sha256": "7fd28c31b312f6d8fcbd8ada8c3bc8a2fe104b24b8275b62d22ad81b45bb90a5",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0009",
+      "record_sha256": "d1d9df0466c99e686e3012ea340ac1d5c8b048350fcf3559abb3729e3736ed2c",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0013",
+      "record_sha256": "81615230d9b094733b8d80a103197337d1c72d7b5e29c794170f7bc7035cf76b",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0014",
+      "record_sha256": "0c529a25e8584f0d5e690030d04424bf675c9422be6ba071ffc9c65e092a61df",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0020",
+      "record_sha256": "785269e36301c517ba97b82fcc00cb56f808d522ce1dd9f6dff24eee30d2ab48",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0021",
+      "record_sha256": "121f925ec472b4cc5c9241344548106a0aaf18b8ac1ca3dfb22273fea1a7c5a0",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0023",
+      "record_sha256": "6526b4f3bd697ddbe840d6f2a5ed37401552400540b8f70067a375d09397dffc",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0040",
+      "record_sha256": "775ef82d0cb88ee146a88f24852b56680a162639a358bbf34417e2d6b7fb17b7",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0043",
+      "record_sha256": "b924dcd48364799a3c916471323fb7d63d3169aa531f3dceb3c3a9d0ce13a017",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0044",
+      "record_sha256": "4689357691c6699f3b1772e0cfc12b49ccda37d1bd2b2ffbe90b1d2e4ca600ae",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0017",
+      "record_sha256": "9176970764fff2827fe0b80592305d57619d46b491eced019189a705c81a6a94",
+      "checks": [
+        "version_v2",
+        "network_caip2"
+      ]
+    },
+    {
+      "seq": "0035",
+      "record_sha256": "75504118363368b9eaa30a03b69431a69ca5b5e9905c868652e8ae8c9017f80f",
+      "checks": [
+        "version_v2",
+        "network_caip2",
+        "amount_atomic"
+      ]
+    },
+    {
+      "seq": "0038",
+      "record_sha256": "b8a4d7a0431c30785dcff3c217ce582e2ac029bf8942dc20dced292e5446ceb6",
+      "checks": [
+        "version_v2",
+        "network_caip2",
+        "amount_atomic"
+      ]
+    },
+    {
+      "seq": "0054",
+      "record_sha256": "6078405a8aaf32663e123bdaa34ba1575bea76667b88f4862c1da6e0a47a951c",
+      "checks": [
+        "version_v2",
+        "network_caip2",
+        "amount_atomic"
+      ]
+    },
+    {
+      "seq": "0061",
+      "record_sha256": "08ae42dc424e708ad431e43d17002eb304bb3716deb04f838791e34eb7a246d8",
+      "checks": [
+        "version_v2",
+        "network_caip2"
+      ]
+    },
+    {
+      "seq": "0066",
+      "record_sha256": "04f375cb51dc723e89a0e378244a9f61830c1eaf7949496862440f6cdb8aa640",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0067",
+      "record_sha256": "a794d7e2d9c8f63f6f8996da6d31a73e14e789dc06989a724ad4e61ebda6d397",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    },
+    {
+      "seq": "0072",
+      "record_sha256": "7af3506ba33bbae49b2915e7a04b7ce5df61761a102a6b3a8088631f5dec3de7",
+      "checks": [
+        "version_v2",
+        "accepts_present"
+      ]
+    }
+  ],
+  "attribution": "rig defect — Argus observer checker under CHECK-SPEC v1/v2 (body-only challenge transport). The superseded verdicts are artifacts of reading the wrong transport, not findings about the affected services. Checks superseded earlier by CORRECTION-OBSERVER-01 (v1 family scoping and applicability) stay attributed to that correction and are not re-listed here. Non-superseded failed checks (including #0067 domain_extra, #0031 network_caip2/amount_atomic and #0070 amount_atomic/timeout_declared, re-confirmed under v3) stand unchanged; corrected verdicts come from re-observations under CHECK-SPEC v3, not from this record.",
+  "supersedes_spec": {
+    "version": 3,
+    "sha256": "7258a1899881cf21fabe2e0039e95aa9679d708cbd71e78a6a0303585cfdc9fc"
+  },
+  "boundary": "Correction of observation transport only. No claim about service safety, settlement correctness, or production readiness. v1/v2 records are preserved byte-for-byte; the site catalog stops counting superseded checks toward the 3-day public flagging ladder by deriving that from this signed record, not by mutating anything."
+}

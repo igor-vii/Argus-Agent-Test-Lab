@@ -3,8 +3,9 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const REPO_ROOT = path.resolve(new URL('../../', import.meta.url).pathname);
+export const REPO_ROOT = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
 export const REGISTRY_DIR = path.join(REPO_ROOT, 'attestations');
 export const RECORDS_DIR = path.join(REGISTRY_DIR, 'records');
 // Current signing key id (what new records are signed with).

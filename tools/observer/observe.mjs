@@ -3,8 +3,11 @@
 //
 // WHAT THIS IS: an observer that sends an UNPAID GET to a public endpoint,
 // records the 402 response, and runs the 12 checks fixed in
-// attestations/observer/CHECK-SPEC-v2.json (family-scoped, status-model; v1
-// records stand under v1 — see the signed correction in the observer chain).
+// attestations/observer/CHECK-SPEC-v3.json (family-scoped, status-model,
+// header-aware; v1/v2 records stand under their own versions — see the signed
+// corrections in the observer chain). v3 resolves the payment challenge from
+// the PAYMENT-REQUIRED response header when present (x402 v2 header
+// transport), falling back to the 402 body only when the header is absent.
 // Signed records from these drafts say exactly one thing: "we observed this
 // public response at this time".
 //
@@ -57,10 +60,10 @@ const UA = 'ArgusObserver/1.0 (+https://argus-lab.tech/bot)';
 const OBSERVER_DIR = path.join(REPO_ROOT, 'attestations/observer');
 const STATE_FILE = path.join(OBSERVER_DIR, 'registry.json');
 const DRAFTS_DIR = path.join(OBSERVER_DIR, 'drafts');
-const SPEC_FILE = checkSpecPath(2);
+const SPEC_FILE = checkSpecPath(3);
 
 const spec = JSON.parse(fs.readFileSync(SPEC_FILE, 'utf8'));
-if (spec.version !== 2) throw new Error(`expected CHECK-SPEC v2, got v${spec.version}`);
+if (spec.version !== 3) throw new Error(`expected CHECK-SPEC v3, got v${spec.version}`);
 
 // ─── pre-registration invariant: implemented checks === spec checks ──────────
 export const CHECK_IDS = [
@@ -69,7 +72,7 @@ export const CHECK_IDS = [
   'timeout_declared', 'domain_extra', 'info_consistency',
 ];
 if (JSON.stringify(spec.checks.map((c) => c.id)) !== JSON.stringify(CHECK_IDS)) {
-  throw new Error('implemented checks diverge from CHECK-SPEC-v1 — refusing to run (pre-registration violated)');
+  throw new Error('implemented checks diverge from CHECK-SPEC-v3 — refusing to run (pre-registration violated)');
 }
 const TITLES = Object.fromEntries(spec.checks.map((c) => [c.id, c.title]));
 
@@ -194,32 +197,101 @@ export function checkAccepts(accepts) {
   return out;
 }
 
+// ─── challenge transport (CHECK-SPEC v3) ─────────────────────────────────────
+// x402 v2 transports the payment challenge in the base64-encoded JSON
+// PAYMENT-REQUIRED response header. The header is authoritative when present;
+// the 402 body is read only when the header is absent. A present-but-invalid
+// header is fail-closed: the observation becomes UNKNOWN, with no body fallback.
+const BASE64_RE = /^[A-Za-z0-9+/_-]+={0,2}$/;
+const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+/**
+ * Decode a PAYMENT-REQUIRED header value. Accepts standard or URL-safe base64,
+ * padding optional. Returns {present:false} | {present:true, ok:false, error}
+ * | {present:true, ok:true, value}.
+ */
+export function decodePaymentRequiredHeader(raw) {
+  if (raw === null || raw === undefined) return { present: false };
+  const s = String(raw).trim();
+  if (!s) return { present: true, ok: false, error: 'empty PAYMENT-REQUIRED header' };
+  if (!BASE64_RE.test(s)) return { present: true, ok: false, error: 'not base64 text' };
+  const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+  let text;
+  try {
+    text = Buffer.from(padded, 'base64').toString('utf8').replace(/^\uFEFF/, '').trim();
+  } catch {
+    return { present: true, ok: false, error: 'base64 decode failed' };
+  }
+  let value;
+  try { value = JSON.parse(text); } catch { return { present: true, ok: false, error: 'decoded bytes are not JSON' }; }
+  if (!isPlainObject(value)) return { present: true, ok: false, error: 'decoded JSON is not an object' };
+  return { present: true, ok: true, value };
+}
+
+/**
+ * Resolve the effective payment challenge from one HTTP response.
+ * Returns { status: 'none' | 'ok' | 'malformed_header', challenge, source,
+ * body402, error? }. On 402: PAYMENT-REQUIRED header when present (must decode
+ * to a JSON object — otherwise malformed_header, fail-closed), else the parsed
+ * JSON object body.
+ */
+export function resolveChallenge({ httpStatus, bodyText, headerRaw }) {
+  if (httpStatus !== 402) return { status: 'none', challenge: null, source: null, body402: null };
+  const hdr = decodePaymentRequiredHeader(headerRaw);
+  if (hdr.present && !hdr.ok) {
+    return { status: 'malformed_header', challenge: null, source: null, body402: null, error: `malformed PAYMENT-REQUIRED header: ${hdr.error}` };
+  }
+  if (hdr.present && hdr.ok) {
+    return { status: 'ok', challenge: hdr.value, source: 'header', body402: null };
+  }
+  let body402 = null;
+  try {
+    const parsed = JSON.parse(bodyText ?? '');
+    if (isPlainObject(parsed)) body402 = parsed;
+  } catch { body402 = null; }
+  if (body402) return { status: 'ok', challenge: body402, source: 'body', body402 };
+  return { status: 'none', challenge: null, source: null, body402: null };
+}
+
 /**
  * Full check set for one conclusive HTTP observation.
- * httpStatus: number | null; body402: parsed JSON | null; infoBody: parsed JSON | null | undefined (undefined = /info not fetched).
- * Every check item carries {id, title, pass, status, detail} (CHECK-SPEC v2 status model).
+ * httpStatus: number | null; body402: parsed 402 body JSON | null;
+ * headerChallenge: decoded PAYMENT-REQUIRED challenge object | null | undefined
+ * (when present it is authoritative over body402, per CHECK-SPEC v3);
+ * infoBody: parsed JSON | null | undefined (undefined = /info not fetched).
+ * Every check item carries {id, title, pass, status, detail} (CHECK-SPEC v2/v3 status model).
  */
-export function computeChecks({ httpStatus, body402, infoBody }) {
+export function computeChecks({ httpStatus, body402, headerChallenge, infoBody }) {
   const c = [];
   const add = (id, res) => c.push({ id, title: TITLES[id], pass: res.pass, status: res.status, detail: String(res.detail).slice(0, 300) });
   add('reachable', mk(httpStatus !== null ? 'pass' : 'fail', httpStatus === null ? 'no HTTP response (UNKNOWN)' : `HTTP ${httpStatus}`));
   const is402 = httpStatus === 402;
   add('returns_402', is402 ? mk('pass', '402 Payment Required observed') : mk('fail', `HTTP ${httpStatus} without payment (indexed as paywalled)`));
-  const ok402 = is402 && body402 && typeof body402 === 'object' && !Array.isArray(body402);
+  const fromHeader = headerChallenge !== undefined && headerChallenge !== null;
+  const challenge = fromHeader ? headerChallenge : body402;
+  const ok402 = is402 && isPlainObject(challenge);
   if (!ok402) {
-    // body-level checks presuppose a parsable 402 object; on a non-402
-    // response they judge nothing. A bare 402 without a parsable body keeps
-    // exactly two deterministic deviations: version_v2 and accepts_present.
-    const bodyNa = is402 ? mk('fail', '402 without parsable JSON object body') : NA(`HTTP ${httpStatus} — no 402 body to judge`);
-    const entryNa = NA(is402 ? 'no parsable 402 body — nothing to judge' : `HTTP ${httpStatus} — no 402 body to judge`);
+    // challenge-level checks presuppose a parsable 402 challenge object; on a
+    // non-402 response they judge nothing. A bare 402 without a parsable
+    // challenge keeps exactly two deterministic deviations: version_v2 and
+    // accepts_present.
+    const chNa = is402
+      ? (fromHeader
+          ? '402 with PAYMENT-REQUIRED header that is not a JSON object'
+          : '402 without parsable JSON object body (and no PAYMENT-REQUIRED header)')
+      : null;
+    const bodyNa = is402 ? mk('fail', chNa) : NA(`HTTP ${httpStatus} — no 402 challenge to judge`);
+    const entryNa = NA(is402 ? 'no parsable 402 challenge — nothing to judge' : `HTTP ${httpStatus} — no 402 challenge to judge`);
     add('version_v2', bodyNa);
     add('accepts_present', bodyNa);
     for (const id of ['scheme_declared', 'network_caip2', 'asset_checksum', 'payto_valid', 'amount_atomic', 'timeout_declared', 'domain_extra']) add(id, entryNa);
-    add('info_consistency', NA(is402 ? 'no parsable 402 body to compare /info against' : `HTTP ${httpStatus} — no 402 body to judge`));
+    add('info_consistency', NA(is402 ? 'no parsable 402 challenge to compare /info against' : `HTTP ${httpStatus} — no 402 challenge to judge`));
     return c;
   }
-  add('version_v2', body402.x402Version === 2 ? mk('pass', `x402Version=${JSON.stringify(body402.x402Version)}`) : mk('fail', `x402Version=${JSON.stringify(body402.x402Version)} — must be 2`));
-  const sub = checkAccepts(body402.accepts);
+  const src = fromHeader ? 'PAYMENT-REQUIRED header' : '402 body';
+  add('version_v2', challenge.x402Version === 2 ? mk('pass', `x402Version=${JSON.stringify(challenge.x402Version)} (${src})`) : mk('fail', `x402Version=${JSON.stringify(challenge.x402Version)} — must be 2 (${src})`));
+  const sub = checkAccepts(challenge.accepts);
   for (const id of ['accepts_present', 'scheme_declared', 'network_caip2', 'asset_checksum', 'payto_valid', 'amount_atomic', 'timeout_declared', 'domain_extra']) add(id, sub[id]);
   const acceptsPresent = sub.accepts_present.status === 'pass';
   if (!acceptsPresent) {
@@ -229,9 +301,9 @@ export function computeChecks({ httpStatus, body402, infoBody }) {
   } else if (infoBody === null) {
     add('info_consistency', mk('pass', 'no /info endpoint (absence is not a defect)'));
   } else {
-    const acc = body402.accepts;
-    const consistent = infoBody && infoBody.x402Version === body402.x402Version && Array.isArray(infoBody.accepts) && infoBody.accepts.length === acc.length && (acc?.[0]?.payTo ?? null) === (infoBody.accepts?.[0]?.payTo ?? undefined);
-    add('info_consistency', consistent ? mk('pass', '/info consistent with 402 body') : mk('fail', '/info disagrees with the 402 body (version, accepts length or payTo)'));
+    const acc = challenge.accepts;
+    const consistent = infoBody && infoBody.x402Version === challenge.x402Version && Array.isArray(infoBody.accepts) && infoBody.accepts.length === acc.length && (acc?.[0]?.payTo ?? null) === (infoBody.accepts?.[0]?.payTo ?? undefined);
+    add('info_consistency', consistent ? mk('pass', `/info consistent with the 402 challenge (${src})`) : mk('fail', `/info disagrees with the 402 challenge (${src}; version, accepts length or payTo)`));
   }
   return c;
 }
@@ -265,7 +337,7 @@ async function politeFetch(url, { accept = 'application/json' } = {}) {
       redirect: 'follow',
       signal: AbortSignal.timeout(LIMITS.REQUEST_TIMEOUT_MS),
     });
-    return { status: res.status, text: await res.text().catch(() => '') };
+    return { status: res.status, text: await res.text().catch(() => ''), paymentRequired: res.headers.get('payment-required') };
   } catch (err) {
     return { status: null, error: err?.name === 'TimeoutError' ? `timeout after ${LIMITS.REQUEST_TIMEOUT_MS}ms` : String(err?.message ?? err).slice(0, 200) };
   }
@@ -352,18 +424,22 @@ function observeOnce(url) {
   return politeFetch(url); // THE only request against the target (passive GET)
 }
 
-/** Observe one target; returns { result, checks, httpStatus, raw, error }. */
+/** Observe one target; returns { result, checks, httpStatus, raw, challengeSource, error }. */
 export async function observeTarget(url) {
   const main = await observeOnce(url);
   if (classify(main) === 'UNKNOWN') {
-    return { result: 'UNKNOWN', checks: [], httpStatus: null, raw: null, error: main.error ?? `HTTP ${main.status}` };
+    return { result: 'UNKNOWN', checks: [], httpStatus: null, raw: null, challengeSource: null, error: main.error ?? `HTTP ${main.status}` };
   }
-  let body402 = null;
-  if (main.status === 402) {
-    try { body402 = JSON.parse(main.text); } catch { body402 = null; }
+  const resolved = resolveChallenge({ httpStatus: main.status, bodyText: main.text, headerRaw: main.paymentRequired });
+  if (resolved.status === 'malformed_header') {
+    // CHECK-SPEC v3 fail-closed: an authoritative header that cannot be decoded
+    // is an UNKNOWN observation — no draft, no record, no email.
+    return { result: 'UNKNOWN', checks: [], httpStatus: main.status, raw: null, challengeSource: null, error: `${resolved.error} (fail-closed — no draft)` };
   }
-  let infoBody; // undefined = not fetched (only fetched when we have a 402 body)
-  if (body402 && typeof body402 === 'object') {
+  const challenge = resolved.challenge;
+  const body402 = resolved.body402;
+  let infoBody; // undefined = not fetched (only fetched when we have a parsable challenge)
+  if (challenge && typeof challenge === 'object') {
     const origin = new URL(url).origin;
     const dis = await robotsDisallows(origin);
     if (!dis.some((p) => '/info'.startsWith(p) || p === '/' )) {
@@ -377,13 +453,19 @@ export async function observeTarget(url) {
       infoBody = null; // robots disallows /info — respect it, absence is not a defect
     }
   }
-  const checks = computeChecks({ httpStatus: main.status, body402, infoBody });
+  const checks = computeChecks({
+    httpStatus: main.status,
+    body402,
+    headerChallenge: resolved.source === 'header' ? challenge : undefined,
+    infoBody,
+  });
   const hasFail = checks.some((c) => c.status === 'fail');
   return {
     result: hasFail ? 'CONCLUSIVE_ISSUES' : 'CONCLUSIVE_PASS',
     checks,
     httpStatus: main.status,
-    raw: main.status === 402 && body402 ? body402 : null,
+    raw: main.status === 402 && challenge ? challenge : null,
+    challengeSource: main.status === 402 ? (resolved.source ?? null) : null,
     error: null,
   };
 }
@@ -494,6 +576,7 @@ async function crawl() {
       checks: obs.checks,
       http_status: obs.httpStatus,
       raw_402: obs.raw,
+      challenge_source: obs.challengeSource ?? null,
       error: null,
       evidence: [],
     };
@@ -565,6 +648,34 @@ function selftest() {
   c = computeChecks({ httpStatus: 402, body402: good, infoBody: null });
   A(c.find((x) => x.id === 'info_consistency').status === 'pass', 'absent /info → passes (absence is not a defect)');
 
+  // v3: PAYMENT-REQUIRED header transport — header is authoritative when present
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64');
+  const b64url = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  let r = resolveChallenge({ httpStatus: 402, bodyText: '{}', headerRaw: b64(good) });
+  A(r.status === 'ok' && r.source === 'header', 'valid PAYMENT-REQUIRED header → resolved from header');
+  c = computeChecks({ httpStatus: 402, body402: {}, headerChallenge: r.challenge, infoBody: null });
+  A(c.every((x) => x.status === 'pass'), 'v3: empty 402 body {} + valid header → 12/12 pass');
+  r = resolveChallenge({ httpStatus: 402, bodyText: '{"message":"See the PAYMENT-REQUIRED header"}', headerRaw: b64url(good) });
+  A(r.status === 'ok' && r.source === 'header', 'unpadded base64url header decodes');
+  r = resolveChallenge({ httpStatus: 402, bodyText: JSON.stringify(good), headerRaw: 'not-base64!!' });
+  A(r.status === 'malformed_header' && r.challenge === null, 'malformed header + valid body → malformed_header (fail-closed, no body fallback, no PASS)');
+  r = resolveChallenge({ httpStatus: 402, bodyText: JSON.stringify(good), headerRaw: Buffer.from('{"x":').toString('base64') });
+  A(r.status === 'malformed_header', 'header base64 of truncated JSON → malformed_header');
+  r = resolveChallenge({ httpStatus: 402, bodyText: JSON.stringify(good), headerRaw: Buffer.from('[1,2]').toString('base64') });
+  A(r.status === 'malformed_header', 'header base64 of non-object JSON → malformed_header');
+  r = resolveChallenge({ httpStatus: 402, bodyText: JSON.stringify(good), headerRaw: null });
+  A(r.status === 'ok' && r.source === 'body', 'no header + valid body → body transport (v1/v2 behaviour preserved)');
+  const headerWins = { x402Version: 2, accepts: [{ ...good.accepts[0], amount: '1' }] };
+  c = computeChecks({ httpStatus: 402, body402: { ...good, accepts: [{ ...good.accepts[0], amount: '50.00' }] }, headerChallenge: headerWins, infoBody: null });
+  A(c.every((x) => x.status === 'pass'), 'valid header is authoritative over a different body');
+  const badHeader = { x402Version: 2, accepts: [{ ...good.accepts[0], extra: undefined }] };
+  c = computeChecks({ httpStatus: 402, body402: good, headerChallenge: badHeader, infoBody: null });
+  A(c.find((x) => x.id === 'domain_extra').status === 'fail', 'header challenge is judged (header defect fails even when body is clean)');
+  c = computeChecks({ httpStatus: 402, body402: {}, headerChallenge: good, infoBody: { x402Version: 2, accepts: [{ ...good.accepts[0], payTo: '0x000000000000000000000000000000000000dead' }] } });
+  A(c.find((x) => x.id === 'info_consistency').status === 'fail', '/info compared against header challenge');
+  c = computeChecks({ httpStatus: 402, body402: {}, headerChallenge: good, infoBody: null });
+  A(c.find((x) => x.id === 'info_consistency').status === 'pass', 'header challenge + absent /info → passes (absence is not a defect)');
+
   // 3. UNKNOWN ≠ FAILURE — the core honesty boundary
   A(classify({ httpStatus: null, error: 'timeout after 10000ms' }) === 'UNKNOWN', 'timeout → UNKNOWN');
   A(classify({ httpStatus: 503 }) === 'UNKNOWN', '5xx → UNKNOWN');
@@ -574,7 +685,7 @@ function selftest() {
   // 4. mechanical boundary: implementation code (comments and the selftest's
   //    own fixture list excluded) must contain no signing/payment machinery,
   //    and the import surface must be fs/path/lib only
-  const src = fs.readFileSync(new URL(import.meta.url).pathname, 'utf8');
+  const src = fs.readFileSync(new URL(import.meta.url), 'utf8');
   const codeOnly = src
     .replace(/^[\t ]*\/\/.*$/gm, '') // strip line comments
     .replace(/function selftest[\s\S]*$/, ''); // strip the selftest fixture list
@@ -585,7 +696,7 @@ function selftest() {
   A(importLines.length === 3 && importLines.every((l) => !/privkey|signPayload|engine|payment/i.test(l)), `import surface is fs/path/lib only (${importLines.length} imports)`);
 
   // 5. spec pin is computable and stable
-  A(sha256Hex(fs.readFileSync(SPEC_FILE)).length === 64, 'CHECK-SPEC-v2 hash computable');
+  A(sha256Hex(fs.readFileSync(SPEC_FILE)).length === 64, 'CHECK-SPEC-v3 hash computable');
 
   console.log('SELFTEST OK');
 }

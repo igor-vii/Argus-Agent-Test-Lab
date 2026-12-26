@@ -1,0 +1,314 @@
+{
+  "spec_version": 3,
+  "title": "Re-observation of api.mrscraper.com/v1/cdp/web-search — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0005)",
+  "subject": {
+    "url": "https://api.mrscraper.com/v1/cdp/web-search",
+    "url_normalized": "https://api.mrscraper.com/v1/cdp/web-search",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
+  "summary": "Re-observation of the endpoint first recorded in #0005 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:49:59.905Z",
+  "result": "CONCLUSIVE_PASS",
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 payTo value well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "1000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "420s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": true,
+      "status": "pass",
+      "detail": "1/1 EIP-155 entries carry EIP-712 domain (0 non-EVM out of scope)"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://api.mrscraper.com/v1/cdp/web-search",
+      "description": "Search the web and return titles, URLs, descriptions, and sources. Errors are never charged: 400 invalid input, 502 search failed, 504 timed out.",
+      "mimeType": "application/json",
+      "serviceName": "MrScraper",
+      "tags": [
+        "search",
+        "web-search",
+        "internet-search",
+        "search-api",
+        "web-research"
+      ],
+      "iconUrl": "https://mrscraper.com/apple-touch-icon.png"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x7697D53c3B8aFa641794Ac4Cb56Ed375798a0502",
+        "maxTimeoutSeconds": 420,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "queryParams": {
+              "query": "mrscraper",
+              "country": "us",
+              "numResults": 10
+            },
+            "method": "GET"
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "success": true,
+              "message": "Search completed",
+              "data": [
+                {
+                  "rank": 1,
+                  "title": "MrScrapper Review 2026: Features, Pricing & Alternatives",
+                  "url": "https://futuretoolai.com/tool/mrscrapper",
+                  "description": "Oct 23, 2026 — MrScrapper is an advanced artificial intelligence application specifically engineered to excel in Web Scraping. Automate data entry, extract ...Read more",
+                  "source": "futuretoolai.com"
+                },
+                {
+                  "rank": 2,
+                  "title": "Show HN: MrScraper – A visual web-scraping tool",
+                  "url": "https://www.reddit.com/r/hackernews/comments/10yspfr/show_hn_mrscraper_a_visual_webscraping_tool/",
+                  "description": "Feb 10, 2023 — Web scraping API with built-in proxies, headless browsers, and AI. Extract data from any website at scale—fast, reliable, and hassle-free.",
+                  "source": "Reddit"
+                },
+                {
+                  "rank": 3,
+                  "title": "mscraper",
+                  "url": "https://apify.com/mscraper",
+                  "description": "TipRanks News Scraper is a specialized web scraping tool designed to provide valuable real-time data on stock prices, market trends, and financial metrics from ...Read more",
+                  "source": "Apify"
+                }
+              ]
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1000,
+                      "description": "Search query text, trimmed before sending, containing 1 to 1000 characters."
+                    },
+                    "country": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z]{2}$",
+                      "description": "Two-letter country code to search from, sent in lowercase."
+                    },
+                    "numResults": {
+                      "type": "integer",
+                      "minimum": 10,
+                      "maximum": 100,
+                      "default": 10,
+                      "description": "Number of search results to request, as an integer from 10 to 100. Fewer results may be returned."
+                    }
+                  },
+                  "required": [
+                    "query"
+                  ],
+                  "additionalProperties": true,
+                  "description": "Search the web. Unknown properties are ignored."
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rank": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "description": "One-based position in the results."
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string",
+                            "description": "Destination page URL."
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Result snippet."
+                          },
+                          "source": {
+                            "type": "string",
+                            "description": "Site or publisher name shown with the result."
+                          }
+                        },
+                        "required": [
+                          "rank",
+                          "title",
+                          "url"
+                        ],
+                        "additionalProperties": true,
+                        "description": "One web search result."
+                      },
+                      "description": "Up to numResults results; an empty list is possible."
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "additionalProperties": true,
+                  "description": "The search result with the upstream tokenUsage field omitted. Results are at response.data.",
+                  "not": {
+                    "required": [
+                      "tokenUsage"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "challenge_source": "header",
+  "error": null,
+  "evidence": [],
+  "supersedes": [
+    {
+      "seq": "0005",
+      "record_sha256": "c44d5f637d9aab1260afb88ec7b309babd86c905d9d9230cd47af6b23fcdad29"
+    }
+  ]
+}

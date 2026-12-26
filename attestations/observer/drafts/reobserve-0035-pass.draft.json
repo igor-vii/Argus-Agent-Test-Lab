@@ -1,0 +1,370 @@
+{
+  "spec_version": 3,
+  "title": "Re-observation of store.agentexchange.work/weather/forecast — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0035)",
+  "subject": {
+    "url": "https://store.agentexchange.work/weather/forecast",
+    "url_normalized": "https://store.agentexchange.work/weather/forecast",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
+  "summary": "Re-observation of the endpoint first recorded in #0035 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:50:33.506Z",
+  "result": "CONCLUSIVE_PASS",
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "2 accept entries"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact, exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm, solana"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "2 payTo values well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "1000, 1000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "300s, 300s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": true,
+      "status": "pass",
+      "detail": "1/1 EIP-155 entries carry EIP-712 domain (1 non-EVM out of scope)"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://store.agentexchange.work/weather/forecast",
+      "description": "Weather forecast by city name or coordinates: current weather now (temperature, humidity, wind, conditions), hourly forecast for the next 48 hours and a 7-day daily forecast with high, low and precipitation, for any city worldwide. Give city, or latitude and longitude. JSON, data from MET Norway. For travel, events, logistics or a daily brief.",
+      "mimeType": "application/json",
+      "serviceName": "Weather forecast by city",
+      "tags": [
+        "weather",
+        "forecast",
+        "current-weather",
+        "weather-api",
+        "temperature"
+      ]
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0xc91cE6291eDC0713ec753BAFBA002506ffb2b95c",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "amount": "1000",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "2147pBT4LxoszjvLeGRxyVzpRnMi986VH3FAoprSs8Ez",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "city": "Berlin"
+            },
+            "queryParamsSchema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City name, or send latitude+longitude."
+                },
+                "latitude": {
+                  "type": "string",
+                  "description": "Decimal degrees, -90..90."
+                },
+                "longitude": {
+                  "type": "string",
+                  "description": "Decimal degrees, -180..180."
+                },
+                "lat": {
+                  "type": "string",
+                  "description": "Alias of latitude."
+                },
+                "lon": {
+                  "type": "string",
+                  "description": "Alias of longitude."
+                },
+                "days": {
+                  "type": "string",
+                  "description": "Optional and not needed: the reply always has 7 days."
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "city"
+                  ]
+                },
+                {
+                  "required": [
+                    "latitude",
+                    "longitude"
+                  ]
+                },
+                {
+                  "required": [
+                    "lat",
+                    "lon"
+                  ]
+                },
+                {
+                  "required": [
+                    "latitude",
+                    "lon"
+                  ]
+                },
+                {
+                  "required": [
+                    "lat",
+                    "longitude"
+                  ]
+                }
+              ]
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "place": {
+                "city": "Berlin",
+                "country": "Germany"
+              },
+              "coordinates": {
+                "latitude": "52.524",
+                "longitude": "13.411"
+              },
+              "current": {
+                "temperature_c": 4.1,
+                "temperature_f": 39.4,
+                "humidity_pct": 81,
+                "wind_kmh": 12.6,
+                "wind_direction_deg": 240,
+                "conditions": "Overcast",
+                "observed_at_local": "2026-12-13T05:00"
+              },
+              "forecast": {
+                "timezone": "Europe/Berlin",
+                "daily": {
+                  "time": [
+                    "2026-12-13"
+                  ],
+                  "temperature_2m_max": [
+                    6.2
+                  ],
+                  "temperature_2m_min": [
+                    2.8
+                  ],
+                  "precipitation_sum": [
+                    0.4
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string",
+                      "description": "City name, or send latitude+longitude."
+                    },
+                    "latitude": {
+                      "type": "string",
+                      "description": "Decimal degrees, -90..90."
+                    },
+                    "longitude": {
+                      "type": "string",
+                      "description": "Decimal degrees, -180..180."
+                    },
+                    "lat": {
+                      "type": "string",
+                      "description": "Alias of latitude."
+                    },
+                    "lon": {
+                      "type": "string",
+                      "description": "Alias of longitude."
+                    },
+                    "days": {
+                      "type": "string",
+                      "description": "Optional and not needed: the reply always has 7 days."
+                    }
+                  },
+                  "anyOf": [
+                    {
+                      "required": [
+                        "city"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "latitude",
+                        "longitude"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "lat",
+                        "lon"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "latitude",
+                        "lon"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "lat",
+                        "longitude"
+                      ]
+                    }
+                  ]
+                },
+                "queryParamsSchema": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ]
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "challenge_source": "header",
+  "error": null,
+  "evidence": [],
+  "supersedes": [
+    {
+      "seq": "0035",
+      "record_sha256": "75504118363368b9eaa30a03b69431a69ca5b5e9905c868652e8ae8c9017f80f"
+    }
+  ]
+}

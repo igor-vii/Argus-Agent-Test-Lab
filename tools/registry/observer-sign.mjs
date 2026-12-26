@@ -102,8 +102,10 @@ for (const f of drafts) {
   } else {
     payload.result = draft.result;
     payload.subject = draft.subject;
-    // optional: re-observation references the superseded v1 record(s)
+    // optional: re-observation references the superseded older record(s)
     if (draft.supersedes) payload.supersedes = draft.supersedes;
+    // optional: which transport carried the judged 402 challenge (CHECK-SPEC v3)
+    if (draft.challenge_source !== undefined) payload.challenge_source = draft.challenge_source;
   }
   // signature format matches the main/agent registries: a plain base64 string
   // (verifyPayload takes the string directly — same verifier path for all roots)

@@ -1,0 +1,294 @@
+{
+  "spec_version": 3,
+  "title": "Re-observation of api.mrscraper.com/v1/cdp/get-screenshot — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0013)",
+  "subject": {
+    "url": "https://api.mrscraper.com/v1/cdp/get-screenshot",
+    "url_normalized": "https://api.mrscraper.com/v1/cdp/get-screenshot",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
+  "summary": "Re-observation of the endpoint first recorded in #0013 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:50:14.213Z",
+  "result": "CONCLUSIVE_PASS",
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 payTo value well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "1000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "420s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": true,
+      "status": "pass",
+      "detail": "1/1 EIP-155 entries carry EIP-712 domain (0 non-EVM out of scope)"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://api.mrscraper.com/v1/cdp/get-screenshot",
+      "description": "Capture a PNG screenshot of the full page, the first viewport, or a custom viewport. The page is always fully rendered, JavaScript included. Errors are never charged: 400 invalid input, 502 capture failed, 504 timed out.",
+      "mimeType": "application/json",
+      "serviceName": "MrScraper",
+      "tags": [
+        "screenshot",
+        "web-scraping",
+        "full-page",
+        "website-capture",
+        "js-rendering"
+      ],
+      "iconUrl": "https://mrscraper.com/apple-touch-icon.png"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x7697D53c3B8aFa641794Ac4Cb56Ed375798a0502",
+        "maxTimeoutSeconds": 420,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "queryParams": {
+              "url": "https://www.scrapethissite.com",
+              "screenshot": "full",
+              "timeout": 300,
+              "waitForSelector": "#hero",
+              "geoCode": "us",
+              "maxAge": 0,
+              "maxRetries": 2,
+              "tokenCap": 10,
+              "cookies": "session=abc123; theme=dark"
+            },
+            "method": "GET"
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "screenshot": "iVBORw0KGgoAAAANSUhEUgAACgAAAAURCAIAAADM9E1YAAAQAElEQVR4nOzdC3yU9Z0v/kcuE4GMRhPUxNKEKkPVpFKy0A26JrWH…",
+              "format": "png"
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Absolute HTTP or HTTPS URL of the page to process."
+                    },
+                    "screenshot": {
+                      "type": "string",
+                      "pattern": "^(full|top|[0-9]{3,4}x[0-9]{3,4}(-[0-9]{2,3})?)$",
+                      "default": "full",
+                      "description": "full (default) captures the entire scroll height, top captures the first viewport, or a custom size WIDTHxHEIGHT with optional -ZOOM, e.g. 1280x800 or 1920x1080-75. Width/height 100 to 3840, zoom 25 to 300."
+                    },
+                    "timeout": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 330,
+                      "default": 300,
+                      "description": "Maximum seconds to wait for the page to fully load before the request times out. Increase for slow or complex pages."
+                    },
+                    "waitForSelector": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500,
+                      "description": "Pause until a specific CSS selector or text appears on the page. Useful for content that loads asynchronously after the initial page load. Requires a rendered page. Setting this parameter automatically forces browserRendering to true."
+                    },
+                    "geoCode": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z]{2}$",
+                      "description": "Two-letter country code to load the page from, sent in lowercase."
+                    },
+                    "maxAge": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 604800000,
+                      "default": 0,
+                      "description": "Return a cached result of the same request when it is newer than the selected age. Set to 0 to always fetch fresh results. A cached result costs the same tokens as the original scrape."
+                    },
+                    "maxRetries": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Maximum number of retries, as a nonnegative integer. Omit this parameter for no limit."
+                    },
+                    "tokenCap": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Maximum total tokens the scrape and its retries can use. Automatic retries are bounded by this cap, so the total tokens for a single run stay at or below the value you set. Omit for no limit."
+                    },
+                    "cookies": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Cookies to send to the target site, as name=value pairs separated by semicolons (URL-encoded), for pages behind a login session. The gateway sends them as the Cookie header and never forwards the parameter itself. A standard Cookie request header works too; this parameter wins when both are sent. Requests with cookies skip the result cache."
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": true,
+                  "description": "Capture one public page in a browser, which is always used for this tool. Unknown properties are ignored."
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "screenshot": {
+                      "type": "string",
+                      "contentEncoding": "base64",
+                      "description": "The image, base64-encoded, without a data: prefix."
+                    },
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "png",
+                        "jpeg",
+                        "webp",
+                        "unknown"
+                      ],
+                      "description": "The image format, read from the image's own bytes."
+                    }
+                  },
+                  "required": [
+                    "screenshot",
+                    "format"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "challenge_source": "header",
+  "error": null,
+  "evidence": [],
+  "supersedes": [
+    {
+      "seq": "0013",
+      "record_sha256": "81615230d9b094733b8d80a103197337d1c72d7b5e29c794170f7bc7035cf76b"
+    }
+  ]
+}
