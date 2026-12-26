@@ -1,5 +1,65 @@
 [
   {
+    "id": "1b938e",
+    "url": "https://search.cyberwarex.com/search",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-26",
+    "last_checked": "2026-12-26",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "1b938e",
+    "corrections": [],
+    "records": [
+      {
+        "seq": "0073",
+        "date": "2026-12-26",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0073-observer-check-of-search-cyberwarex-com-search-12-12-spec-ch.observation.json"
+      }
+    ],
+    "badge_url": "/badge/1b938e.svg",
+    "badge_alt": "Argus-observed: 12 pass · 1b938e (observed, not tested)"
+  },
+  {
+    "id": "506e1c",
+    "url": "https://pulse.rdxdata.xyz/v1/pulse/market",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-26",
+    "last_checked": "2026-12-26",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "506e1c",
+    "corrections": [],
+    "records": [
+      {
+        "seq": "0074",
+        "date": "2026-12-26",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0074-observer-check-of-pulse-rdxdata-xyz-v1-pulse-market-12-12-sp.observation.json"
+      }
+    ],
+    "badge_url": "/badge/506e1c.svg",
+    "badge_alt": "Argus-observed: 12 pass · 506e1c (observed, not tested)"
+  },
+  {
     "id": "cdd6ba",
     "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
     "kind": "x402_service",

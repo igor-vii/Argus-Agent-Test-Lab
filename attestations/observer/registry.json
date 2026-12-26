@@ -1423,7 +1423,49 @@
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
       "next_check_at": 1798277907524
+    },
+    "https://search.cyberwarex.com/search": {
+      "id": "1b938e",
+      "url": "https://search.cyberwarex.com/search",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798276320751,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-26": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1798276325869,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798881125870
+    },
+    "https://pulse.rdxdata.xyz/v1/pulse/market": {
+      "id": "506e1c",
+      "url": "https://pulse.rdxdata.xyz/v1/pulse/market",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798276320751,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-26": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1798276330055,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798881130055
     }
   },
-  "updated_at": "2026-12-25T09:38:49.051Z"
+  "updated_at": "2026-12-26T09:12:10.056Z"
 }
