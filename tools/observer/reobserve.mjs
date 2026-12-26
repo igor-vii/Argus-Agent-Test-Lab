@@ -13,8 +13,10 @@
 // NOT touched here; the regular --crawl keeps its own weekly cadence.
 import fs from 'node:fs';
 import path from 'node:path';
-import { OBSERVER_RECORDS_DIR, OBSERVER_DRAFTS_DIR, canonical, sha256Hex } from '../registry/lib.mjs';
+import { OBSERVER_RECORDS_DIR, OBSERVER_DRAFTS_DIR, canonical, sha256Hex, checkSpecPath } from '../registry/lib.mjs';
 import { observeTarget } from './observe.mjs';
+
+const SPEC_VERSION = JSON.parse(fs.readFileSync(checkSpecPath(3), 'utf8')).version;
 
 const supersedeArg = (process.argv.find((a) => a.startsWith('--supersede=')) || '').split('=')[1];
 if (!supersedeArg) {
@@ -54,15 +56,16 @@ for (const t of targets) {
   const failed = obs.checks.filter((c) => c.status === 'fail').map((c) => c.id);
   const counts = `${obs.checks.filter((c) => c.status === 'pass').length}/${obs.checks.length}`;
   const draft = {
-    spec_version: 2,
-    title: `Re-observation of ${new URL(t.url).host}${new URL(t.url).pathname} — ${counts} spec checks under CHECK-SPEC v2 (supersedes #${t.seq})`,
+    spec_version: SPEC_VERSION,
+    title: `Re-observation of ${new URL(t.url).host}${new URL(t.url).pathname} — ${counts} spec checks under CHECK-SPEC v${SPEC_VERSION} (supersedes #${t.seq})`,
     subject: { url: t.url, url_normalized: t.url, kind: 'x402_service', source: 'reobservation' },
-    summary: `Re-observation of the endpoint first recorded in #${t.seq} under CHECK-SPEC v${t.old_spec}. This record pins CHECK-SPEC v2 and supersedes the v1 record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.`,
+    summary: `Re-observation of the endpoint first recorded in #${t.seq} under CHECK-SPEC v${t.old_spec}. This record pins CHECK-SPEC v${SPEC_VERSION} and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.`,
     run_ts: new Date().toISOString(),
     result: obs.result,
     checks: obs.checks,
     http_status: obs.httpStatus,
     raw_402: obs.raw,
+    challenge_source: obs.challengeSource ?? null,
     error: null,
     evidence: [],
     supersedes: [{ seq: t.seq, record_sha256: t.record_sha256 }],

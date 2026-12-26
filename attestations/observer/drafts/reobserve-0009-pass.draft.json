@@ -1,0 +1,291 @@
+{
+  "spec_version": 3,
+  "title": "Re-observation of api.mrscraper.com/v1/cdp/scrape-markdown — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0009)",
+  "subject": {
+    "url": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
+    "url_normalized": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
+  "summary": "Re-observation of the endpoint first recorded in #0009 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:50:10.203Z",
+  "result": "CONCLUSIVE_PASS",
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 payTo value well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "1000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "420s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": true,
+      "status": "pass",
+      "detail": "1/1 EIP-155 entries carry EIP-712 domain (0 non-EVM out of scope)"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
+      "description": "Retrieve a page as clean Markdown. Browser rendering is optional. Errors are never charged: 400 invalid input, 502 scrape failed, 504 timed out.",
+      "mimeType": "application/json",
+      "serviceName": "MrScraper",
+      "tags": [
+        "web-scraping",
+        "markdown",
+        "llm-ready",
+        "rag",
+        "web-fetch"
+      ],
+      "iconUrl": "https://mrscraper.com/apple-touch-icon.png"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x7697D53c3B8aFa641794Ac4Cb56Ed375798a0502",
+        "maxTimeoutSeconds": 420,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "queryParams": {
+              "url": "https://www.scrapethissite.com",
+              "browserRendering": true,
+              "timeout": 300,
+              "warmStart": false,
+              "blockResources": true,
+              "waitForSelector": "#hero",
+              "geoCode": "us",
+              "maxAge": 0,
+              "maxRetries": 2,
+              "tokenCap": 10,
+              "cookies": "session=abc123; theme=dark"
+            },
+            "method": "GET"
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "markdown": "-  [![](/static/images/scraper-icon.png) Scrape This Site](/)\n- [Sandbox](/pages/)\n- [Lessons](/lessons/)\n- [FAQ](/faq/)\n- [Login](/login/)\n\n![](/static/images/scraper-icon.png)\n\n# Scrape This Site\n\nThe internet's best resource for learning **web scraping**.\n\n  \n  \n  \n[Explore Sandbox](/pages/) [Begin Lessons →](/lessons/)\n\nLessons and Videos © Hartley Brody 2023"
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Absolute HTTP or HTTPS URL of the page to process."
+                    },
+                    "browserRendering": {
+                      "type": "boolean",
+                      "description": "Whether to load the page in a browser: true enables it, false disables it unless required. Omit to try without a browser first and switch automatically if blocked. waitForSelector forces true."
+                    },
+                    "timeout": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 330,
+                      "default": 300,
+                      "description": "Maximum seconds to wait for the page to fully load before the request times out. Increase for slow or complex pages."
+                    },
+                    "warmStart": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Warm up session before going directly to the target URL."
+                    },
+                    "blockResources": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Block images, fonts, and stylesheets from loading. Speeds up scraping and reduces bandwidth usage."
+                    },
+                    "waitForSelector": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500,
+                      "description": "Pause until a specific CSS selector or text appears on the page. Useful for content that loads asynchronously after the initial page load. Requires a rendered page. Setting this parameter automatically forces browserRendering to true."
+                    },
+                    "geoCode": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z]{2}$",
+                      "description": "Two-letter country code to load the page from, sent in lowercase."
+                    },
+                    "maxAge": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 604800000,
+                      "default": 0,
+                      "description": "Return a cached result of the same request when it is newer than the selected age. Set to 0 to always fetch fresh results. A cached result costs the same tokens as the original scrape."
+                    },
+                    "maxRetries": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Maximum number of retries, as a nonnegative integer. Omit this parameter for no limit."
+                    },
+                    "tokenCap": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Maximum total tokens the scrape and its retries can use. Automatic retries are bounded by this cap, so the total tokens for a single run stay at or below the value you set. Omit for no limit."
+                    },
+                    "cookies": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Cookies to send to the target site, as name=value pairs separated by semicolons (URL-encoded), for pages behind a login session. The gateway sends them as the Cookie header and never forwards the parameter itself. A standard Cookie request header works too; this parameter wins when both are sent. Requests with cookies skip the result cache."
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": true,
+                  "description": "Fetch one public page as Markdown. Unknown properties are ignored."
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "markdown": {
+                      "type": "string",
+                      "description": "The page's content as Markdown, with headings, lists, code blocks and links kept."
+                    }
+                  },
+                  "required": [
+                    "markdown"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "challenge_source": "header",
+  "error": null,
+  "evidence": [],
+  "supersedes": [
+    {
+      "seq": "0009",
+      "record_sha256": "d1d9df0466c99e686e3012ea340ac1d5c8b048350fcf3559abb3729e3736ed2c"
+    }
+  ]
+}

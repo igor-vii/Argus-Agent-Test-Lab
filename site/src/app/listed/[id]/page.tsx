@@ -46,6 +46,7 @@ interface RecordDetail {
     checks: Array<{ id: string; title: string; pass: boolean; status?: string; detail: string }>;
     http_status: number | null;
     raw_402: unknown;
+    challenge_source?: string | null;
     error: string | null;
     signer_key_id: string;
     signature: string | null;
@@ -241,10 +242,12 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
           </div>
 
           <h2 className="mt-8 font-mono text-[11px] uppercase tracking-widest text-al-accent/90">
-            raw 402 body as observed (HTTP {latest.http_status})
+            {latest.challenge_source === "header"
+              ? `402 challenge decoded from PAYMENT-REQUIRED header (HTTP ${latest.http_status})`
+              : `raw 402 body as observed (HTTP ${latest.http_status})`}
           </h2>
           <pre className="mt-3 max-h-96 overflow-auto rounded-lg border border-al-line bg-[#0D1512] p-4 font-mono text-[11px] leading-relaxed text-al-muted">
-            {latest.raw_402 ? JSON.stringify(latest.raw_402, null, 2) : "— (no parsable 402 body)"}
+            {latest.raw_402 ? JSON.stringify(latest.raw_402, null, 2) : "— (no parsable 402 challenge)"}
           </pre>
         </>
       )}

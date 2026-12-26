@@ -1,0 +1,320 @@
+{
+  "spec_version": 3,
+  "title": "Re-observation of api.mrscraper.com/v1/cdp/scrape-brand — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0023)",
+  "subject": {
+    "url": "https://api.mrscraper.com/v1/cdp/scrape-brand",
+    "url_normalized": "https://api.mrscraper.com/v1/cdp/scrape-brand",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
+  "summary": "Re-observation of the endpoint first recorded in #0023 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:50:28.914Z",
+  "result": "CONCLUSIVE_PASS",
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 payTo value well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "1000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "420s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": true,
+      "status": "pass",
+      "detail": "1/1 EIP-155 entries carry EIP-712 domain (0 non-EVM out of scope)"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://api.mrscraper.com/v1/cdp/scrape-brand",
+      "description": "Extract a website's colors, typography, logos, and social links as JSON. Errors are never charged: 400 invalid input, 502 extraction failed, 504 timed out.",
+      "mimeType": "application/json",
+      "serviceName": "MrScraper",
+      "tags": [
+        "brand-extraction",
+        "brand-assets",
+        "colors",
+        "company-data",
+        "web-scraping"
+      ],
+      "iconUrl": "https://mrscraper.com/apple-touch-icon.png"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x7697D53c3B8aFa641794Ac4Cb56Ed375798a0502",
+        "maxTimeoutSeconds": 420,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "queryParams": {
+              "url": "https://mrscraper.com"
+            },
+            "method": "GET"
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "url": "https://mrscraper.com/",
+              "final_url": "https://mrscraper.com/",
+              "brand": {
+                "name": "MrScraper",
+                "title": "MrScraper: Web Scraping API for Structured Data",
+                "description": "Turn any website into structured JSON with plain-English prompts or a visual recorder. Schedule jobs, send data to your database. Start free, 1,000 tokens.",
+                "language": "en",
+                "logo": {
+                  "source": "json-ld",
+                  "url": "https://mrscraper.com/images/logo-blue.png"
+                },
+                "logos": [
+                  {
+                    "source": "json-ld",
+                    "url": "https://mrscraper.com/images/logo-blue.png"
+                  }
+                ],
+                "icons": {
+                  "favicon": "https://mrscraper.com/favicon-32x32.png",
+                  "apple_touch_icon": "https://mrscraper.com/apple-touch-icon.png",
+                  "all": [
+                    {
+                      "color": null,
+                      "rel": "apple-touch-icon",
+                      "sizes": "180x180",
+                      "type": null,
+                      "url": "https://mrscraper.com/apple-touch-icon.png"
+                    }
+                  ]
+                },
+                "colors": {
+                  "background": "#0d1625",
+                  "text": "#000000",
+                  "link": "#f1f5f9",
+                  "palette": [
+                    {
+                      "hex": "#050606",
+                      "roles": [
+                        "background",
+                        "text"
+                      ],
+                      "share": 0.921
+                    },
+                    {
+                      "hex": "#171e28",
+                      "roles": [
+                        "background"
+                      ],
+                      "share": 0.031
+                    },
+                    {
+                      "hex": "#9ca3af",
+                      "roles": [
+                        "text"
+                      ],
+                      "share": 0.016
+                    }
+                  ]
+                },
+                "typography": {
+                  "body": {
+                    "font_family": "\"Poppins\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Cantarell\", \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+                    "font_size": "16px",
+                    "font_weight": "400",
+                    "color": "#000000"
+                  }
+                },
+                "social": {
+                  "x": "https://twitter.com/MrScraper_"
+                },
+                "organization": {
+                  "name": "MrScraper",
+                  "url": "https://mrscraper.com",
+                  "logo": "https://mrscraper.com/images/logo-blue.png"
+                },
+                "manifest": {
+                  "background_color": "#0d1625",
+                  "display": "standalone",
+                  "name": "MrScraper",
+                  "short_name": "MrScraper",
+                  "theme_color": "#0d1625",
+                  "url": "https://mrscraper.com/site.webmanifest"
+                }
+              }
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Absolute HTTP or HTTPS URL of the page to process."
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": true,
+                  "description": "Extract the brand of one public site. Unknown properties are ignored."
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "The URL that was requested."
+                    },
+                    "final_url": {
+                      "type": "string",
+                      "description": "The URL after redirects."
+                    },
+                    "brand": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": true,
+                      "description": "The site's brand: colors (palette, CSS variables, buttons, links), typography, logo and logos, icons, name, description, language, social links, organization, contact, manifest and meta tags. Fields the site does not publish are omitted or empty."
+                    }
+                  },
+                  "required": [
+                    "brand"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "challenge_source": "header",
+  "error": null,
+  "evidence": [],
+  "supersedes": [
+    {
+      "seq": "0023",
+      "record_sha256": "6526b4f3bd697ddbe840d6f2a5ed37401552400540b8f70067a375d09397dffc"
+    }
+  ]
+}

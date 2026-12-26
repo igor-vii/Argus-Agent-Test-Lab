@@ -1,0 +1,308 @@
+{
+  "spec_version": 3,
+  "title": "Re-observation of agent.massive.com/v2/reference/news — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0040)",
+  "subject": {
+    "url": "https://agent.massive.com/v2/reference/news",
+    "url_normalized": "https://agent.massive.com/v2/reference/news",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
+  "summary": "Re-observation of the endpoint first recorded in #0040 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:50:42.273Z",
+  "result": "CONCLUSIVE_PASS",
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 payTo value well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "10000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "60s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": true,
+      "status": "pass",
+      "detail": "1/1 EIP-155 entries carry EIP-712 domain (0 non-EVM out of scope)"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://agent.massive.com/v2/reference/news",
+      "description": "Get the most recent news articles relating to a stock ticker symbol, including a summary of the article and a link to the original source. Can't find what you're looking for? POST feedback to /feedback, no charge.",
+      "mimeType": "application/json",
+      "serviceName": "Massive",
+      "tags": [
+        "news",
+        "articles",
+        "stocks"
+      ],
+      "iconUrl": "https://agent.massive.com/icon.png"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount": "10000",
+        "payTo": "0x525f6dDcE9aF7a7179D7696aaBfCd5FCd15a21e6",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "limit": 10,
+              "order": "asc",
+              "sort": "published_utc"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "count": 1,
+              "next_url": "https://api.massive.com:443/v2/reference/news?cursor=eyJsaW1pdCI6MSwic29ydCI6InB1Ymxpc2hlZF91dGMiLCJvcmRlciI6ImFzY2VuZGluZyIsInRpY2tlciI6e30sInB1Ymxpc2hlZF91dGMiOnsiZ3RlIjoiMjAyMS0wNC0yNiJ9LCJzZWFyY2hfYWZ0ZXIiOlsxNjE5NDA0Mzk3MDAwLG51bGxdfQ",
+              "request_id": "831afdb0b8078549fed053476984947a",
+              "results": [
+                {
+                  "amp_url": "https://m.uk.investing.com/news/stock-market-news/markets-are-underestimating-fed-cuts-ubs-3559968?ampMode=1",
+                  "article_url": "https://uk.investing.com/news/stock-market-news/markets-are-underestimating-fed-cuts-ubs-3559968",
+                  "author": "Sam Boughedda",
+                  "description": "UBS analysts warn that markets are underestimating the extent of future interest rate cuts by the Federal Reserve, as the weakening economy is likely to justify more cuts than currently anticipated.",
+                  "id": "8ec638777ca03b553ae516761c2a22ba2fdd2f37befae3ab6fdab74e9e5193eb",
+                  "image_url": "https://i-invdn-com.investing.com/news/LYNXNPEC4I0AL_L.jpg",
+                  "insights": [
+                    {
+                      "sentiment": "positive",
+                      "sentiment_reasoning": "UBS analysts are providing a bullish outlook on the extent of future Federal Reserve rate cuts, suggesting that markets are underestimating the number of cuts that will occur.",
+                      "ticker": "UBS"
+                    }
+                  ],
+                  "keywords": [
+                    "Federal Reserve",
+                    "interest rates",
+                    "economic data"
+                  ],
+                  "published_utc": "2024-06-24T18:33:53Z",
+                  "publisher": {
+                    "favicon_url": "https://s3.massive.com/public/assets/news/favicons/investing.ico",
+                    "homepage_url": "https://www.investing.com/",
+                    "logo_url": "https://s3.massive.com/public/assets/news/logos/investing.png",
+                    "name": "Investing.com"
+                  },
+                  "tickers": [
+                    "UBS"
+                  ],
+                  "title": "Markets are underestimating Fed cuts: UBS By Investing.com - Investing.com UK"
+                }
+              ],
+              "status": "OK"
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "input": {
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "enum": [
+                    "GET"
+                  ],
+                  "type": "string"
+                },
+                "queryParams": {
+                  "properties": {
+                    "limit": {
+                      "default": 10,
+                      "description": "Limit the number of results returned, default is 10 and max is 1000.",
+                      "maximum": 1000,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "order": {
+                      "default": "desc",
+                      "description": "Order results based on the `sort` field.",
+                      "enum": [
+                        "asc",
+                        "desc"
+                      ],
+                      "type": "string"
+                    },
+                    "published_utc": {
+                      "description": "Return results published on, before, or after this date.",
+                      "type": "string"
+                    },
+                    "published_utc.gt": {
+                      "description": "Search by published_utc.",
+                      "type": "string"
+                    },
+                    "published_utc.gte": {
+                      "description": "Search by published_utc.",
+                      "type": "string"
+                    },
+                    "published_utc.lt": {
+                      "description": "Search by published_utc.",
+                      "type": "string"
+                    },
+                    "published_utc.lte": {
+                      "description": "Search by published_utc.",
+                      "type": "string"
+                    },
+                    "sort": {
+                      "default": "published_utc",
+                      "description": "Sort field used for ordering.",
+                      "enum": [
+                        "published_utc"
+                      ],
+                      "type": "string"
+                    },
+                    "ticker": {
+                      "description": "Specify a case-sensitive ticker symbol. For example, AAPL represents Apple Inc.",
+                      "type": "string"
+                    },
+                    "ticker.gt": {
+                      "description": "Search by ticker.",
+                      "type": "string"
+                    },
+                    "ticker.gte": {
+                      "description": "Search by ticker.",
+                      "type": "string"
+                    },
+                    "ticker.lt": {
+                      "description": "Search by ticker.",
+                      "type": "string"
+                    },
+                    "ticker.lte": {
+                      "description": "Search by ticker.",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": {
+                  "const": "http",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "type": "object"
+            },
+            "output": {
+              "properties": {
+                "example": {
+                  "type": "object"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  },
+  "challenge_source": "header",
+  "error": null,
+  "evidence": [],
+  "supersedes": [
+    {
+      "seq": "0040",
+      "record_sha256": "775ef82d0cb88ee146a88f24852b56680a162639a358bbf34417e2d6b7fb17b7"
+    }
+  ]
+}

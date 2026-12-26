@@ -1,0 +1,304 @@
+{
+  "spec_version": 3,
+  "title": "Re-observation of agent.massive.com/v2/aggs/ticker/:stocksTicker/range/:multiplier/:timespan/:from/:to — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0043)",
+  "subject": {
+    "url": "https://agent.massive.com/v2/aggs/ticker/:stocksTicker/range/:multiplier/:timespan/:from/:to",
+    "url_normalized": "https://agent.massive.com/v2/aggs/ticker/:stocksTicker/range/:multiplier/:timespan/:from/:to",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
+  "summary": "Re-observation of the endpoint first recorded in #0043 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:50:46.296Z",
+  "result": "CONCLUSIVE_PASS",
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 payTo value well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "10000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "60s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": true,
+      "status": "pass",
+      "detail": "1/1 EIP-155 entries carry EIP-712 domain (0 non-EVM out of scope)"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://agent.massive.com/v2/aggs/ticker/:stocksTicker/range/:multiplier/:timespan/:from/:to",
+      "description": "Get aggregate bars for a stock over a given date range in custom time window sizes. For example, if timespan = ‘minute’ and multiplier = ‘5’ then 5-minute bars will be returned. Can't find what you're looking for? POST feedback to /feedback, no charge.",
+      "mimeType": "application/json",
+      "serviceName": "Massive",
+      "tags": [
+        "aggregates",
+        "bars",
+        "ohlcv",
+        "historical",
+        "stocks"
+      ],
+      "iconUrl": "https://agent.massive.com/icon.png"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount": "10000",
+        "payTo": "0x525f6dDcE9aF7a7179D7696aaBfCd5FCd15a21e6",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "adjusted": true,
+              "limit": 120,
+              "sort": "asc"
+            },
+            "pathParams": {
+              "from": ":from",
+              "multiplier": ":multiplier",
+              "stocksTicker": ":stocksTicker",
+              "timespan": ":timespan",
+              "to": ":to"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "adjusted": true,
+              "next_url": "https://api.massive.com/v2/aggs/ticker/AAPL/range/1/day/1578114000000/2020-01-10?cursor=bGltaXQ9MiZzb3J0PWFzYw",
+              "queryCount": 2,
+              "request_id": "6a7e466379af0a71039d60cc78e72282",
+              "results": [
+                {
+                  "c": 75.0875,
+                  "h": 75.15,
+                  "l": 73.7975,
+                  "n": 1,
+                  "o": 74.06,
+                  "t": 1577941200000,
+                  "v": 135647456,
+                  "vw": 74.6099
+                },
+                {
+                  "c": 74.3575,
+                  "h": 75.145,
+                  "l": 74.125,
+                  "n": 1,
+                  "o": 74.2875,
+                  "t": 1578027600000,
+                  "v": 146535512,
+                  "vw": 74.7026
+                }
+              ],
+              "resultsCount": 2,
+              "status": "OK",
+              "ticker": "AAPL"
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "input": {
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "enum": [
+                    "GET"
+                  ],
+                  "type": "string"
+                },
+                "pathParams": {
+                  "properties": {
+                    "from": {
+                      "description": "The start of the aggregate time window. Either a date with the format YYYY-MM-DD or a millisecond timestamp.",
+                      "type": "string"
+                    },
+                    "multiplier": {
+                      "description": "The size of the timespan multiplier.",
+                      "pattern": "^[0-9]+$",
+                      "type": "string"
+                    },
+                    "stocksTicker": {
+                      "description": "Specify a case-sensitive ticker symbol. For example, AAPL represents Apple Inc.",
+                      "type": "string"
+                    },
+                    "timespan": {
+                      "description": "The size of the time window.",
+                      "enum": [
+                        "minute",
+                        "hour",
+                        "day",
+                        "week",
+                        "month",
+                        "quarter",
+                        "year"
+                      ],
+                      "type": "string"
+                    },
+                    "to": {
+                      "description": "The end of the aggregate time window. Either a date with the format YYYY-MM-DD or a millisecond timestamp.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "multiplier",
+                    "stocksTicker",
+                    "timespan",
+                    "to"
+                  ],
+                  "type": "object"
+                },
+                "queryParams": {
+                  "properties": {
+                    "adjusted": {
+                      "description": "Whether or not the results are adjusted for splits. By default, results are adjusted. Set this to false to get results that are NOT adjusted for splits.",
+                      "type": "boolean"
+                    },
+                    "limit": {
+                      "description": "Limits the number of base aggregates queried to create the aggregate results. Max 50000 and Default 5000. Read more about how limit is used to calculate aggregate results in our article on Aggregate Data API Improvements .",
+                      "type": "integer"
+                    },
+                    "sort": {
+                      "description": "Sort the results by timestamp. `asc` will return results in ascending order (oldest at the top), `desc` will return results in descending order (newest at the top).",
+                      "enum": [
+                        "asc",
+                        "desc"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": {
+                  "const": "http",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "type": "object"
+            },
+            "output": {
+              "properties": {
+                "example": {
+                  "type": "object"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "type": "object"
+        },
+        "routeTemplate": "/v2/aggs/ticker/:stocksTicker/range/:multiplier/:timespan/:from/:to"
+      }
+    }
+  },
+  "challenge_source": "header",
+  "error": null,
+  "evidence": [],
+  "supersedes": [
+    {
+      "seq": "0043",
+      "record_sha256": "b924dcd48364799a3c916471323fb7d63d3169aa531f3dceb3c3a9d0ce13a017"
+    }
+  ]
+}

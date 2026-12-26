@@ -1,0 +1,309 @@
+{
+  "spec_version": 3,
+  "title": "Re-observation of api.financialdatasets.ai/prices — 11/12 spec checks under CHECK-SPEC v3 (supersedes #0067)",
+  "subject": {
+    "url": "https://api.financialdatasets.ai/prices",
+    "url_normalized": "https://api.financialdatasets.ai/prices",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
+  "summary": "Re-observation of the endpoint first recorded in #0067 under CHECK-SPEC v2. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:51:07.479Z",
+  "result": "CONCLUSIVE_ISSUES",
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "3 accept entries"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact, exact, exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453, eip155:8453, eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm, evm, evm"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "3 payTo values well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "20000, 41, 12753800632589"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "300s, 300s, 300s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": false,
+      "status": "fail",
+      "detail": "EIP-155 entries missing extra.name/version: eip155:8453"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://api.financialdatasets.ai/prices",
+      "description": "Historical end-of-day stock prices for a US-listed ticker: open, high, low, close and volume per day, week, month or year between start_date and end_date, oldest first. Paginated with next_page_url. Use when an agent needs a price series or a return over a date range. For a stock token's own price on Base, call /tokenized-stocks/prices/snapshot. Non-Professional use; Professional use needs a plan at financialdatasets.ai.",
+      "mimeType": "application/json",
+      "serviceName": "Financial Datasets",
+      "tags": [
+        "stock",
+        "stock-prices",
+        "market-data",
+        "equities",
+        "historical-prices"
+      ],
+      "iconUrl": "https://www.financialdatasets.ai/favicon.png"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount": "20000",
+        "payTo": "0xC45E70793C01C6Ae4336dd5a5503baC958d32403",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+        "amount": "41",
+        "payTo": "0xC45E70793C01C6Ae4336dd5a5503baC958d32403",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "Coinbase Wrapped BTC",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x4200000000000000000000000000000000000006",
+        "amount": "12753800632589",
+        "payTo": "0xC45E70793C01C6Ae4336dd5a5503baC958d32403",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "assetTransferMethod": "permit2"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "queryParams": {
+              "ticker": "AAPL",
+              "interval": "day",
+              "start_date": "2025-09-29",
+              "end_date": "2025-10-03"
+            },
+            "method": "GET"
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "ticker": "AAPL",
+              "prices": [
+                {
+                  "time": "2025-09-29",
+                  "open": 254.56,
+                  "close": 254.43,
+                  "high": 255,
+                  "low": 253.01,
+                  "volume": 40127687
+                }
+              ]
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "ticker": {
+                      "type": "string",
+                      "description": "The stock ticker symbol (e.g. AAPL, MSFT). Also accepts a Coinbase stock name (AAPL-USD), a Base token symbol (NVDAc) or a Base token address (base:0x...); GET /tokenized-stocks lists the tokens, free."
+                    },
+                    "interval": {
+                      "type": "string",
+                      "enum": [
+                        "day",
+                        "week",
+                        "month",
+                        "year"
+                      ],
+                      "description": "The time interval for the price data."
+                    },
+                    "start_date": {
+                      "type": "string",
+                      "description": "The start date for the price data (format: YYYY-MM-DD)."
+                    },
+                    "end_date": {
+                      "type": "string",
+                      "description": "The end date for the price data (format: YYYY-MM-DD)."
+                    },
+                    "cursor": {
+                      "type": "string",
+                      "description": "Opaque pagination cursor from a previous response's next_page_url."
+                    }
+                  },
+                  "required": [
+                    "ticker",
+                    "interval",
+                    "start_date",
+                    "end_date"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      },
+      "builder-code": {
+        "info": {
+          "a": "bc_70nfhx9y"
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,32}$",
+              "description": "App builder code"
+            },
+            "w": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,32}$",
+              "description": "Wallet builder code"
+            },
+            "s": {
+              "type": "array",
+              "maxItems": 11,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]{1,32}$"
+              },
+              "description": "Service builder codes"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "challenge_source": "header",
+  "error": null,
+  "evidence": [],
+  "supersedes": [
+    {
+      "seq": "0067",
+      "record_sha256": "a794d7e2d9c8f63f6f8996da6d31a73e14e789dc06989a724ad4e61ebda6d397"
+    }
+  ]
+}

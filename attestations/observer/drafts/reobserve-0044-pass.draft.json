@@ -1,0 +1,390 @@
+{
+  "spec_version": 3,
+  "title": "Re-observation of x402tap.com/api/weather — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0044)",
+  "subject": {
+    "url": "https://x402tap.com/api/weather",
+    "url_normalized": "https://x402tap.com/api/weather",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
+  "summary": "Re-observation of the endpoint first recorded in #0044 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:50:50.407Z",
+  "result": "CONCLUSIVE_PASS",
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "4 accept entries"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact, exact, exact, exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453, eip155:137, eip155:42161, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm, evm, evm, solana"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "4 payTo values well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "10000, 10000, 10000, 10000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "300s, 300s, 300s, 300s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": true,
+      "status": "pass",
+      "detail": "3/3 EIP-155 entries carry EIP-712 domain (1 non-EVM out of scope)"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://x402tap.com/api/weather",
+      "description": "Live current weather conditions for any city, sourced from Open-Meteo",
+      "mimeType": "application/json",
+      "serviceName": "x402 Weather API",
+      "tags": [
+        "weather",
+        "forecast",
+        "api",
+        "data",
+        "live"
+      ],
+      "iconUrl": "https://x402tap.com/icon.png"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0xB810B599bc730Aa85800BABe7f5d160524322C86",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:137",
+        "amount": "10000",
+        "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+        "payTo": "0xB810B599bc730Aa85800BABe7f5d160524322C86",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:42161",
+        "amount": "10000",
+        "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+        "payTo": "0xB810B599bc730Aa85800BABe7f5d160524322C86",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "amount": "10000",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "9fqXniDAn8hNMYC5C9waGv5u126bkwjU6qGgAoQeoWyo",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "queryParams": {
+              "city": "Austin"
+            },
+            "method": "GET"
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "location": "Austin, Texas, United States",
+              "observedAt": "2026-08-15T12:00",
+              "report": {
+                "weather": "partly cloudy",
+                "temperature": 91,
+                "feelsLike": 94,
+                "humidityPercent": 48,
+                "windMph": 7
+              },
+              "source": "open-meteo.com"
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string",
+                      "description": "City name to fetch live current weather for (defaults to New York)"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      },
+      "offer-receipt": {
+        "info": {
+          "offers": [
+            {
+              "format": "eip712",
+              "acceptIndex": 0,
+              "payload": {
+                "version": 1,
+                "resourceUrl": "https://x402tap.com/api/weather",
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "payTo": "0xB810B599bc730Aa85800BABe7f5d160524322C86",
+                "amount": "10000",
+                "validUntil": 1798214146
+              },
+              "signature": "0x79ca87b6fcd37daa288e36f4763871f6ca5eb653210a15a3d7befe478128af3738128a12bf8deec87186655943081fa7937dd92040404f610fc06293f91f758e1b"
+            },
+            {
+              "format": "eip712",
+              "acceptIndex": 1,
+              "payload": {
+                "version": 1,
+                "resourceUrl": "https://x402tap.com/api/weather",
+                "scheme": "exact",
+                "network": "eip155:137",
+                "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+                "payTo": "0xB810B599bc730Aa85800BABe7f5d160524322C86",
+                "amount": "10000",
+                "validUntil": 1798214146
+              },
+              "signature": "0xbeef3b9e6d09037c7779e58d8178b352618e3ff0fb810b3e5acc77606be99a3b2963eae377e61aa4f2bb275f3624ddcbc2f872a264ef85140b6163ce315e91061c"
+            },
+            {
+              "format": "eip712",
+              "acceptIndex": 2,
+              "payload": {
+                "version": 1,
+                "resourceUrl": "https://x402tap.com/api/weather",
+                "scheme": "exact",
+                "network": "eip155:42161",
+                "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+                "payTo": "0xB810B599bc730Aa85800BABe7f5d160524322C86",
+                "amount": "10000",
+                "validUntil": 1798214146
+              },
+              "signature": "0x77c16c5d7e1d07a8afecfe741781e171ec2016191ccf71bd553d1e98362e146a1f37561e986c8a38cc51baa4a720d299873b0ebc8f768d38b0a8496646901f8a1b"
+            },
+            {
+              "format": "eip712",
+              "acceptIndex": 3,
+              "payload": {
+                "version": 1,
+                "resourceUrl": "https://x402tap.com/api/weather",
+                "scheme": "exact",
+                "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+                "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "payTo": "9fqXniDAn8hNMYC5C9waGv5u126bkwjU6qGgAoQeoWyo",
+                "amount": "10000",
+                "validUntil": 1798214146
+              },
+              "signature": "0x88220d028486c95d8301e2d30e6cae3efa46d187c7cb9da8a4e667188def2095127fc07804e306cacd7cd17112ab86739fb6ae4b2ef83cb33543b29290799c521b"
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "offers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "format": {
+                    "type": "string"
+                  },
+                  "acceptIndex": {
+                    "type": "integer"
+                  },
+                  "payload": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "type": "integer"
+                      },
+                      "resourceUrl": {
+                        "type": "string"
+                      },
+                      "scheme": {
+                        "type": "string"
+                      },
+                      "network": {
+                        "type": "string"
+                      },
+                      "asset": {
+                        "type": "string"
+                      },
+                      "payTo": {
+                        "type": "string"
+                      },
+                      "amount": {
+                        "type": "string"
+                      },
+                      "validUntil": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "resourceUrl",
+                      "scheme",
+                      "network",
+                      "asset",
+                      "payTo",
+                      "amount"
+                    ]
+                  },
+                  "signature": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "format",
+                  "signature"
+                ]
+              }
+            }
+          },
+          "required": [
+            "offers"
+          ]
+        }
+      }
+    }
+  },
+  "challenge_source": "header",
+  "error": null,
+  "evidence": [],
+  "supersedes": [
+    {
+      "seq": "0044",
+      "record_sha256": "4689357691c6699f3b1772e0cfc12b49ccda37d1bd2b2ffbe90b1d2e4ca600ae"
+    }
+  ]
+}

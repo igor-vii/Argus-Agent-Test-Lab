@@ -23,13 +23,13 @@ each namespace only in its own mode. The verifier is three-way: main mode
 rejects `argus-agent-self-*` and `argus-observer-*` record_ids; agent and
 observer modes reject each other.
 
-## Pre-registration: CHECK-SPEC-v1.json → CHECK-SPEC-v2.json
+## Pre-registration: CHECK-SPEC-v1.json → v2 → CHECK-SPEC-v3.json
 
 The 12 passive checks are defined **only** by `CHECK-SPEC-v<N>.json`. Every
 observation record pins `check_spec: { version, sha256 }`; the verifier
 recomputes the file hash and rejects any mismatch. The check set can never
 silently drift under existing observations — a changed check set is a new
-`CHECK-SPEC-v2.json` (and new records pin that). Checks do not adapt to
+`CHECK-SPEC-v3.json` (and new records pin that). Checks do not adapt to
 targets; that is the whole point.
 
 **v2 (2026-12-22)** fixed the v1 network-family scoping defect: EVM-only
@@ -43,6 +43,20 @@ verdicts misrepresent a service, a signed **correction record** in this
 chain declares exactly which checks on which records are superseded
 (rig-side, not vendor-side), and re-observations under v2 reference the
 superseded v1 record by hash (`supersedes`).
+
+**v3 (2026-12-25)** fixes the transport defect: x402 v2 carries the payment
+challenge in the base64-encoded JSON `PAYMENT-REQUIRED` response header, while
+v1/v2 read only the 402 body. Servers that put terms in the header and return
+an empty or hint body were scored against the body (e.g. `2/12` or `4/12`)
+even though the challenge was valid on the wire. v3 resolves the effective
+challenge from `PAYMENT-REQUIRED` when present (authoritative, standard or
+URL-safe base64, padding optional), falls back to the 402 body only when the
+header is absent, and fails closed — `UNKNOWN`, no draft, no record, no email —
+if a present header cannot be decoded to a JSON object. Records now carry
+`challenge_source: "header" | "body" | null`; `raw_402` stores the effective
+challenge that was judged. v2 records stand unchanged under v2; a signed
+correction record declares the affected body-only verdicts superseded, and
+re-observations under v3 reference the superseded records by hash (`supersedes`).
 
 ## Ladder = transition between registries, never a mutable field
 
