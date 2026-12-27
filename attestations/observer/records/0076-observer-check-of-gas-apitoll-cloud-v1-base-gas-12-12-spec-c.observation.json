@@ -1,0 +1,393 @@
+{
+  "seq": "0076",
+  "record_id": "argus-observer-0076",
+  "issued_at": "2026-12-27T09:35:19.330Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "a2da60bb00dc9a3d397e19529f99c118ae071827bbd4bbe674fddc9e54088948",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of gas.apitoll.cloud/v1/base/gas — 12/12 spec checks (all pass)",
+  "summary": "Passive unpaid GET under CHECK-SPEC v3: 12/12 checks pass. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-27T09:35:19.139Z",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 3,
+    "sha256": "7258a1899881cf21fabe2e0039e95aa9679d708cbd71e78a6a0303585cfdc9fc"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 accept entry"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "1 payTo value well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "1000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "300s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": true,
+      "status": "pass",
+      "detail": "1/1 EIP-155 entries carry EIP-712 domain (0 non-EVM out of scope)"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://gas.apitoll.cloud/v1/base/gas",
+      "description": "Base gas oracle / gas price API for AI agents and bots — get the gas price for a transaction on Base in one x402 call. Real-time slow/standard/fast EIP-1559 fee tiers from the most recent block (live eth_feeHistory), returned as DROP-IN maxFeePerGas + maxPriorityFeePerGas in wei — plug straight into a viem/ethers transaction, no gwei conversion. Plus base fee, head block, and network fullness. Call it before every Base tx to set a fair fee or wait out congestion.",
+      "mimeType": "application/json",
+      "serviceName": "ApiToll Base Gas Oracle",
+      "tags": [
+        "base",
+        "gas",
+        "gas-oracle",
+        "gas-price",
+        "transaction-fees",
+        "evm",
+        "eip-1559",
+        "apitoll"
+      ]
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0xcc69d619E6053F88A4845066518f465bD06Fc96c",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "queryParams": {
+              "blocks": 20
+            },
+            "method": "GET"
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "network": "base-mainnet",
+              "block_number": 74141615,
+              "block_ts": "2026-12-23T09:38:18.000Z",
+              "base_fee_gwei": 0.005,
+              "base_fee_wei": "5000000",
+              "tiers": {
+                "slow": {
+                  "max_fee_gwei": 0.0085,
+                  "max_priority_gwei": 0.001,
+                  "maxFeePerGas": "8500000",
+                  "maxPriorityFeePerGas": "1000000"
+                },
+                "standard": {
+                  "max_fee_gwei": 0.0085,
+                  "max_priority_gwei": 0.001,
+                  "maxFeePerGas": "8500000",
+                  "maxPriorityFeePerGas": "1000000"
+                },
+                "fast": {
+                  "max_fee_gwei": 0.01092,
+                  "max_priority_gwei": 0.003423,
+                  "maxFeePerGas": "10922912",
+                  "maxPriorityFeePerGas": "3422912"
+                }
+              },
+              "stats": {
+                "blocks_sampled": 20,
+                "median_fullness_pct": 6.25,
+                "ts": "2026-12-23T09:38:19.176Z"
+              }
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "blocks": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 50,
+                      "description": "Recent blocks in the stats window (1..50, default 20; an empty blocks= also means 20 and is charged). A fraction is cut off, out of range is clamped; a value that is not a number is a 400, not charged. Affects only stats.blocks_sampled and stats.median_fullness_pct; the fee tiers always come from the most recent block."
+                    }
+                  },
+                  "required": [
+                    "blocks"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "type": "string",
+                      "enum": [
+                        "base-mainnet",
+                        "base-sepolia"
+                      ],
+                      "description": "Network identifier (Base mainnet or testnet)"
+                    },
+                    "block_number": {
+                      "type": "integer",
+                      "description": "Latest sampled block number (the head)."
+                    },
+                    "block_ts": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "When block_number was made, by its own timestamp. A head block more than 60 s old is refused: 502, not charged."
+                    },
+                    "base_fee_gwei": {
+                      "type": "number",
+                      "description": "EIP-1559 base fee for the next block (gwei, human-readable)."
+                    },
+                    "base_fee_wei": {
+                      "type": "string",
+                      "description": "Base fee in wei (exact, BigInt-ready decimal string)."
+                    },
+                    "tiers": {
+                      "type": "object",
+                      "description": "slow / standard / fast = the 10th / 50th / 90th percentile priority fee of the most recent block, plus 1.5 × the next-block base fee. Not affected by ?blocks=. Each carries human gwei (max_fee_gwei/max_priority_gwei) AND DROP-IN wei (maxFeePerGas/maxPriorityFeePerGas, BigInt-ready) to plug straight into a viem/ethers tx.",
+                      "properties": {
+                        "slow": {
+                          "type": "object",
+                          "required": [
+                            "max_fee_gwei",
+                            "max_priority_gwei",
+                            "maxFeePerGas",
+                            "maxPriorityFeePerGas"
+                          ],
+                          "properties": {
+                            "max_fee_gwei": {
+                              "type": "number",
+                              "description": "maxFeePerGas in gwei (human-readable)."
+                            },
+                            "max_priority_gwei": {
+                              "type": "number",
+                              "description": "maxPriorityFeePerGas (tip) in gwei (human-readable)."
+                            },
+                            "maxFeePerGas": {
+                              "type": "string",
+                              "description": "DROP-IN: exact maxFeePerGas in wei. tx.maxFeePerGas = BigInt(this)."
+                            },
+                            "maxPriorityFeePerGas": {
+                              "type": "string",
+                              "description": "DROP-IN: exact maxPriorityFeePerGas in wei (BigInt-ready)."
+                            }
+                          }
+                        },
+                        "standard": {
+                          "type": "object",
+                          "required": [
+                            "max_fee_gwei",
+                            "max_priority_gwei",
+                            "maxFeePerGas",
+                            "maxPriorityFeePerGas"
+                          ],
+                          "properties": {
+                            "max_fee_gwei": {
+                              "type": "number",
+                              "description": "maxFeePerGas in gwei (human-readable)."
+                            },
+                            "max_priority_gwei": {
+                              "type": "number",
+                              "description": "maxPriorityFeePerGas (tip) in gwei (human-readable)."
+                            },
+                            "maxFeePerGas": {
+                              "type": "string",
+                              "description": "DROP-IN: exact maxFeePerGas in wei. tx.maxFeePerGas = BigInt(this)."
+                            },
+                            "maxPriorityFeePerGas": {
+                              "type": "string",
+                              "description": "DROP-IN: exact maxPriorityFeePerGas in wei (BigInt-ready)."
+                            }
+                          }
+                        },
+                        "fast": {
+                          "type": "object",
+                          "required": [
+                            "max_fee_gwei",
+                            "max_priority_gwei",
+                            "maxFeePerGas",
+                            "maxPriorityFeePerGas"
+                          ],
+                          "properties": {
+                            "max_fee_gwei": {
+                              "type": "number",
+                              "description": "maxFeePerGas in gwei (human-readable)."
+                            },
+                            "max_priority_gwei": {
+                              "type": "number",
+                              "description": "maxPriorityFeePerGas (tip) in gwei (human-readable)."
+                            },
+                            "maxFeePerGas": {
+                              "type": "string",
+                              "description": "DROP-IN: exact maxFeePerGas in wei. tx.maxFeePerGas = BigInt(this)."
+                            },
+                            "maxPriorityFeePerGas": {
+                              "type": "string",
+                              "description": "DROP-IN: exact maxPriorityFeePerGas in wei (BigInt-ready)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "stats": {
+                      "type": "object",
+                      "description": "Sampling metadata: block count and median fullness.",
+                      "properties": {
+                        "blocks_sampled": {
+                          "type": "integer",
+                          "description": "Recent blocks in the stats window (set by ?blocks=)."
+                        },
+                        "median_fullness_pct": {
+                          "type": "number",
+                          "description": "Median (gasUsed / gasLimit) × 100 across the stats window, rounded once, to 2 decimals. 100 = full, 0 = empty."
+                        },
+                        "ts": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "When this response was built. For the age of the fees, see block_ts."
+                        }
+                      },
+                      "required": [
+                        "blocks_sampled",
+                        "median_fullness_pct",
+                        "ts"
+                      ]
+                    }
+                  }
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "error": null,
+  "evidence": [],
+  "result": "CONCLUSIVE_PASS",
+  "subject": {
+    "url": "https://gas.apitoll.cloud/v1/base/gas",
+    "url_normalized": "https://gas.apitoll.cloud/v1/base/gas",
+    "kind": "x402_service",
+    "listing_id": "5daa8d",
+    "source": "bazaar"
+  },
+  "challenge_source": "header",
+  "signature": "US7eWJpwHxwZV5OfDsIrFTQAB2n+ofZAEXTcvaB1iYNSaHS4HZw2gGw+nezSJp7yweRzPIQ5yZ9H0Yf/4RIlCA=="
+}

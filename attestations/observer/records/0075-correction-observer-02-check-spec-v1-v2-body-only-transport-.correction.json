@@ -1,8 +1,24 @@
 {
+  "seq": "0075",
+  "record_id": "argus-observer-0075",
+  "issued_at": "2026-12-27T09:35:19.327Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "9c142cea758b2a1fab4826ccd3de2fcb358cb31912b71b4f0d320b67c50d5639",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
   "type": "correction",
-  "spec_version": 3,
   "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
   "summary": "CHECK-SPEC v1/v2 resolved the x402 payment challenge from the 402 response body only. x402 v2 transports the challenge object (x402Version, accepts[], …) in the base64-encoded JSON PAYMENT-REQUIRED response header; a server may legitimately return an empty ({}) or hint-only body (e.g. {\"message\":\"See the PAYMENT-REQUIRED header for the payment terms.\"}). The rig scored those responses against the body, so 21 signed records across 13 hosts report deterministic deviations (commonly 2/12, 4/12, 7/12 or 9/12) that do not exist on the wire: version_v2 and accepts_present failed on empty/hint bodies; on v1-style bodies network_caip2 and amount_atomic failed against legacy body terms while the authoritative header carried a clean v2 challenge. Confirmed on 2026-12-25 by one passive GET per host and re-running the v3 header-aware resolver: 19 of the 21 affected records now pass 12/12 under CHECK-SPEC v3; record #0067 (api.financialdatasets.ai/prices) now passes 11/12 with a single re-confirmed domain_extra deviation on an EVM accept entry whose extra carries only assetTransferMethod=permit2 (no EIP-712 name/version) — its version_v2/accepts_present body verdicts are superseded, the domain_extra deviation stands; records not listed here were either already rig-corrected by CORRECTION-OBSERVER-01 (v1 family scoping / applicability), or their remaining deviations were re-confirmed under the header challenge (#0031 hyperextend: hyperliquid:mainnet is not valid CAIP-2 and amount 0.002 is not an atomic integer string; #0070 onchainpulse: amount 0.005 on xrpl:0 and maxTimeoutSeconds 604900 out of range) and stand unchanged. CHECK-SPEC v3 reads PAYMENT-REQUIRED when present (authoritative, standard or URL-safe base64, padding optional) and falls back to the body only when the header is absent; a present-but-undecodable header is fail-closed as UNKNOWN (no draft, no record, no email). v1/v2 records remain byte-for-byte intact; superseded checks come from the re-observations under CHECK-SPEC v3 that reference each affected record by hash (supersedes).",
+  "run_ts": null,
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 3,
+    "sha256": "7258a1899881cf21fabe2e0039e95aa9679d708cbd71e78a6a0303585cfdc9fc"
+  },
+  "checks": [],
+  "http_status": null,
+  "raw_402": null,
+  "error": null,
+  "evidence": [],
   "corrects": {
     "spec_id": "argus-observer-check-spec",
     "spec_version": 2,
@@ -198,5 +214,6 @@
     "version": 3,
     "sha256": "7258a1899881cf21fabe2e0039e95aa9679d708cbd71e78a6a0303585cfdc9fc"
   },
-  "boundary": "Correction of observation transport only. No claim about service safety, settlement correctness, or production readiness. v1/v2 records are preserved byte-for-byte; the site catalog stops counting superseded checks toward the 3-day public flagging ladder by deriving that from this signed record, not by mutating anything."
+  "boundary": "Correction of observation transport only. No claim about service safety, settlement correctness, or production readiness. v1/v2 records are preserved byte-for-byte; the site catalog stops counting superseded checks toward the 3-day public flagging ladder by deriving that from this signed record, not by mutating anything.",
+  "signature": "iSXCZ//PYHc1aR2H1awUyXI4DNnsb2zLFmWuCkUelJhF0PWrE/HfWyXZZ8428PmIW1Z0Yd003xPe/Y+tc3mqBQ=="
 }

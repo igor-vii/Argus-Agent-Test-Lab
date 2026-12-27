@@ -493,10 +493,10 @@
       "first_seen_at": 1797859752483,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1798191507524,
+      "last_checked_at": 1798364109471,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798277907524
+      "next_check_at": 1798450509471
     },
     "https://api.kadec0.xyz/v1/token-price": {
       "id": "cb803a",
@@ -716,10 +716,10 @@
       "first_seen_at": 1797932363790,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1798191507524,
+      "last_checked_at": 1798364109471,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798277907524
+      "next_check_at": 1798450509471
     },
     "https://pro-api.coingecko.com/api/v3/x402/onchain/simple/networks/:network/token_price/:addresses": {
       "id": "7e03ae",
@@ -729,10 +729,10 @@
       "first_seen_at": 1797932363790,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1798191507524,
+      "last_checked_at": 1798364109471,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798277907524
+      "next_check_at": 1798450509471
     },
     "https://api.kadec0.xyz/v1/domain-info": {
       "id": "7ac8b4",
@@ -1288,10 +1288,10 @@
       "first_seen_at": 1798017474242,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1798191507524,
+      "last_checked_at": 1798364109471,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798277907524
+      "next_check_at": 1798450509471
     },
     "https://vibesprings.net/api/price/btc-usd": {
       "id": "0b6c89",
@@ -1405,11 +1405,19 @@
       "source": "bazaar",
       "first_seen_at": 1798191507524,
       "consecutive_failures": 0,
-      "check_dates": {},
-      "last_checked_at": 1798191528082,
-      "last_result": "UNKNOWN",
-      "error_detail": "timeout after 10000ms",
-      "next_check_at": 1798277928082
+      "check_dates": {
+        "2026-12-27": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1798364119139,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "next_check_at": 1798968919139,
+      "checks_passed": 12,
+      "checks_total": 12
     },
     "https://blockrun.ai/api/v1/pm/polymarket/markets": {
       "id": "8a972c",
@@ -1419,10 +1427,10 @@
       "first_seen_at": 1798191507524,
       "consecutive_failures": 0,
       "check_dates": {},
-      "last_checked_at": 1798191507524,
+      "last_checked_at": 1798364109471,
       "last_result": "UNKNOWN",
       "error_detail": "robots.txt disallow",
-      "next_check_at": 1798277907524
+      "next_check_at": 1798450509471
     },
     "https://search.cyberwarex.com/search": {
       "id": "1b938e",
@@ -1465,7 +1473,28 @@
       "checks_passed": 12,
       "checks_total": 12,
       "next_check_at": 1798881130055
+    },
+    "https://api.kadec0.xyz/v1/serp": {
+      "id": "71fe38",
+      "url": "https://api.kadec0.xyz/v1/serp",
+      "kind": "x402_service",
+      "source": "bazaar",
+      "first_seen_at": 1798364109471,
+      "consecutive_failures": 0,
+      "check_dates": {
+        "2026-12-27": {
+          "result": "CONCLUSIVE_PASS",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      },
+      "last_checked_at": 1798364114135,
+      "last_result": "CONCLUSIVE_PASS",
+      "error_detail": null,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "next_check_at": 1798968914135
     }
   },
-  "updated_at": "2026-12-26T09:12:10.056Z"
+  "updated_at": "2026-12-27T09:35:19.266Z"
 }

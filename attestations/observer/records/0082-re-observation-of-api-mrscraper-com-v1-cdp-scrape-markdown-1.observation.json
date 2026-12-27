@@ -1,15 +1,19 @@
 {
-  "spec_version": 3,
-  "title": "Re-observation of api.mrscraper.com/v1/cdp/scrape-html — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0006)",
-  "subject": {
-    "url": "https://api.mrscraper.com/v1/cdp/scrape-html",
-    "url_normalized": "https://api.mrscraper.com/v1/cdp/scrape-html",
-    "kind": "x402_service",
-    "source": "reobservation"
+  "seq": "0082",
+  "record_id": "argus-observer-0082",
+  "issued_at": "2026-12-27T09:35:19.336Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "7ab55bfbd805b9ea5c45848fe01dd35bd61f7c57ceb76ea760ab7d7d610a359e",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Re-observation of api.mrscraper.com/v1/cdp/scrape-markdown — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0009)",
+  "summary": "Re-observation of the endpoint first recorded in #0009 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:50:10.203Z",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 3,
+    "sha256": "7258a1899881cf21fabe2e0039e95aa9679d708cbd71e78a6a0303585cfdc9fc"
   },
-  "summary": "Re-observation of the endpoint first recorded in #0006 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
-  "run_ts": "2026-12-25T15:50:03.915Z",
-  "result": "CONCLUSIVE_PASS",
   "checks": [
     {
       "id": "reachable",
@@ -101,16 +105,16 @@
     "x402Version": 2,
     "error": "Payment required",
     "resource": {
-      "url": "https://api.mrscraper.com/v1/cdp/scrape-html",
-      "description": "Retrieve the raw HTML of a page. Browser rendering is optional. Errors are never charged: 400 invalid input, 502 scrape failed, 504 timed out.",
+      "url": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
+      "description": "Retrieve a page as clean Markdown. Browser rendering is optional. Errors are never charged: 400 invalid input, 502 scrape failed, 504 timed out.",
       "mimeType": "application/json",
       "serviceName": "MrScraper",
       "tags": [
         "web-scraping",
-        "html",
-        "web-fetch",
-        "js-rendering",
-        "scraper"
+        "markdown",
+        "llm-ready",
+        "rag",
+        "web-fetch"
       ],
       "iconUrl": "https://mrscraper.com/apple-touch-icon.png"
     },
@@ -138,12 +142,11 @@
               "browserRendering": true,
               "timeout": 300,
               "warmStart": false,
-              "blockResources": false,
+              "blockResources": true,
               "waitForSelector": "#hero",
               "geoCode": "us",
               "maxAge": 0,
               "maxRetries": 2,
-              "screenshot": true,
               "tokenCap": 10,
               "cookies": "session=abc123; theme=dark"
             },
@@ -152,8 +155,7 @@
           "output": {
             "type": "json",
             "example": {
-              "html": "<html lang=\"en\"><head>\n    <meta charset=\"utf-8\">\n    <title>Scrape This Site | A public sandbox for learning web scraping</title>\n    <link rel=\"icon\" type=\"image/png\" href=\"/static/images/scraper-icon.png\">…",
-              "screenshot": "iVBORw0KGgoAAAANSUhEUgAACgAAAAURCAIAAADM9E1YAAAQAElEQVR4nOzdC3yU9Z0v/kcuE4GMRhPUxNKEKkPVpFKy0A26JrWH…"
+              "markdown": "-  [![](/static/images/scraper-icon.png) Scrape This Site](/)\n- [Sandbox](/pages/)\n- [Lessons](/lessons/)\n- [FAQ](/faq/)\n- [Login](/login/)\n\n![](/static/images/scraper-icon.png)\n\n# Scrape This Site\n\nThe internet's best resource for learning **web scraping**.\n\n  \n  \n  \n[Explore Sandbox](/pages/) [Begin Lessons →](/lessons/)\n\nLessons and Videos © Hartley Brody 2023"
             }
           }
         },
@@ -225,11 +227,6 @@
                       "minimum": 0,
                       "description": "Maximum number of retries, as a nonnegative integer. Omit this parameter for no limit."
                     },
-                    "screenshot": {
-                      "type": "boolean",
-                      "default": false,
-                      "description": "Capture a screenshot too (forces browser rendering). Set to true to include a screenshot, or false (default) for none."
-                    },
                     "tokenCap": {
                       "type": "integer",
                       "minimum": 0,
@@ -245,7 +242,7 @@
                     "url"
                   ],
                   "additionalProperties": true,
-                  "description": "Fetch one public page as HTML. Unknown properties are ignored."
+                  "description": "Fetch one public page as Markdown. Unknown properties are ignored."
                 }
               },
               "required": [
@@ -263,18 +260,13 @@
                 "example": {
                   "type": "object",
                   "properties": {
-                    "html": {
+                    "markdown": {
                       "type": "string",
-                      "description": "The page as the target sent it: HTML for web pages."
-                    },
-                    "screenshot": {
-                      "type": "string",
-                      "contentEncoding": "base64",
-                      "description": "The image, base64-encoded, without a data: prefix. Present only when screenshot=true and the page produced one."
+                      "description": "The page's content as Markdown, with headings, lists, code blocks and links kept."
                     }
                   },
                   "required": [
-                    "html"
+                    "markdown"
                   ],
                   "additionalProperties": true
                 }
@@ -291,13 +283,21 @@
       }
     }
   },
-  "challenge_source": "header",
   "error": null,
   "evidence": [],
+  "result": "CONCLUSIVE_PASS",
+  "subject": {
+    "url": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
+    "url_normalized": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
   "supersedes": [
     {
-      "seq": "0006",
-      "record_sha256": "54d567838af1b33d3125df20b5eda9f3d8cf4172db60ff74e11ea2068110142c"
+      "seq": "0009",
+      "record_sha256": "d1d9df0466c99e686e3012ea340ac1d5c8b048350fcf3559abb3729e3736ed2c"
     }
-  ]
+  ],
+  "challenge_source": "header",
+  "signature": "JR12NFIISkC3H95jar4LQS/5Le2iiovxgbesJ5kWsDWDrF7gIW6py3gBjmEbYDn/uGeAl8rGVtZJ4pDkbTe6AA=="
 }

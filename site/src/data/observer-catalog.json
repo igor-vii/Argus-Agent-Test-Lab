@@ -1,5 +1,1155 @@
 [
   {
+    "id": "164fb9",
+    "url": "https://api.mrscraper.com/v1/cdp/scrape-json",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "164fb9",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0002",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0002-observer-check-of-api-mrscraper-com-v1-cdp-scrape-json-4-12-.observation.json"
+      },
+      {
+        "seq": "0078",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0078-re-observation-of-api-mrscraper-com-v1-cdp-scrape-json-12-12.observation.json"
+      }
+    ],
+    "badge_url": "/badge/164fb9.svg",
+    "badge_alt": "Argus-observed: 12 pass · 164fb9 (observed, not tested)"
+  },
+  {
+    "id": "36b5c3",
+    "url": "https://api.mrscraper.com/v1/cdp/web-search",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "36b5c3",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0005",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0005-observer-check-of-api-mrscraper-com-v1-cdp-web-search-4-12-s.observation.json"
+      },
+      {
+        "seq": "0079",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0079-re-observation-of-api-mrscraper-com-v1-cdp-web-search-12-12-.observation.json"
+      }
+    ],
+    "badge_url": "/badge/36b5c3.svg",
+    "badge_alt": "Argus-observed: 12 pass · 36b5c3 (observed, not tested)"
+  },
+  {
+    "id": "4827dc",
+    "url": "https://api.mrscraper.com/v1/cdp/scrape-html",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "4827dc",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0006",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0006-observer-check-of-api-mrscraper-com-v1-cdp-scrape-html-4-12-.observation.json"
+      },
+      {
+        "seq": "0080",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0080-re-observation-of-api-mrscraper-com-v1-cdp-scrape-html-12-12.observation.json"
+      }
+    ],
+    "badge_url": "/badge/4827dc.svg",
+    "badge_alt": "Argus-observed: 12 pass · 4827dc (observed, not tested)"
+  },
+  {
+    "id": "499e79",
+    "url": "https://api.402rates.com/v1/ping",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "499e79",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0007",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0007-observer-check-of-api-402rates-com-v1-ping-4-12-spec-checks-.observation.json"
+      },
+      {
+        "seq": "0081",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0081-re-observation-of-api-402rates-com-v1-ping-12-12-spec-checks.observation.json"
+      }
+    ],
+    "badge_url": "/badge/499e79.svg",
+    "badge_alt": "Argus-observed: 12 pass · 499e79 (observed, not tested)"
+  },
+  {
+    "id": "649442",
+    "url": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "649442",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0009",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0009-observer-check-of-api-mrscraper-com-v1-cdp-scrape-markdown-4.observation.json"
+      },
+      {
+        "seq": "0082",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0082-re-observation-of-api-mrscraper-com-v1-cdp-scrape-markdown-1.observation.json"
+      }
+    ],
+    "badge_url": "/badge/649442.svg",
+    "badge_alt": "Argus-observed: 12 pass · 649442 (observed, not tested)"
+  },
+  {
+    "id": "77c078",
+    "url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "77c078",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0012",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0012-observer-check-of-agi-apify-com-protocols-x402-prepaid-token.observation.json"
+      },
+      {
+        "seq": "0083",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0083-re-observation-of-agi-apify-com-protocols-x402-prepaid-token.observation.json"
+      }
+    ],
+    "badge_url": "/badge/77c078.svg",
+    "badge_alt": "Argus-observed: 12 pass · 77c078 (observed, not tested)"
+  },
+  {
+    "id": "8f99e8",
+    "url": "https://api.mrscraper.com/v1/cdp/get-screenshot",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "8f99e8",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0013",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0013-observer-check-of-api-mrscraper-com-v1-cdp-get-screenshot-4-.observation.json"
+      },
+      {
+        "seq": "0084",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0084-re-observation-of-api-mrscraper-com-v1-cdp-get-screenshot-12.observation.json"
+      }
+    ],
+    "badge_url": "/badge/8f99e8.svg",
+    "badge_alt": "Argus-observed: 12 pass · 8f99e8 (observed, not tested)"
+  },
+  {
+    "id": "904a57",
+    "url": "https://keyring-agent.blockchhub.link/api/send-token",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "904a57",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0014",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0014-observer-check-of-keyring-agent-blockchhub-link-api-send-tok.observation.json"
+      },
+      {
+        "seq": "0085",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0085-re-observation-of-keyring-agent-blockchhub-link-api-send-tok.observation.json"
+      }
+    ],
+    "badge_url": "/badge/904a57.svg",
+    "badge_alt": "Argus-observed: 12 pass · 904a57 (observed, not tested)"
+  },
+  {
+    "id": "9c86ca",
+    "url": "https://tariffmonkee.com/paid/ping",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 3,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "9c86ca",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0017",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0017-observer-check-of-tariffmonkee-com-paid-ping-9-12-spec-check.observation.json"
+      },
+      {
+        "seq": "0061",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0061-re-observation-of-tariffmonkee-com-paid-ping-7-12-spec-check.observation.json"
+      },
+      {
+        "seq": "0096",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0096-re-observation-of-tariffmonkee-com-paid-ping-12-12-spec-chec.observation.json"
+      }
+    ],
+    "badge_url": "/badge/9c86ca.svg",
+    "badge_alt": "Argus-observed: 12 pass · 9c86ca (observed, not tested)"
+  },
+  {
+    "id": "b1b6ad",
+    "url": "https://keyring-agent.blockchhub.link/api/send-native",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "b1b6ad",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0020",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0020-observer-check-of-keyring-agent-blockchhub-link-api-send-nat.observation.json"
+      },
+      {
+        "seq": "0086",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0086-re-observation-of-keyring-agent-blockchhub-link-api-send-nat.observation.json"
+      }
+    ],
+    "badge_url": "/badge/b1b6ad.svg",
+    "badge_alt": "Argus-observed: 12 pass · b1b6ad (observed, not tested)"
+  },
+  {
+    "id": "bb66bc",
+    "url": "https://www.blockchainiq.co/api/x402/v1/brief",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "bb66bc",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0021",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0021-observer-check-of-www-blockchainiq-co-api-x402-v1-brief-4-12.observation.json"
+      },
+      {
+        "seq": "0087",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0087-re-observation-of-www-blockchainiq-co-api-x402-v1-brief-12-1.observation.json"
+      }
+    ],
+    "badge_url": "/badge/bb66bc.svg",
+    "badge_alt": "Argus-observed: 12 pass · bb66bc (observed, not tested)"
+  },
+  {
+    "id": "d003e1",
+    "url": "https://api.mrscraper.com/v1/cdp/scrape-brand",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "d003e1",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0023",
+        "date": "2026-12-21",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0023-observer-check-of-api-mrscraper-com-v1-cdp-scrape-brand-4-12.observation.json"
+      },
+      {
+        "seq": "0088",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0088-re-observation-of-api-mrscraper-com-v1-cdp-scrape-brand-12-1.observation.json"
+      }
+    ],
+    "badge_url": "/badge/d003e1.svg",
+    "badge_alt": "Argus-observed: 12 pass · d003e1 (observed, not tested)"
+  },
+  {
+    "id": "0fab13",
+    "url": "https://api.hyperextend.xyz/v1/candles/BTC/1m/latest",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 2,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 8,
+    "checks_total": 12,
+    "checks_failed": 2,
+    "checks_na": 0,
+    "checks_unknown": 2,
+    "checks_summary": "2 fail · 2 unknown · 8 pass",
+    "listing_id": "0fab13",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0031",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0031-observer-check-of-api-hyperextend-xyz-v1-candles-btc-1m-late.observation.json"
+      },
+      {
+        "seq": "0089",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0089-re-observation-of-api-hyperextend-xyz-v1-candles-btc-1m-late.observation.json"
+      }
+    ],
+    "badge_url": "/badge/0fab13.svg",
+    "badge_alt": "Argus-observed: 2 fail · 2 unknown · 8 pass · 0fab13 (observed, not tested)"
+  },
+  {
+    "id": "3a6e61",
+    "url": "https://store.agentexchange.work/weather/forecast",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "3a6e61",
+    "corrections": [
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0035",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0035-observer-check-of-store-agentexchange-work-weather-forecast-.observation.json"
+      },
+      {
+        "seq": "0090",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0090-re-observation-of-store-agentexchange-work-weather-forecast-.observation.json"
+      }
+    ],
+    "badge_url": "/badge/3a6e61.svg",
+    "badge_alt": "Argus-observed: 12 pass · 3a6e61 (observed, not tested)"
+  },
+  {
+    "id": "5a56cd",
+    "url": "https://theartillerist.com/api/v1/x402-trial",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "5a56cd",
+    "corrections": [
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0038",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0038-observer-check-of-theartillerist-com-api-v1-x402-trial-9-12-.observation.json"
+      },
+      {
+        "seq": "0091",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0091-re-observation-of-theartillerist-com-api-v1-x402-trial-12-12.observation.json"
+      }
+    ],
+    "badge_url": "/badge/5a56cd.svg",
+    "badge_alt": "Argus-observed: 12 pass · 5a56cd (observed, not tested)"
+  },
+  {
+    "id": "6703a0",
+    "url": "https://agent.massive.com/v2/reference/news",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "6703a0",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0040",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0040-observer-check-of-agent-massive-com-v2-reference-news-4-12-s.observation.json"
+      },
+      {
+        "seq": "0092",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0092-re-observation-of-agent-massive-com-v2-reference-news-12-12-.observation.json"
+      }
+    ],
+    "badge_url": "/badge/6703a0.svg",
+    "badge_alt": "Argus-observed: 12 pass · 6703a0 (observed, not tested)"
+  },
+  {
+    "id": "8d2a7f",
+    "url": "https://agent.massive.com/v2/aggs/ticker/:stocksTicker/range/:multiplier/:timespan/:from/:to",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "8d2a7f",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0043",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0043-observer-check-of-agent-massive-com-v2-aggs-ticker-stockstic.observation.json"
+      },
+      {
+        "seq": "0093",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0093-re-observation-of-agent-massive-com-v2-aggs-ticker-stockstic.observation.json"
+      }
+    ],
+    "badge_url": "/badge/8d2a7f.svg",
+    "badge_alt": "Argus-observed: 12 pass · 8d2a7f (observed, not tested)"
+  },
+  {
+    "id": "8d3bf3",
+    "url": "https://x402tap.com/api/weather",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "8d3bf3",
+    "corrections": [
+      {
+        "seq": "0058",
+        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
+      },
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0044",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0044-observer-check-of-x402tap-com-api-weather-4-12-spec-checks-d.observation.json"
+      },
+      {
+        "seq": "0094",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0094-re-observation-of-x402tap-com-api-weather-12-12-spec-checks-.observation.json"
+      }
+    ],
+    "badge_url": "/badge/8d3bf3.svg",
+    "badge_alt": "Argus-observed: 12 pass · 8d3bf3 (observed, not tested)"
+  },
+  {
+    "id": "c9b3f9",
+    "url": "https://paid-md.hihat.workers.dev/md",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "c9b3f9",
+    "corrections": [
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0054",
+        "date": "2026-12-22",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0054-observer-check-of-paid-md-hihat-workers-dev-md-9-12-spec-che.observation.json"
+      },
+      {
+        "seq": "0095",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0095-re-observation-of-paid-md-hihat-workers-dev-md-12-12-spec-ch.observation.json"
+      }
+    ],
+    "badge_url": "/badge/c9b3f9.svg",
+    "badge_alt": "Argus-observed: 12 pass · c9b3f9 (observed, not tested)"
+  },
+  {
+    "id": "0b6c89",
+    "url": "https://vibesprings.net/api/price/btc-usd",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "0b6c89",
+    "corrections": [
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0066",
+        "date": "2026-12-23",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0066-observer-check-of-vibesprings-net-api-price-btc-usd-2-12-spe.observation.json"
+      },
+      {
+        "seq": "0097",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0097-re-observation-of-vibesprings-net-api-price-btc-usd-12-12-sp.observation.json"
+      }
+    ],
+    "badge_url": "/badge/0b6c89.svg",
+    "badge_alt": "Argus-observed: 12 pass · 0b6c89 (observed, not tested)"
+  },
+  {
+    "id": "0f2583",
+    "url": "https://api.financialdatasets.ai/prices",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 1,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_ISSUES",
+    "checks_passed": 11,
+    "checks_total": 12,
+    "checks_failed": 1,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "1 fail · 11 pass",
+    "listing_id": "0f2583",
+    "corrections": [
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0067",
+        "date": "2026-12-23",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0067-observer-check-of-api-financialdatasets-ai-prices-2-12-spec-.observation.json"
+      },
+      {
+        "seq": "0098",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0098-re-observation-of-api-financialdatasets-ai-prices-11-12-spec.observation.json"
+      }
+    ],
+    "badge_url": "/badge/0f2583.svg",
+    "badge_alt": "Argus-observed: 1 fail · 11 pass · 0f2583 (observed, not tested)"
+  },
+  {
+    "id": "d32381",
+    "url": "https://x402.botsmith.dev/x/search",
+    "kind": "x402_service",
+    "source": "reobservation",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-27",
+    "days_checked": 2,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "d32381",
+    "corrections": [
+      {
+        "seq": "0075",
+        "title": "CORRECTION-OBSERVER-02 — CHECK-SPEC v1/v2 body-only transport defect (rig-side, not vendor-side)",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0075-correction-observer-02-check-spec-v1-v2-body-only-transport-.correction.json"
+      }
+    ],
+    "records": [
+      {
+        "seq": "0072",
+        "date": "2026-12-23",
+        "result": "CONCLUSIVE_ISSUES",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0072-observer-check-of-x402-botsmith-dev-x-search-2-12-spec-check.observation.json"
+      },
+      {
+        "seq": "0099",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0099-re-observation-of-x402-botsmith-dev-x-search-12-12-spec-chec.observation.json"
+      }
+    ],
+    "badge_url": "/badge/d32381.svg",
+    "badge_alt": "Argus-observed: 12 pass · d32381 (observed, not tested)"
+  },
+  {
+    "id": "5daa8d",
+    "url": "https://gas.apitoll.cloud/v1/base/gas",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-25",
+    "last_checked": "2026-12-27",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "5daa8d",
+    "corrections": [],
+    "records": [
+      {
+        "seq": "0076",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0076-observer-check-of-gas-apitoll-cloud-v1-base-gas-12-12-spec-c.observation.json"
+      }
+    ],
+    "badge_url": "/badge/5daa8d.svg",
+    "badge_alt": "Argus-observed: 12 pass · 5daa8d (observed, not tested)"
+  },
+  {
+    "id": "71fe38",
+    "url": "https://api.kadec0.xyz/v1/serp",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-27",
+    "last_checked": "2026-12-27",
+    "days_checked": 1,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "CONCLUSIVE_PASS",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_failed": 0,
+    "checks_na": 0,
+    "checks_unknown": 0,
+    "checks_summary": "12 pass",
+    "listing_id": "71fe38",
+    "corrections": [],
+    "records": [
+      {
+        "seq": "0077",
+        "date": "2026-12-27",
+        "result": "CONCLUSIVE_PASS",
+        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0077-observer-check-of-api-kadec0-xyz-v1-serp-12-12-spec-checks-a.observation.json"
+      }
+    ],
+    "badge_url": "/badge/71fe38.svg",
+    "badge_alt": "Argus-observed: 12 pass · 71fe38 (observed, not tested)"
+  },
+  {
+    "id": "cdd6ba",
+    "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-21",
+    "last_checked": "2026-12-27",
+    "days_checked": 0,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "UNKNOWN",
+    "checks_passed": null,
+    "checks_total": null,
+    "listing_id": "cdd6ba",
+    "records": [],
+    "badge_url": "/badge/cdd6ba.svg",
+    "badge_alt": "Argus-observed: unknown · cdd6ba (observed, not tested)"
+  },
+  {
+    "id": "cb5ae1",
+    "url": "https://x402-seller-pmlm.onrender.com/price",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-27",
+    "days_checked": 0,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "UNKNOWN",
+    "checks_passed": null,
+    "checks_total": null,
+    "listing_id": "cb5ae1",
+    "records": [],
+    "badge_url": "/badge/cb5ae1.svg",
+    "badge_alt": "Argus-observed: unknown · cb5ae1 (observed, not tested)"
+  },
+  {
+    "id": "7e03ae",
+    "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/simple/networks/:network/token_price/:addresses",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-22",
+    "last_checked": "2026-12-27",
+    "days_checked": 0,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "UNKNOWN",
+    "checks_passed": null,
+    "checks_total": null,
+    "listing_id": "7e03ae",
+    "records": [],
+    "badge_url": "/badge/7e03ae.svg",
+    "badge_alt": "Argus-observed: unknown · 7e03ae (observed, not tested)"
+  },
+  {
+    "id": "e6009d",
+    "url": "https://api.crawlwitness.com/v1/can-use",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-23",
+    "last_checked": "2026-12-27",
+    "days_checked": 0,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "UNKNOWN",
+    "checks_passed": null,
+    "checks_total": null,
+    "listing_id": "e6009d",
+    "records": [],
+    "badge_url": "/badge/e6009d.svg",
+    "badge_alt": "Argus-observed: unknown · e6009d (observed, not tested)"
+  },
+  {
+    "id": "8a972c",
+    "url": "https://blockrun.ai/api/v1/pm/polymarket/markets",
+    "kind": "x402_service",
+    "source": "bazaar",
+    "first_seen": "2026-12-25",
+    "last_checked": "2026-12-27",
+    "days_checked": 0,
+    "issues_days": 0,
+    "flagged_issues": false,
+    "last_result": "UNKNOWN",
+    "checks_passed": null,
+    "checks_total": null,
+    "listing_id": "8a972c",
+    "records": [],
+    "badge_url": "/badge/8a972c.svg",
+    "badge_alt": "Argus-observed: unknown · 8a972c (observed, not tested)"
+  },
+  {
     "id": "1b938e",
     "url": "https://search.cyberwarex.com/search",
     "kind": "x402_service",
@@ -58,174 +1208,6 @@
     ],
     "badge_url": "/badge/506e1c.svg",
     "badge_alt": "Argus-observed: 12 pass · 506e1c (observed, not tested)"
-  },
-  {
-    "id": "cdd6ba",
-    "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-25",
-    "days_checked": 0,
-    "issues_days": 0,
-    "flagged_issues": false,
-    "last_result": "UNKNOWN",
-    "checks_passed": null,
-    "checks_total": null,
-    "listing_id": "cdd6ba",
-    "records": [],
-    "badge_url": "/badge/cdd6ba.svg",
-    "badge_alt": "Argus-observed: unknown · cdd6ba (observed, not tested)"
-  },
-  {
-    "id": "cb5ae1",
-    "url": "https://x402-seller-pmlm.onrender.com/price",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-22",
-    "last_checked": "2026-12-25",
-    "days_checked": 0,
-    "issues_days": 0,
-    "flagged_issues": false,
-    "last_result": "UNKNOWN",
-    "checks_passed": null,
-    "checks_total": null,
-    "listing_id": "cb5ae1",
-    "records": [],
-    "badge_url": "/badge/cb5ae1.svg",
-    "badge_alt": "Argus-observed: unknown · cb5ae1 (observed, not tested)"
-  },
-  {
-    "id": "7e03ae",
-    "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/simple/networks/:network/token_price/:addresses",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-22",
-    "last_checked": "2026-12-25",
-    "days_checked": 0,
-    "issues_days": 0,
-    "flagged_issues": false,
-    "last_result": "UNKNOWN",
-    "checks_passed": null,
-    "checks_total": null,
-    "listing_id": "7e03ae",
-    "records": [],
-    "badge_url": "/badge/7e03ae.svg",
-    "badge_alt": "Argus-observed: unknown · 7e03ae (observed, not tested)"
-  },
-  {
-    "id": "e6009d",
-    "url": "https://api.crawlwitness.com/v1/can-use",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-23",
-    "last_checked": "2026-12-25",
-    "days_checked": 0,
-    "issues_days": 0,
-    "flagged_issues": false,
-    "last_result": "UNKNOWN",
-    "checks_passed": null,
-    "checks_total": null,
-    "listing_id": "e6009d",
-    "records": [],
-    "badge_url": "/badge/e6009d.svg",
-    "badge_alt": "Argus-observed: unknown · e6009d (observed, not tested)"
-  },
-  {
-    "id": "5daa8d",
-    "url": "https://gas.apitoll.cloud/v1/base/gas",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-25",
-    "last_checked": "2026-12-25",
-    "days_checked": 0,
-    "issues_days": 0,
-    "flagged_issues": false,
-    "last_result": "UNKNOWN",
-    "checks_passed": null,
-    "checks_total": null,
-    "listing_id": "5daa8d",
-    "records": [],
-    "badge_url": "/badge/5daa8d.svg",
-    "badge_alt": "Argus-observed: unknown · 5daa8d (observed, not tested)"
-  },
-  {
-    "id": "8a972c",
-    "url": "https://blockrun.ai/api/v1/pm/polymarket/markets",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-25",
-    "last_checked": "2026-12-25",
-    "days_checked": 0,
-    "issues_days": 0,
-    "flagged_issues": false,
-    "last_result": "UNKNOWN",
-    "checks_passed": null,
-    "checks_total": null,
-    "listing_id": "8a972c",
-    "records": [],
-    "badge_url": "/badge/8a972c.svg",
-    "badge_alt": "Argus-observed: unknown · 8a972c (observed, not tested)"
-  },
-  {
-    "id": "0b6c89",
-    "url": "https://vibesprings.net/api/price/btc-usd",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-23",
-    "last_checked": "2026-12-23",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 2,
-    "checks_total": 12,
-    "checks_failed": 2,
-    "checks_na": 8,
-    "checks_unknown": 0,
-    "checks_summary": "2 fail · 8 n/a · 2 pass",
-    "listing_id": "0b6c89",
-    "corrections": [],
-    "records": [
-      {
-        "seq": "0066",
-        "date": "2026-12-23",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0066-observer-check-of-vibesprings-net-api-price-btc-usd-2-12-spe.observation.json"
-      }
-    ],
-    "badge_url": "/badge/0b6c89.svg",
-    "badge_alt": "Argus-observed: 2 fail · 8 n/a · 2 pass · 0b6c89 (observed, not tested)"
-  },
-  {
-    "id": "0f2583",
-    "url": "https://api.financialdatasets.ai/prices",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-23",
-    "last_checked": "2026-12-23",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 2,
-    "checks_total": 12,
-    "checks_failed": 2,
-    "checks_na": 8,
-    "checks_unknown": 0,
-    "checks_summary": "2 fail · 8 n/a · 2 pass",
-    "listing_id": "0f2583",
-    "corrections": [],
-    "records": [
-      {
-        "seq": "0067",
-        "date": "2026-12-23",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0067-observer-check-of-api-financialdatasets-ai-prices-2-12-spec-.observation.json"
-      }
-    ],
-    "badge_url": "/badge/0f2583.svg",
-    "badge_alt": "Argus-observed: 2 fail · 8 n/a · 2 pass · 0f2583 (observed, not tested)"
   },
   {
     "id": "39722d",
@@ -348,36 +1330,6 @@
     "badge_alt": "Argus-observed: 12 pass · cc361c (observed, not tested)"
   },
   {
-    "id": "d32381",
-    "url": "https://x402.botsmith.dev/x/search",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-23",
-    "last_checked": "2026-12-23",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 2,
-    "checks_total": 12,
-    "checks_failed": 2,
-    "checks_na": 8,
-    "checks_unknown": 0,
-    "checks_summary": "2 fail · 8 n/a · 2 pass",
-    "listing_id": "d32381",
-    "corrections": [],
-    "records": [
-      {
-        "seq": "0072",
-        "date": "2026-12-23",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0072-observer-check-of-x402-botsmith-dev-x-search-2-12-spec-check.observation.json"
-      }
-    ],
-    "badge_url": "/badge/d32381.svg",
-    "badge_alt": "Argus-observed: 2 fail · 8 n/a · 2 pass · d32381 (observed, not tested)"
-  },
-  {
     "id": "252433",
     "url": "https://api.bitrefill.com/x402/gift-cards/search",
     "kind": "x402_service",
@@ -462,48 +1414,6 @@
     "badge_alt": "Argus-observed: 1 fail · 11 pass · 94976d (observed, not tested)"
   },
   {
-    "id": "9c86ca",
-    "url": "https://tariffmonkee.com/paid/ping",
-    "kind": "x402_service",
-    "source": "reobservation",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-22",
-    "days_checked": 2,
-    "issues_days": 2,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 7,
-    "checks_total": 12,
-    "checks_failed": 2,
-    "checks_na": 1,
-    "checks_unknown": 2,
-    "checks_summary": "2 fail · 2 unknown · 1 n/a · 7 pass",
-    "listing_id": "9c86ca",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0017",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0017-observer-check-of-tariffmonkee-com-paid-ping-9-12-spec-check.observation.json"
-      },
-      {
-        "seq": "0061",
-        "date": "2026-12-22",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0061-re-observation-of-tariffmonkee-com-paid-ping-7-12-spec-check.observation.json"
-      }
-    ],
-    "badge_url": "/badge/9c86ca.svg",
-    "badge_alt": "Argus-observed: 2 fail · 2 unknown · 1 n/a · 7 pass · 9c86ca (observed, not tested)"
-  },
-  {
     "id": "d44dc5",
     "url": "https://api.agents-trust.com/recommend",
     "kind": "x402_service",
@@ -580,42 +1490,6 @@
     ],
     "badge_url": "/badge/0dcaa8.svg",
     "badge_alt": "Argus-observed: 8 fail · 4 pass · 0dcaa8 (observed, not tested)"
-  },
-  {
-    "id": "0fab13",
-    "url": "https://api.hyperextend.xyz/v1/candles/BTC/1m/latest",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-22",
-    "last_checked": "2026-12-22",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 8,
-    "checks_total": 12,
-    "checks_failed": 4,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "4 fail · 8 pass",
-    "listing_id": "0fab13",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0031",
-        "date": "2026-12-22",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0031-observer-check-of-api-hyperextend-xyz-v1-candles-btc-1m-late.observation.json"
-      }
-    ],
-    "badge_url": "/badge/0fab13.svg",
-    "badge_alt": "Argus-observed: 4 fail · 8 pass · 0fab13 (observed, not tested)"
   },
   {
     "id": "12bf41",
@@ -714,36 +1588,6 @@
     "badge_alt": "Argus-observed: 12 pass · 1f6d37 (observed, not tested)"
   },
   {
-    "id": "3a6e61",
-    "url": "https://store.agentexchange.work/weather/forecast",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-22",
-    "last_checked": "2026-12-22",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 9,
-    "checks_total": 12,
-    "checks_failed": 3,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "3 fail · 9 pass",
-    "listing_id": "3a6e61",
-    "corrections": [],
-    "records": [
-      {
-        "seq": "0035",
-        "date": "2026-12-22",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0035-observer-check-of-store-agentexchange-work-weather-forecast-.observation.json"
-      }
-    ],
-    "badge_url": "/badge/3a6e61.svg",
-    "badge_alt": "Argus-observed: 3 fail · 9 pass · 3a6e61 (observed, not tested)"
-  },
-  {
     "id": "4f7db3",
     "url": "https://news.apitoll.cloud/v1/cointelegraph/news",
     "kind": "x402_service",
@@ -822,36 +1666,6 @@
     "badge_alt": "Argus-observed: 12 pass · 58aff6 (observed, not tested)"
   },
   {
-    "id": "5a56cd",
-    "url": "https://theartillerist.com/api/v1/x402-trial",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-22",
-    "last_checked": "2026-12-22",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 9,
-    "checks_total": 12,
-    "checks_failed": 3,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "3 fail · 9 pass",
-    "listing_id": "5a56cd",
-    "corrections": [],
-    "records": [
-      {
-        "seq": "0038",
-        "date": "2026-12-22",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0038-observer-check-of-theartillerist-com-api-v1-x402-trial-9-12-.observation.json"
-      }
-    ],
-    "badge_url": "/badge/5a56cd.svg",
-    "badge_alt": "Argus-observed: 3 fail · 9 pass · 5a56cd (observed, not tested)"
-  },
-  {
     "id": "6653c9",
     "url": "https://edgar.apitoll.cloud/v1/edgar/filings",
     "kind": "x402_service",
@@ -886,42 +1700,6 @@
     ],
     "badge_url": "/badge/6653c9.svg",
     "badge_alt": "Argus-observed: 8 fail · 4 pass · 6653c9 (observed, not tested)"
-  },
-  {
-    "id": "6703a0",
-    "url": "https://agent.massive.com/v2/reference/news",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-22",
-    "last_checked": "2026-12-22",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "6703a0",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0040",
-        "date": "2026-12-22",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0040-observer-check-of-agent-massive-com-v2-reference-news-4-12-s.observation.json"
-      }
-    ],
-    "badge_url": "/badge/6703a0.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · 6703a0 (observed, not tested)"
   },
   {
     "id": "7ac8b4",
@@ -994,78 +1772,6 @@
     ],
     "badge_url": "/badge/8a6e37.svg",
     "badge_alt": "Argus-observed: 12 pass · 8a6e37 (observed, not tested)"
-  },
-  {
-    "id": "8d2a7f",
-    "url": "https://agent.massive.com/v2/aggs/ticker/:stocksTicker/range/:multiplier/:timespan/:from/:to",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-22",
-    "last_checked": "2026-12-22",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "8d2a7f",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0043",
-        "date": "2026-12-22",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0043-observer-check-of-agent-massive-com-v2-aggs-ticker-stockstic.observation.json"
-      }
-    ],
-    "badge_url": "/badge/8d2a7f.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · 8d2a7f (observed, not tested)"
-  },
-  {
-    "id": "8d3bf3",
-    "url": "https://x402tap.com/api/weather",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-22",
-    "last_checked": "2026-12-22",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "8d3bf3",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0044",
-        "date": "2026-12-22",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0044-observer-check-of-x402tap-com-api-weather-4-12-spec-checks-d.observation.json"
-      }
-    ],
-    "badge_url": "/badge/8d3bf3.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · 8d3bf3 (observed, not tested)"
   },
   {
     "id": "8d96ed",
@@ -1368,36 +2074,6 @@
     "badge_alt": "Argus-observed: 12 pass · abfb8d (observed, not tested)"
   },
   {
-    "id": "c9b3f9",
-    "url": "https://paid-md.hihat.workers.dev/md",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-22",
-    "last_checked": "2026-12-22",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 9,
-    "checks_total": 12,
-    "checks_failed": 3,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "3 fail · 9 pass",
-    "listing_id": "c9b3f9",
-    "corrections": [],
-    "records": [
-      {
-        "seq": "0054",
-        "date": "2026-12-22",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0054-observer-check-of-paid-md-hihat-workers-dev-md-9-12-spec-che.observation.json"
-      }
-    ],
-    "badge_url": "/badge/c9b3f9.svg",
-    "badge_alt": "Argus-observed: 3 fail · 9 pass · c9b3f9 (observed, not tested)"
-  },
-  {
     "id": "cea4d2",
     "url": "https://x402.ottoai.services/weather",
     "kind": "x402_service",
@@ -1542,42 +2218,6 @@
     "badge_alt": "Argus-observed: 8 fail · 4 pass · 00a389 (observed, not tested)"
   },
   {
-    "id": "164fb9",
-    "url": "https://api.mrscraper.com/v1/cdp/scrape-json",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "164fb9",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0002",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0002-observer-check-of-api-mrscraper-com-v1-cdp-scrape-json-4-12-.observation.json"
-      }
-    ],
-    "badge_url": "/badge/164fb9.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · 164fb9 (observed, not tested)"
-  },
-  {
     "id": "1e6656",
     "url": "https://www.api-xpay.com/x402/quote",
     "kind": "x402_service",
@@ -1608,114 +2248,6 @@
     "badge_alt": "Argus-observed: 12 pass · 1e6656 (observed, not tested)"
   },
   {
-    "id": "36b5c3",
-    "url": "https://api.mrscraper.com/v1/cdp/web-search",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "36b5c3",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0005",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0005-observer-check-of-api-mrscraper-com-v1-cdp-web-search-4-12-s.observation.json"
-      }
-    ],
-    "badge_url": "/badge/36b5c3.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · 36b5c3 (observed, not tested)"
-  },
-  {
-    "id": "4827dc",
-    "url": "https://api.mrscraper.com/v1/cdp/scrape-html",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "4827dc",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0006",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0006-observer-check-of-api-mrscraper-com-v1-cdp-scrape-html-4-12-.observation.json"
-      }
-    ],
-    "badge_url": "/badge/4827dc.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · 4827dc (observed, not tested)"
-  },
-  {
-    "id": "499e79",
-    "url": "https://api.402rates.com/v1/ping",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "499e79",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0007",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0007-observer-check-of-api-402rates-com-v1-ping-4-12-spec-checks-.observation.json"
-      }
-    ],
-    "badge_url": "/badge/499e79.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · 499e79 (observed, not tested)"
-  },
-  {
     "id": "537fad",
     "url": "https://www.api-xpay.com/x402/payment",
     "kind": "x402_service",
@@ -1744,42 +2276,6 @@
     ],
     "badge_url": "/badge/537fad.svg",
     "badge_alt": "Argus-observed: 12 pass · 537fad (observed, not tested)"
-  },
-  {
-    "id": "649442",
-    "url": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "649442",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0009",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0009-observer-check-of-api-mrscraper-com-v1-cdp-scrape-markdown-4.observation.json"
-      }
-    ],
-    "badge_url": "/badge/649442.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · 649442 (observed, not tested)"
   },
   {
     "id": "6dbbc0",
@@ -1840,114 +2336,6 @@
     ],
     "badge_url": "/badge/6e40b5.svg",
     "badge_alt": "Argus-observed: 12 pass · 6e40b5 (observed, not tested)"
-  },
-  {
-    "id": "77c078",
-    "url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 1,
-    "issues_days": 0,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 11,
-    "checks_total": 12,
-    "checks_failed": 1,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "1 fail · 11 pass",
-    "listing_id": "77c078",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0012",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0012-observer-check-of-agi-apify-com-protocols-x402-prepaid-token.observation.json"
-      }
-    ],
-    "badge_url": "/badge/77c078.svg",
-    "badge_alt": "Argus-observed: 1 fail · 11 pass · 77c078 (observed, not tested)"
-  },
-  {
-    "id": "8f99e8",
-    "url": "https://api.mrscraper.com/v1/cdp/get-screenshot",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "8f99e8",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0013",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0013-observer-check-of-api-mrscraper-com-v1-cdp-get-screenshot-4-.observation.json"
-      }
-    ],
-    "badge_url": "/badge/8f99e8.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · 8f99e8 (observed, not tested)"
-  },
-  {
-    "id": "904a57",
-    "url": "https://keyring-agent.blockchhub.link/api/send-token",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "904a57",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0014",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0014-observer-check-of-keyring-agent-blockchhub-link-api-send-tok.observation.json"
-      }
-    ],
-    "badge_url": "/badge/904a57.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · 904a57 (observed, not tested)"
   },
   {
     "id": "91ec4b",
@@ -2040,78 +2428,6 @@
     "badge_alt": "Argus-observed: 12 pass · ac396c (observed, not tested)"
   },
   {
-    "id": "b1b6ad",
-    "url": "https://keyring-agent.blockchhub.link/api/send-native",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "b1b6ad",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0020",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0020-observer-check-of-keyring-agent-blockchhub-link-api-send-nat.observation.json"
-      }
-    ],
-    "badge_url": "/badge/b1b6ad.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · b1b6ad (observed, not tested)"
-  },
-  {
-    "id": "bb66bc",
-    "url": "https://www.blockchainiq.co/api/x402/v1/brief",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "bb66bc",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0021",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0021-observer-check-of-www-blockchainiq-co-api-x402-v1-brief-4-12.observation.json"
-      }
-    ],
-    "badge_url": "/badge/bb66bc.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · bb66bc (observed, not tested)"
-  },
-  {
     "id": "cb803a",
     "url": "https://api.kadec0.xyz/v1/token-price",
     "kind": "x402_service",
@@ -2140,42 +2456,6 @@
     ],
     "badge_url": "/badge/cb803a.svg",
     "badge_alt": "Argus-observed: 12 pass · cb803a (observed, not tested)"
-  },
-  {
-    "id": "d003e1",
-    "url": "https://api.mrscraper.com/v1/cdp/scrape-brand",
-    "kind": "x402_service",
-    "source": "bazaar",
-    "first_seen": "2026-12-21",
-    "last_checked": "2026-12-21",
-    "days_checked": 1,
-    "issues_days": 1,
-    "flagged_issues": false,
-    "last_result": "CONCLUSIVE_ISSUES",
-    "checks_passed": 4,
-    "checks_total": 12,
-    "checks_failed": 8,
-    "checks_na": 0,
-    "checks_unknown": 0,
-    "checks_summary": "8 fail · 4 pass",
-    "listing_id": "d003e1",
-    "corrections": [
-      {
-        "seq": "0058",
-        "title": "CORRECTION-OBSERVER-01 — CHECK-SPEC v1 family-scoping and applicability defect (rig-side, not vendor-side)",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0058-correction-observer-01-check-spec-v1-family-scoping-and-appl.correction.json"
-      }
-    ],
-    "records": [
-      {
-        "seq": "0023",
-        "date": "2026-12-21",
-        "result": "CONCLUSIVE_ISSUES",
-        "record_url": "https://github.com/igor-vii/Argus-Agent-Test-Lab/blob/main/attestations/observer/records/0023-observer-check-of-api-mrscraper-com-v1-cdp-scrape-brand-4-12.observation.json"
-      }
-    ],
-    "badge_url": "/badge/d003e1.svg",
-    "badge_alt": "Argus-observed: 8 fail · 4 pass · d003e1 (observed, not tested)"
   },
   {
     "id": "d108df",

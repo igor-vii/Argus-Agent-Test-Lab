@@ -1,15 +1,19 @@
 {
-  "spec_version": 3,
+  "seq": "0090",
+  "record_id": "argus-observer-0090",
+  "issued_at": "2026-12-27T09:35:19.344Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "3bb7b2074f88f0adac243f3064a82a69ad1a0f9cf1a27fc9757a7b6dbcc33337",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
   "title": "Re-observation of store.agentexchange.work/weather/forecast — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0035)",
-  "subject": {
-    "url": "https://store.agentexchange.work/weather/forecast",
-    "url_normalized": "https://store.agentexchange.work/weather/forecast",
-    "kind": "x402_service",
-    "source": "reobservation"
-  },
   "summary": "Re-observation of the endpoint first recorded in #0035 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
   "run_ts": "2026-12-25T15:50:33.506Z",
-  "result": "CONCLUSIVE_PASS",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 3,
+    "sha256": "7258a1899881cf21fabe2e0039e95aa9679d708cbd71e78a6a0303585cfdc9fc"
+  },
   "checks": [
     {
       "id": "reachable",
@@ -358,13 +362,21 @@
       }
     }
   },
-  "challenge_source": "header",
   "error": null,
   "evidence": [],
+  "result": "CONCLUSIVE_PASS",
+  "subject": {
+    "url": "https://store.agentexchange.work/weather/forecast",
+    "url_normalized": "https://store.agentexchange.work/weather/forecast",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
   "supersedes": [
     {
       "seq": "0035",
       "record_sha256": "75504118363368b9eaa30a03b69431a69ca5b5e9905c868652e8ae8c9017f80f"
     }
-  ]
+  ],
+  "challenge_source": "header",
+  "signature": "3rQKYNjC5HdjjMHHMdhG/oh5tcgF4zNBUh6MURDAp+bQvY5X7tlPCUK7fUFW3zosicNe9rO2WxUHDFVaLgGMAg=="
 }

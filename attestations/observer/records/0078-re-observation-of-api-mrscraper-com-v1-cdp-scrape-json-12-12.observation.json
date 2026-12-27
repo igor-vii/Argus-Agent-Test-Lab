@@ -1,15 +1,19 @@
 {
-  "spec_version": 3,
-  "title": "Re-observation of api.mrscraper.com/v1/cdp/scrape-markdown — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0009)",
-  "subject": {
-    "url": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
-    "url_normalized": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
-    "kind": "x402_service",
-    "source": "reobservation"
+  "seq": "0078",
+  "record_id": "argus-observer-0078",
+  "issued_at": "2026-12-27T09:35:19.332Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "404887cc97058082eb280b7b0baf727fa0030a12c52f679862bee9b7f6c412ea",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Re-observation of api.mrscraper.com/v1/cdp/scrape-json — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0002)",
+  "summary": "Re-observation of the endpoint first recorded in #0002 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:49:55.899Z",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 3,
+    "sha256": "7258a1899881cf21fabe2e0039e95aa9679d708cbd71e78a6a0303585cfdc9fc"
   },
-  "summary": "Re-observation of the endpoint first recorded in #0009 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
-  "run_ts": "2026-12-25T15:50:10.203Z",
-  "result": "CONCLUSIVE_PASS",
   "checks": [
     {
       "id": "reachable",
@@ -101,16 +105,16 @@
     "x402Version": 2,
     "error": "Payment required",
     "resource": {
-      "url": "https://api.mrscraper.com/v1/cdp/scrape-markdown",
-      "description": "Retrieve a page as clean Markdown. Browser rendering is optional. Errors are never charged: 400 invalid input, 502 scrape failed, 504 timed out.",
+      "url": "https://api.mrscraper.com/v1/cdp/scrape-json",
+      "description": "Extract structured JSON from a page using a natural-language prompt. Errors are never charged: 400 invalid input, 502 extraction failed, 504 timed out.",
       "mimeType": "application/json",
       "serviceName": "MrScraper",
       "tags": [
+        "ai-extraction",
+        "structured-data",
+        "json",
         "web-scraping",
-        "markdown",
-        "llm-ready",
-        "rag",
-        "web-fetch"
+        "llm"
       ],
       "iconUrl": "https://mrscraper.com/apple-touch-icon.png"
     },
@@ -134,24 +138,58 @@
           "input": {
             "type": "http",
             "queryParams": {
-              "url": "https://www.scrapethissite.com",
+              "url": "https://mrscraper.com/pricing",
+              "prompt": "All data on the page, as complete as possible",
+              "html": false,
               "browserRendering": true,
               "timeout": 300,
               "warmStart": false,
               "blockResources": true,
-              "waitForSelector": "#hero",
+              "waitForSelector": "#main",
               "geoCode": "us",
               "maxAge": 0,
               "maxRetries": 2,
-              "tokenCap": 10,
-              "cookies": "session=abc123; theme=dark"
+              "screenshot": false,
+              "tokenCap": 10
             },
             "method": "GET"
           },
           "output": {
             "type": "json",
             "example": {
-              "markdown": "-  [![](/static/images/scraper-icon.png) Scrape This Site](/)\n- [Sandbox](/pages/)\n- [Lessons](/lessons/)\n- [FAQ](/faq/)\n- [Login](/login/)\n\n![](/static/images/scraper-icon.png)\n\n# Scrape This Site\n\nThe internet's best resource for learning **web scraping**.\n\n  \n  \n  \n[Explore Sandbox](/pages/) [Begin Lessons →](/lessons/)\n\nLessons and Videos © Hartley Brody 2023"
+              "data": {
+                "page": {
+                  "url": "https://mrscraper.com/pricing",
+                  "title": "Scrape Smarter. Scale Faster.",
+                  "recommended_plan": "Scraper Essential",
+                  "plans": [
+                    {
+                      "name": "Scraper Essential",
+                      "recommended": true,
+                      "price": 99,
+                      "currency": "USD",
+                      "billing_period": "month",
+                      "included_tokens": 200000,
+                      "max_pages_scraped": 200000,
+                      "concurrent_requests": 20
+                    },
+                    {
+                      "name": "Scraper Enterprise",
+                      "price": null,
+                      "price_text": "Contact Us",
+                      "included_tokens": 200000,
+                      "max_pages_scraped": "Custom",
+                      "concurrent_requests": 200
+                    }
+                  ],
+                  "free_plan_details": {
+                    "name": "Scraper Free",
+                    "monthly_tokens": 1000,
+                    "price": 0,
+                    "credit_card_required": false
+                  }
+                }
+              }
             }
           }
         },
@@ -178,6 +216,16 @@
                     "url": {
                       "type": "string",
                       "description": "Absolute HTTP or HTTPS URL of the page to process."
+                    },
+                    "prompt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Describe the data shape you want back (e.g. fields like title, price, rating). This prompt only parses the scraped content. It cannot instruct the scraper flow itself."
+                    },
+                    "html": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Whether to include the page HTML in the response."
                     },
                     "browserRendering": {
                       "type": "boolean",
@@ -223,22 +271,22 @@
                       "minimum": 0,
                       "description": "Maximum number of retries, as a nonnegative integer. Omit this parameter for no limit."
                     },
+                    "screenshot": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Whether to include a base64 screenshot in the response."
+                    },
                     "tokenCap": {
                       "type": "integer",
                       "minimum": 0,
                       "description": "Maximum total tokens the scrape and its retries can use. Automatic retries are bounded by this cap, so the total tokens for a single run stay at or below the value you set. Omit for no limit."
-                    },
-                    "cookies": {
-                      "type": "string",
-                      "minLength": 1,
-                      "description": "Cookies to send to the target site, as name=value pairs separated by semicolons (URL-encoded), for pages behind a login session. The gateway sends them as the Cookie header and never forwards the parameter itself. A standard Cookie request header works too; this parameter wins when both are sent. Requests with cookies skip the result cache."
                     }
                   },
                   "required": [
                     "url"
                   ],
                   "additionalProperties": true,
-                  "description": "Fetch one public page as Markdown. Unknown properties are ignored."
+                  "description": "Extract structured data from one public page. Unknown properties are ignored."
                 }
               },
               "required": [
@@ -256,13 +304,21 @@
                 "example": {
                   "type": "object",
                   "properties": {
-                    "markdown": {
+                    "data": {
+                      "description": "The extracted data, shaped by the prompt: usually an object, possibly a list."
+                    },
+                    "html": {
                       "type": "string",
-                      "description": "The page's content as Markdown, with headings, lists, code blocks and links kept."
+                      "description": "The page HTML. Present only when html=true, the default, and the page produced it."
+                    },
+                    "screenshot": {
+                      "type": "string",
+                      "contentEncoding": "base64",
+                      "description": "The image, base64-encoded, without a data: prefix. Present only when screenshot=true and the page produced one."
                     }
                   },
                   "required": [
-                    "markdown"
+                    "data"
                   ],
                   "additionalProperties": true
                 }
@@ -279,13 +335,21 @@
       }
     }
   },
-  "challenge_source": "header",
   "error": null,
   "evidence": [],
+  "result": "CONCLUSIVE_PASS",
+  "subject": {
+    "url": "https://api.mrscraper.com/v1/cdp/scrape-json",
+    "url_normalized": "https://api.mrscraper.com/v1/cdp/scrape-json",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
   "supersedes": [
     {
-      "seq": "0009",
-      "record_sha256": "d1d9df0466c99e686e3012ea340ac1d5c8b048350fcf3559abb3729e3736ed2c"
+      "seq": "0002",
+      "record_sha256": "0c9d72baf8aaa5436f9f67bf002b9d5d850255afa63c742b2a3fe541253a6405"
     }
-  ]
+  ],
+  "challenge_source": "header",
+  "signature": "LypDb+8yAn9/aYQgi6Y4ABDPecPZsPr7f2YMpVsxnXlQSQjPGuNWGqe98T9OI/SaYCC2ZL3vwX0aaaNUXNUJAw=="
 }

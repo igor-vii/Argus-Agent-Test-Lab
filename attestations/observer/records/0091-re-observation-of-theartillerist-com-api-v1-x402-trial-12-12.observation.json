@@ -1,15 +1,19 @@
 {
-  "spec_version": 3,
-  "title": "Re-observation of keyring-agent.blockchhub.link/api/send-token — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0014)",
-  "subject": {
-    "url": "https://keyring-agent.blockchhub.link/api/send-token",
-    "url_normalized": "https://keyring-agent.blockchhub.link/api/send-token",
-    "kind": "x402_service",
-    "source": "reobservation"
+  "seq": "0091",
+  "record_id": "argus-observer-0091",
+  "issued_at": "2026-12-27T09:35:19.345Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "68705fbbc414f194037269db46a8e8f5e80fbd63a39dc4ab0d5f2e1e66e060ba",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Re-observation of theartillerist.com/api/v1/x402-trial — 12/12 spec checks under CHECK-SPEC v3 (supersedes #0038)",
+  "summary": "Re-observation of the endpoint first recorded in #0038 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-25T15:50:38.073Z",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 3,
+    "sha256": "7258a1899881cf21fabe2e0039e95aa9679d708cbd71e78a6a0303585cfdc9fc"
   },
-  "summary": "Re-observation of the endpoint first recorded in #0014 under CHECK-SPEC v1. This record pins CHECK-SPEC v3 and supersedes the older record's verdicts on the checks named in the correction. Observation only — not a battery, not a seal, no endorsement.",
-  "run_ts": "2026-12-25T15:50:18.496Z",
-  "result": "CONCLUSIVE_PASS",
   "checks": [
     {
       "id": "reachable",
@@ -72,14 +76,14 @@
       "title": "amount is an integer atomic string",
       "pass": true,
       "status": "pass",
-      "detail": "50000"
+      "detail": "1000"
     },
     {
       "id": "timeout_declared",
       "title": "maxTimeoutSeconds sane",
       "pass": true,
       "status": "pass",
-      "detail": "3600s"
+      "detail": "60s"
     },
     {
       "id": "domain_extra",
@@ -99,20 +103,28 @@
   "http_status": 402,
   "raw_402": {
     "x402Version": 2,
-    "error": "Payment required",
+    "error": "PAYMENT-SIGNATURE header is required",
     "resource": {
-      "url": "https://keyring-agent.blockchhub.link/api/send-token",
-      "description": "Pay the send-token execution fee (ERC-20 transfer)",
-      "mimeType": ""
+      "url": "https://theartillerist.com/api/v1/x402-trial",
+      "description": "Verify an agent wallet can complete an x402 v2 Base-USDC payment before purchasing company intelligence, art research, or commission pricing.",
+      "mimeType": "application/json",
+      "serviceName": "Artillerist Wallet Test",
+      "tags": [
+        "x402 integration",
+        "agent wallets",
+        "Base USDC",
+        "payment readiness"
+      ],
+      "iconUrl": "https://theartillerist.com/assets/icons/icon-512.png"
     },
     "accepts": [
       {
         "scheme": "exact",
         "network": "eip155:8453",
-        "amount": "50000",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-        "payTo": "0x17cd53C04D707eF0Dd615EF56c633f02915a7905",
-        "maxTimeoutSeconds": 3600,
+        "payTo": "0xf69586f5E0e5B3b105A1937364D8B299877c9735",
+        "maxTimeoutSeconds": 60,
         "extra": {
           "name": "USD Coin",
           "version": "2"
@@ -120,19 +132,19 @@
       }
     ],
     "extensions": {
-      "eip2612GasSponsoring": {},
-      "erc20ApprovalGasSponsoring": {},
       "bazaar": {
         "info": {
           "input": {
             "type": "http",
-            "queryParams": {},
             "method": "GET"
           },
           "output": {
             "type": "json",
             "example": {
-              "status": "ok"
+              "status": "payment_ready",
+              "message": "The x402 wallet successfully completed a Base-mainnet USDC payment.",
+              "amount_usdc": "0.001000",
+              "network": "eip155:8453"
             }
           }
         },
@@ -152,12 +164,6 @@
                   "enum": [
                     "GET"
                   ]
-                },
-                "queryParams": {
-                  "type": "object",
-                  "properties": {},
-                  "required": [],
-                  "additionalProperties": false
                 }
               },
               "required": [
@@ -173,41 +179,62 @@
                   "type": "string"
                 },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "enum": [
-                        "ok"
-                      ],
-                      "description": "ok once the execution fee is settled"
-                    }
-                  },
-                  "required": [
-                    "status"
-                  ],
-                  "additionalProperties": false
+                  "type": "object"
                 }
               },
               "required": [
                 "type"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input"
-          ]
+          ],
+          "additionalProperties": false
+        }
+      },
+      "payment-identifier": {
+        "info": {
+          "required": false
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "required"
+          ],
+          "additionalProperties": false
         }
       }
     }
   },
-  "challenge_source": "header",
   "error": null,
   "evidence": [],
+  "result": "CONCLUSIVE_PASS",
+  "subject": {
+    "url": "https://theartillerist.com/api/v1/x402-trial",
+    "url_normalized": "https://theartillerist.com/api/v1/x402-trial",
+    "kind": "x402_service",
+    "source": "reobservation"
+  },
   "supersedes": [
     {
-      "seq": "0014",
-      "record_sha256": "0c529a25e8584f0d5e690030d04424bf675c9422be6ba071ffc9c65e092a61df"
+      "seq": "0038",
+      "record_sha256": "b8a4d7a0431c30785dcff3c217ce582e2ac029bf8942dc20dced292e5446ceb6"
     }
-  ]
+  ],
+  "challenge_source": "header",
+  "signature": "IU/72PUZrtXbqhTTsBXUE9eOInTvz+Fxttl0UJvna2Vu+BAzPiNEDmNIpIcjYvX+E0pOhtRp49ppCqa6jrCbBg=="
 }
