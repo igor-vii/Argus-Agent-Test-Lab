@@ -1,0 +1,302 @@
+{
+  "seq": "0100",
+  "record_id": "argus-observer-0100",
+  "issued_at": "2026-12-28T10:30:46.105Z",
+  "signer_key_id": "argus-observer-2026q4",
+  "prev_record_hash": "5f22cf57ccef2c6c1abe4214a917d0399fd8c86118e0bd8265952f8af5e86fc6",
+  "main_head_at_issuance": "f2733051bae72c23fd61631cc425d66c058fe0e1b67549e50c4578a2abcd9c00",
+  "type": "observation",
+  "title": "Observer check of api.onesource.io/api/chain/block-number — 12/12 spec checks (all pass)",
+  "summary": "Passive unpaid GET under CHECK-SPEC v3: 12/12 checks pass. Observation only — not a battery, not a seal, no endorsement.",
+  "run_ts": "2026-12-28T10:30:41.111Z",
+  "check_spec": {
+    "id": "argus-observer-check-spec",
+    "version": 3,
+    "sha256": "7258a1899881cf21fabe2e0039e95aa9679d708cbd71e78a6a0303585cfdc9fc"
+  },
+  "checks": [
+    {
+      "id": "reachable",
+      "title": "Endpoint responds",
+      "pass": true,
+      "status": "pass",
+      "detail": "HTTP 402"
+    },
+    {
+      "id": "returns_402",
+      "title": "Unpaid GET returns 402",
+      "pass": true,
+      "status": "pass",
+      "detail": "402 Payment Required observed"
+    },
+    {
+      "id": "version_v2",
+      "title": "x402Version === 2",
+      "pass": true,
+      "status": "pass",
+      "detail": "x402Version=2 (PAYMENT-REQUIRED header)"
+    },
+    {
+      "id": "accepts_present",
+      "title": "accepts[] non-empty and well-formed",
+      "pass": true,
+      "status": "pass",
+      "detail": "2 accept entries"
+    },
+    {
+      "id": "scheme_declared",
+      "title": "scheme declared in every accept",
+      "pass": true,
+      "status": "pass",
+      "detail": "exact, batch-settlement"
+    },
+    {
+      "id": "network_caip2",
+      "title": "network is a valid CAIP-2 chain id",
+      "pass": true,
+      "status": "pass",
+      "detail": "eip155:8453, eip155:8453"
+    },
+    {
+      "id": "asset_checksum",
+      "title": "asset well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "asset well-formed for family: evm, evm"
+    },
+    {
+      "id": "payto_valid",
+      "title": "payTo well-formed for its network family",
+      "pass": true,
+      "status": "pass",
+      "detail": "2 payTo values well-formed for family (format only, no ownership inference)"
+    },
+    {
+      "id": "amount_atomic",
+      "title": "amount is an integer atomic string",
+      "pass": true,
+      "status": "pass",
+      "detail": "1000, 1000"
+    },
+    {
+      "id": "timeout_declared",
+      "title": "maxTimeoutSeconds sane",
+      "pass": true,
+      "status": "pass",
+      "detail": "3600s, 3600s"
+    },
+    {
+      "id": "domain_extra",
+      "title": "EIP-712 domain extras present (EVM entries only)",
+      "pass": true,
+      "status": "pass",
+      "detail": "2/2 EIP-155 entries carry EIP-712 domain (0 non-EVM out of scope)"
+    },
+    {
+      "id": "info_consistency",
+      "title": "/info consistent with the 402 challenge (if present)",
+      "pass": true,
+      "status": "pass",
+      "detail": "no /info endpoint (absence is not a defect)"
+    }
+  ],
+  "http_status": 402,
+  "raw_402": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://api.onesource.io/api/chain/block-number",
+      "description": "Latest Ethereum block height - current chain tip via eth_blockNumber",
+      "mimeType": "application/json"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "currency": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount": "1000",
+        "maxAmountRequired": "1000",
+        "payTo": "0x52E29e0d2Aa49bfBfC548C0A9F2196F4aa51f3ea",
+        "recipient": "0x52E29e0d2Aa49bfBfC548C0A9F2196F4aa51f3ea",
+        "maxTimeoutSeconds": 3600,
+        "extra": {
+          "credentialTypes": [
+            "authorization"
+          ],
+          "name": "USD Coin",
+          "version": "2"
+        }
+      },
+      {
+        "scheme": "batch-settlement",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "currency": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount": "1000",
+        "maxAmountRequired": "1000",
+        "payTo": "0x52E29e0d2Aa49bfBfC548C0A9F2196F4aa51f3ea",
+        "recipient": "0x52E29e0d2Aa49bfBfC548C0A9F2196F4aa51f3ea",
+        "maxTimeoutSeconds": 3600,
+        "extra": {
+          "name": "USD Coin",
+          "receiverAuthorizer": "0x11dF9F6280632aB8F12926b3f569E493EaEcf81b",
+          "version": "2",
+          "withdrawDelay": 86400
+        }
+      }
+    ],
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "method": "GET",
+            "queryParams": {
+              "network": "ethereum"
+            },
+            "type": "http"
+          },
+          "output": {
+            "example": {
+              "data": {
+                "result": "0x133da1e"
+              },
+              "meta": {
+                "cost_usdc": "0.001",
+                "endpoint": "/api/chain/block-number",
+                "payment_chain": "base",
+                "payment_token": "USDC",
+                "request_id": "00000000abcdef01"
+              }
+            },
+            "type": "json"
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "input": {
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ],
+                  "type": "string"
+                },
+                "queryParams": {
+                  "properties": {
+                    "network": {
+                      "default": "ethereum",
+                      "enum": [
+                        "ethereum",
+                        "sepolia",
+                        "robinhood"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": {
+                  "const": "http",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "type": "object"
+            },
+            "output": {
+              "properties": {
+                "example": {
+                  "properties": {
+                    "data": {
+                      "description": "Endpoint-specific response payload",
+                      "properties": {
+                        "result": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "integer"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "meta": {
+                      "properties": {
+                        "cost_usdc": {
+                          "type": "string"
+                        },
+                        "endpoint": {
+                          "type": "string"
+                        },
+                        "payment_chain": {
+                          "type": "string"
+                        },
+                        "payment_token": {
+                          "type": "string"
+                        },
+                        "request_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "endpoint",
+                        "request_id"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "type": "object"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  },
+  "error": null,
+  "evidence": [],
+  "result": "CONCLUSIVE_PASS",
+  "subject": {
+    "url": "https://api.onesource.io/api/chain/block-number",
+    "url_normalized": "https://api.onesource.io/api/chain/block-number",
+    "kind": "x402_service",
+    "listing_id": "2fb259",
+    "source": "bazaar"
+  },
+  "challenge_source": "header",
+  "signature": "1oy74+wrCd7Wy8Ai81M7pn8+qImXD5hGp30oZFcXwKvcmM9GqtyMyQ9tvEe9+JAylt7HV3lqucrBAYKbmJiNDQ=="
+}
