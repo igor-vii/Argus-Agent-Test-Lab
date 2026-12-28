@@ -18,7 +18,34 @@ import {
   X402_GUIDE_URL,
   X402_CONTRIBUTION_PR_URL,
 } from "@/lib/lab-data";
-import { GitBranch, FileCheck2, FileDown, ExternalLink, Terminal, Mail, LayoutDashboard, Menu, X, ChevronDown, Search } from "lucide-react";
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  Bot,
+  Boxes,
+  Bug,
+  Check,
+  FileCheck2,
+  FileDown,
+  ExternalLink,
+  GitBranch,
+  Globe,
+  LayoutDashboard,
+  ListChecks,
+  Mail,
+  Menu,
+  RefreshCw,
+  Scale,
+  ScanSearch,
+  Search,
+  Server,
+  ShieldCheck,
+  Store,
+  Terminal,
+  Wallet,
+  X,
+  ChevronDown,
+} from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 /* ---------------------------------- brand marks ---------------------------------- */
@@ -81,6 +108,9 @@ function TopBar() {
   const { t, lang, setLang } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   const navLinks = [
+    { href: "#who", label: t.nav.who },
+    { href: "#coverage", label: t.nav.coverage },
+    { href: "#process", label: t.nav.process },
     { href: "#registry", label: t.nav.registry },
     { href: "/method", label: t.nav.method },
     { href: "#cases", label: t.nav.cases },
@@ -262,28 +292,29 @@ function Hero() {
             <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight text-al-text sm:text-6xl">
               {t.hero.titleA}
               <br />
-              {t.hero.titleB}
+              <span className="text-al-accent">{t.hero.titleB}</span>
             </h1>
-            {/* mobile CTAs — directly under the H1, inside the 844px fold */}
+            {/* mobile CTAs — directly under the H1, inside the 844px fold;
+                console first — the main site sells the service, the console is where it runs */}
             <div className="mt-5 flex flex-wrap items-center gap-2.5 md:hidden">
               <a
-                href="#registry"
-                className="rounded-lg bg-al-ink px-4 py-2 text-sm font-semibold text-[#0B100D] transition-colors hover:bg-white"
+                href={CONSOLE_URL}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-al-ink px-4 py-2 text-sm font-semibold text-[#0B100D] transition-colors hover:bg-white"
               >
+                <LayoutDashboard className="h-4 w-4" aria-hidden />
                 {t.hero.ctaPrimary}
               </a>
               <a
-                href="#engage"
+                href="#registry"
                 className="rounded-lg border border-al-line px-4 py-2 text-sm font-semibold text-al-text transition-colors hover:border-al-muted"
               >
                 {t.hero.ctaSecondary}
               </a>
               <a
-                href={CONSOLE_URL}
+                href="#engage"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-al-accent/50 px-4 py-2 text-sm font-semibold text-al-accent transition-colors hover:bg-al-accent/10"
               >
-                <LayoutDashboard className="h-4 w-4" aria-hidden />
-                {t.hero.ctaConsole}
+                {t.hero.ctaEngage}
               </a>
             </div>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-al-muted sm:mt-6 sm:text-lg">{t.hero.text}</p>
@@ -301,23 +332,23 @@ function Hero() {
 
         <div className="mt-8 hidden flex-wrap items-center gap-3 md:flex">
           <a
-            href="#registry"
-            className="rounded-lg bg-al-ink px-5 py-2.5 text-sm font-semibold text-[#0B100D] transition-colors hover:bg-white"
+            href={CONSOLE_URL}
+            className="inline-flex items-center gap-2 rounded-lg bg-al-ink px-5 py-2.5 text-sm font-semibold text-[#0B100D] transition-colors hover:bg-white"
           >
+            <LayoutDashboard className="h-4 w-4" aria-hidden />
             {t.hero.ctaPrimary}
           </a>
           <a
-            href="#engage"
+            href="#registry"
             className="rounded-lg border border-al-line px-5 py-2.5 text-sm font-semibold text-al-text transition-colors hover:border-al-muted"
           >
             {t.hero.ctaSecondary}
           </a>
           <a
-            href={CONSOLE_URL}
+            href="#engage"
             className="inline-flex items-center gap-2 rounded-lg border border-al-accent/50 px-5 py-2.5 text-sm font-semibold text-al-accent transition-colors hover:bg-al-accent/10"
           >
-            <LayoutDashboard className="h-4 w-4" aria-hidden />
-            {t.hero.ctaConsole}
+            {t.hero.ctaEngage}
           </a>
         </div>
 
@@ -412,7 +443,7 @@ function BetaTermsCard() {
           href={CONSOLE_URL}
           className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-al-accent underline decoration-al-accent/40 underline-offset-4 transition-colors hover:decoration-al-accent"
         >
-          {t.hero.ctaConsole} <ExternalLink className="h-3 w-3" aria-hidden />
+          {t.process.ctaConsole} <ExternalLink className="h-3 w-3" aria-hidden />
         </a>
       </div>
     </div>
@@ -505,6 +536,160 @@ function SectionHeading({ kicker, title, text }: { kicker: string; title: string
       <h2 className="text-2xl font-bold tracking-tight text-al-text sm:text-3xl">{title}</h2>
       <p className="mt-3 leading-relaxed text-al-muted">{text}</p>
     </div>
+  );
+}
+
+/* ----------------------- commercial showcase — who / coverage / process ----------------------- */
+
+/** Who Argus is for — one service, three buyer doors. Mirrors the console
+ * landing packs; the deliverable differs, the rigor does not. */
+function WhoSection() {
+  const { t } = useLang();
+  return (
+    <section id="who" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20" aria-label="Who Argus is for">
+      <SectionHeading kicker={t.who.kicker} title={t.who.title} text={t.who.text} />
+      <div className="grid gap-4 md:grid-cols-3">
+        {t.who.packs.map((p) => (
+          <article key={p.name} className="flex flex-col rounded-xl border border-al-line bg-al-panel p-5 sm:p-6">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-al-accent">{p.eyebrow}</p>
+            <h3 className="mt-2 text-lg font-semibold leading-snug text-al-text">{p.name}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-al-muted">{p.desc}</p>
+            <ul className="mt-4 space-y-1.5">
+              {p.bullets.map((b, j) => (
+                <li key={j} className="flex items-start gap-2 text-sm leading-snug text-al-muted">
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-al-accent" aria-hidden />
+                  {b}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto border-t border-al-line pt-4">
+              <p className="pt-1 text-sm font-medium leading-snug text-al-text">{p.result}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      {/* one engine, one methodology — the owner's positioning line */}
+      <div className="mx-auto mt-8 max-w-3xl rounded-xl border border-al-accent/40 bg-al-accent/5 px-4 py-3 sm:px-5">
+        <p className="text-center text-sm leading-relaxed text-al-muted">{t.who.note}</p>
+      </div>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={CONSOLE_URL}
+          className="inline-flex items-center gap-2 rounded-lg bg-al-ink px-5 py-2.5 text-sm font-semibold text-[#0B100D] transition-colors hover:bg-white"
+        >
+          <LayoutDashboard className="h-4 w-4" aria-hidden />
+          {t.who.ctaConsole}
+        </a>
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="inline-flex items-center gap-2 rounded-lg border border-al-line px-5 py-2.5 text-sm font-semibold text-al-text transition-colors hover:border-al-muted"
+        >
+          <Mail className="h-4 w-4" aria-hidden />
+          {t.who.ctaEngage}
+        </a>
+      </div>
+    </section>
+  );
+}
+
+/** Coverage — eight target-system categories + failure classes. The honest
+ * readiness matrix (Ready / Adapter required / Not yet supported) stays in
+ * the console — here we only point at it. */
+const COVERAGE_ICONS = [Globe, Boxes, Bot, Wallet, ArrowLeftRight, ShieldCheck, Server, Store];
+
+function CoverageSection() {
+  const { t } = useLang();
+  return (
+    <section id="coverage" className="scroll-mt-24 border-y border-al-line bg-al-band" aria-label="What Argus tests">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+        <SectionHeading kicker={t.coverage.kicker} title={t.coverage.title} text={t.coverage.text} />
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {t.coverage.categories.map((c, i) => {
+            const Icon = COVERAGE_ICONS[i]!;
+            return (
+              <div key={c.title} className="rounded-xl border border-al-line bg-al-panel p-4">
+                <Icon className="h-5 w-5 text-al-accent" aria-hidden />
+                <div className="mt-2.5 text-sm font-medium leading-snug text-al-text">{c.title}</div>
+                <p className="mt-1 text-xs leading-relaxed text-al-muted">{c.text}</p>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-10">
+          <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-al-muted">{t.coverage.testForTitle}</h3>
+          <div className="flex flex-wrap gap-2">
+            {t.coverage.chips.map((chip) => (
+              <span key={chip} className="rounded-full border border-al-line bg-al-panel px-3 py-1.5 text-xs text-al-muted">
+                {chip}
+              </span>
+            ))}
+          </div>
+        </div>
+        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-al-muted">
+          {t.coverage.matrixCta}{" "}
+          <a
+            href={`${CONSOLE_URL}#matrix`}
+            className="inline-flex items-center gap-1 font-mono text-xs text-al-text underline decoration-al-muted/40 underline-offset-4 transition-colors hover:decoration-al-text"
+          >
+            {t.coverage.matrixLink} <ExternalLink className="h-3 w-3" aria-hidden />
+          </a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** Process — one pipeline for every buyer + the six deliverables. */
+const DELIVERABLE_ICONS = [FileCheck2, ListChecks, ScanSearch, Scale, Bug, RefreshCw];
+
+function ProcessSection() {
+  const { t } = useLang();
+  return (
+    <section id="process" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20" aria-label="How an engagement runs">
+      <SectionHeading kicker={t.process.kicker} title={t.process.title} text={t.process.text} />
+      {/* pipeline chips — Scope → Test → Evidence → Findings → Fix → Retest → Final report */}
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
+        {t.process.pipe.map((stage, i) => (
+          <span key={i} className="flex items-center gap-1.5">
+            <span className="rounded-md border border-al-line bg-al-panel px-2.5 py-1.5 text-xs font-medium text-al-text">
+              <span className="mr-1.5 font-mono text-al-muted">0{i + 1}</span>
+              {stage}
+            </span>
+            {i < t.process.pipe.length - 1 && <ArrowRight className="h-3.5 w-3.5 shrink-0 text-al-muted" aria-hidden />}
+          </span>
+        ))}
+      </div>
+      {/* what you receive — six deliverables */}
+      <div className="mt-12">
+        <h3 className="text-lg font-bold tracking-tight text-al-text">{t.process.deliverTitle}</h3>
+        <p className="mt-1.5 text-sm text-al-muted">{t.process.deliverSub}</p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {t.process.deliverables.map((d, i) => {
+            const Icon = DELIVERABLE_ICONS[i]!;
+            return (
+              <div key={d.title} className="flex gap-3 rounded-xl border border-al-line bg-al-panel p-4">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-al-line bg-al-panel2">
+                  <Icon className="h-4 w-4 text-al-accent" aria-hidden />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-medium leading-snug text-al-text">{d.title}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-al-muted">{d.text}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={CONSOLE_URL}
+          className="inline-flex items-center gap-2 rounded-lg bg-al-ink px-5 py-2.5 text-sm font-semibold text-[#0B100D] transition-colors hover:bg-white"
+        >
+          <LayoutDashboard className="h-4 w-4" aria-hidden />
+          {t.process.ctaConsole}
+        </a>
+      </div>
+    </section>
   );
 }
 
@@ -1088,6 +1273,12 @@ function LandingShell({ latest }: { latest: ReactNode }) {
       <main>
         <EcosystemContribution />
         <Hero />
+        {/* commercial showcase first — who / coverage / process (owner decision
+            2026-12-29: argus-lab.tech is the storefront, console is the tool,
+            Registry/Method/Cases remain the evidence base) */}
+        <WhoSection />
+        <CoverageSection />
+        <ProcessSection />
         <BadgeFinder />
         <RegistrySection latest={latest} />
         <MethodSection />
