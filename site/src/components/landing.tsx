@@ -20,7 +20,6 @@ import {
 } from "@/lib/lab-data";
 import {
   ArrowLeftRight,
-  ArrowRight,
   Bot,
   Boxes,
   Bug,
@@ -625,6 +624,24 @@ function CoverageSection() {
             ))}
           </div>
         </div>
+        {/* six fault families — the internal breakdown; scenario-level passports stay inside reports */}
+        <div className="mt-12">
+          <h3 className="text-lg font-bold tracking-tight text-al-text">{t.coverage.familiesTitle}</h3>
+          <p className="mt-1.5 text-sm text-al-muted">{t.coverage.familiesSub}</p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {t.coverage.families.map((f) => (
+              <div key={f.code} className="rounded-xl border border-al-line bg-al-panel p-4">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-md border border-al-line bg-al-panel2 px-2 py-0.5 font-mono text-xs text-al-accent">{f.code}</span>
+                  <span className="text-sm font-medium leading-snug text-al-text">{f.title}</span>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-al-muted">{f.text}</p>
+                <p className="mt-2.5 border-t border-al-line pt-2.5 font-mono text-[11px] leading-relaxed text-al-muted/70">{f.market}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 max-w-3xl text-xs leading-relaxed text-al-muted">{t.coverage.mappingNote}</p>
+        </div>
         <p className="mt-8 max-w-3xl text-sm leading-relaxed text-al-muted">
           {t.coverage.matrixCta}{" "}
           <a
@@ -647,16 +664,16 @@ function ProcessSection() {
   return (
     <section id="process" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20" aria-label="How an engagement runs">
       <SectionHeading kicker={t.process.kicker} title={t.process.title} text={t.process.text} />
-      {/* pipeline chips — Scope → Test → Evidence → Findings → Fix → Retest → Final report */}
-      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
-        {t.process.pipe.map((stage, i) => (
-          <span key={i} className="flex items-center gap-1.5">
-            <span className="rounded-md border border-al-line bg-al-panel px-2.5 py-1.5 text-xs font-medium text-al-text">
-              <span className="mr-1.5 font-mono text-al-muted">0{i + 1}</span>
-              {stage}
-            </span>
-            {i < t.process.pipe.length - 1 && <ArrowRight className="h-3.5 w-3.5 shrink-0 text-al-muted" aria-hidden />}
-          </span>
+      {/* pipeline — Scope → Test → Evidence → Findings → Fix → Retest → Final report, each stage expanded */}
+      <div className="mt-8 grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        {t.process.steps.map((s, i) => (
+          <div key={s.title} className="flex gap-3">
+            <span className="font-mono text-xs leading-relaxed text-al-muted">0{i + 1}</span>
+            <div className="min-w-0">
+              <div className="text-sm font-semibold leading-snug text-al-text">{s.title}</div>
+              <p className="mt-1 text-xs leading-relaxed text-al-muted">{s.text}</p>
+            </div>
+          </div>
         ))}
       </div>
       {/* what you receive — six deliverables */}

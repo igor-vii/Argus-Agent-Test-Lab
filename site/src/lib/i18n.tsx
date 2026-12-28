@@ -108,6 +108,19 @@ const en = {
       "Limit bypass attempts",
       "Uncertain operation state",
     ],
+    familiesTitle: "Six fault families behind every probe",
+    familiesSub:
+      "Every probe belongs to one of six fault families — that is how coverage is counted. The storefront shows the families; scenario-level passports — exact triggers, pre-declared expectations, verdict logic — ship inside the engagement report.",
+    families: [
+      { code: "PII", title: "Payment intent integrity", text: "The buyer's intent survives the trip: amount, recipient, network, signature and nonce stay exactly as approved.", market: "Amount & recipient binding · conflicting offers · overpayment acceptance · signature over attacker's payTo" },
+      { code: "DEI", title: "Duplicate execution & idempotency", text: "One logical operation stays one execution — across retries, timeouts, crashes and concurrent attempts.", market: "Lost-response double charge · replayed requests · duplicate settle · idempotency bypass" },
+      { code: "EDI", title: "Execution & delivery integrity", text: "What was paid for is what happens: the resource is issued for a valid payment and actually delivered.", market: "Resource for an invalid payment · free service under a race · paid-for result never delivered" },
+      { code: "PSB", title: "Protocol & SDK behavior", text: "Protocol and SDK surfaces behave correctly under malformed and adversarial inputs.", market: "Malformed challenges · role confusion · unauthorized participants · scheme/network mismatch" },
+      { code: "EVR", title: "Evidence & recovery", text: "State and invariants survive interruption — and the evidence left behind is enough to establish what happened.", market: "Commit-then-crash window · recovery that double-executes · contradictory event sources · reconciliation" },
+      { code: "PSD", title: "Post-settlement delivery", text: "The lifecycle after independently confirmed settlement: delivery is proven, not assumed.", market: "Settlement confirmed, delivery unknown · delivery receipts vs settlement facts" },
+    ] as { code: string; title: string; text: string; market: string }[],
+    mappingNote:
+      "Where a finding maps cleanly to market-standard vocabularies — CWE, CVSS, STRIDE — the mapping is stated in the report with a written justification. Never by name similarity alone.",
     matrixCta: "The full readiness matrix — Ready, Adapter required, Not yet supported — lives in the console, row by row.",
     matrixLink: "See the readiness matrix",
   },
@@ -115,7 +128,15 @@ const en = {
     kicker: "process",
     title: "How an engagement runs",
     text: "Different buyers enter through different doors — every engagement walks the same pipeline.",
-    pipe: ["Scope", "Test", "Evidence", "Findings", "Fix", "Retest", "Final report"],
+    steps: [
+      { title: "Scope", text: "Authorization, boundaries and the pre-run freeze: what is tested, what is not, and the verdict rules are fixed before the first probe fires." },
+      { title: "Test", text: "Black-box probes against the published artifact — offline stands, controlled faults, one fault at a time." },
+      { title: "Evidence", text: "Every probe is captured at the target boundary: requests, responses, receipts, observation windows." },
+      { title: "Findings", text: "Each probe ends in a runner-level verdict backed by its evidence — no post-hoc reshaping of what a failure means." },
+      { title: "Fix", text: "You ship a patch. Nothing in the rig moves: same fixtures, same verdict rules." },
+      { title: "Retest", text: "The same sealed battery re-runs against the fixed release — a per-finding before/after." },
+      { title: "Final report", text: "The sealed independent report: what was established, what was not, and the exact boundaries of the claim." },
+    ] as { title: string; text: string }[],
     deliverTitle: "What you receive",
     deliverSub: "Every engagement ends in artifacts you can show — not a reassuring summary.",
     deliverables: [
@@ -375,6 +396,19 @@ const ru: Dict = {
       "Попытки обхода ограничений",
       "Неопределённое состояние операции",
     ],
+    familiesTitle: "Шесть семейств сбоев за каждой пробой",
+    familiesSub:
+      "Каждая проба относится к одному из шести семейств сбоев — так считается покрытие. Витрина показывает семейства; паспорта сценариев — точные триггеры, заранее зафиксированные ожидания, логика вердиктов — входят в отчёт по работе.",
+    families: [
+      { code: "PII", title: "Целостность платёжного намерения", text: "Намерение покупателя доезжает неизменным: сумма, получатель, сеть, подпись и nonce остаются ровно такими, как одобрены.", market: "Привязка суммы и получателя · конфликтующие офферы · принятие переплаты · подпись поверх получателя атакующего" },
+      { code: "DEI", title: "Дубли исполнения и идемпотентность", text: "Одна логическая операция остаётся одним исполнением — при ретраях, таймаутах, сбоях и конкурентных попытках.", market: "Двойная оплата после потерянного ответа · повтор запроса · двойной settle · обход идемпотентности" },
+      { code: "EDI", title: "Целостность исполнения и доставки", text: "Получено ровно то, за что заплачено: ресурс выдаётся за валидный платёж и реально доставляется.", market: "Ресурс за невалидный платёж · бесплатный сервис под гонкой · оплаченный результат не доставлен" },
+      { code: "PSB", title: "Поведение протокола и SDK", text: "Поверхности протокола и SDK ведут себя корректно под некорректными и враждебными входами.", market: "Некорректные challenge · путаница ролей · неавторизованные участники · несовпадение scheme/сети" },
+      { code: "EVR", title: "Доказательства и восстановление", text: "Состояние и инварианты переживают прерывание — а оставленных доказательств хватает, чтобы установить, что произошло.", market: "Окно commit-then-crash · восстановление с повторным исполнением · противоречивые источники событий · сверка" },
+      { code: "PSD", title: "Доставка после settlement", text: "Жизненный цикл после независимо подтверждённого settlement: доставка доказана, а не предполагается.", market: "Settlement подтверждён, доставка неизвестна · квитанции доставки против фактов settlement" },
+    ] as { code: string; title: string; text: string; market: string }[],
+    mappingNote:
+      "Если находка чисто ложится в рыночные словари — CWE, CVSS, STRIDE — соответствие фиксируется в отчёте с письменным обоснованием. Никогда — по похожести названий.",
     matrixCta: "Полная матрица готовности — Ready, Нужен адаптер, Пока не поддерживается — в консоли, построчно.",
     matrixLink: "Смотреть матрицу готовности",
   },
@@ -382,7 +416,15 @@ const ru: Dict = {
     kicker: "процесс",
     title: "Как это работает",
     text: "Разные покупатели входят с разных дверей — каждая работа идёт по одному конвейеру.",
-    pipe: ["Скоуп", "Тест", "Evidence", "Находки", "Исправление", "Ретест", "Финальный отчёт"],
+    steps: [
+      { title: "Скоуп", text: "Авторизация, границы и предстартовая фиксация: что тестируем, что нет, правила вердиктов закреплены до первой пробы." },
+      { title: "Тест", text: "Чёрный ящик против опубликованного артефакта — офлайн-стенды, контролируемые сбои, по одному за раз." },
+      { title: "Evidence", text: "Каждая проба фиксируется на границе цели: запросы, ответы, квитанции, окна наблюдения." },
+      { title: "Находки", text: "Каждая проба завершается вердиктом уровня рантайма с доказательствами — задним числом смысл провала не меняется." },
+      { title: "Исправление", text: "Вы выпускаете патч. В стенде ничего не меняется: те же фикстуры, те же правила вердиктов." },
+      { title: "Ретест", text: "Та же запечатанная батарея повторно гоняется против исправленной версии — сравнение по каждой находке." },
+      { title: "Финальный отчёт", text: "Запечатанный независимый отчёт: что установлено, что нет, и точные границы вывода." },
+    ] as { title: string; text: string }[],
     deliverTitle: "Что получает клиент",
     deliverSub: "Каждая работа заканчивается артефактами, которые можно показать, — а не успокоительным резюме.",
     deliverables: [
